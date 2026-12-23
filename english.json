@@ -1,0 +1,1742 @@
+{
+  "Map006": [
+    {
+      "source": "「\\n[1]さん、\\n[1]さん。",
+      "english": "“Psst, \\n[1]! Hey, \\n[1]!",
+      "count": 3
+    },
+    {
+      "source": "　ソウル溜まっていませんか？」",
+      "english": "Have you saved up any gold?”",
+      "count": 1
+    },
+    {
+      "source": "「私に預けて頂ければ、あとで二倍にしてお返ししますよ？",
+      "english": "“Leave it with me and I’ll double it!",
+      "count": 1
+    },
+    {
+      "source": "　ほんとですほんとです。どうぞ信じてください」",
+      "english": "I mean it! I really do! Please trust me.”",
+      "count": 1
+    },
+    {
+      "source": "ソウルを預ける",
+      "english": "Deposit Gold",
+      "count": 4
+    },
+    {
+      "source": "犯す",
+      "english": "Rape",
+      "count": 4
+    },
+    {
+      "source": "立ち去る",
+      "english": "Leave",
+      "count": 4
+    },
+    {
+      "source": "　ソウルを二倍にしますか？」",
+      "english": "Want me to double your gold?”",
+      "count": 1
+    },
+    {
+      "source": "「ただいま\\v[28]ソウルお預かりしていますよ。",
+      "english": "“I’m holding \\v[28] gold for you.",
+      "count": 1
+    },
+    {
+      "source": "　すぐに増やしてあげますからねー。待っててくださいねー」",
+      "english": "I’ll double it in no time. Just sit tight!”",
+      "count": 1
+    },
+    {
+      "source": "　ソウルが二倍になったのでお返ししますねっ」",
+      "english": "I’ve doubled your gold! Here you go!”",
+      "count": 1
+    },
+    {
+      "source": "「驚きました？驚きました？",
+      "english": "“Surprised? Are you?",
+      "count": 1
+    },
+    {
+      "source": "　これが私の力ですよ、えっへんっ！」",
+      "english": "That’s what I can do! Hehe!”",
+      "count": 1
+    },
+    {
+      "source": "「またいつでも二倍にするので頼ってくださいねっ」",
+      "english": "“Come back anytime to double your gold!”",
+      "count": 1
+    }
+  ],
+  "CommonEvents": [
+    {
+      "source": "\\$「いくらソウルを預けて頂けるので？」",
+      "english": "\\$“How much gold would you like to deposit?”",
+      "count": 1
+    },
+    {
+      "source": "「0じゃ二倍になりませんよー？",
+      "english": "“Twice zero is still zero, you know.",
+      "count": 1
+    },
+    {
+      "source": "　ちゃんと計算してくださいな」",
+      "english": "Do the math!”",
+      "count": 1
+    },
+    {
+      "source": "「そんなに持っていないじゃないですかー」",
+      "english": "“You don’t have that much gold!”",
+      "count": 1
+    },
+    {
+      "source": "「はい、お預かりしましたよー。",
+      "english": "“Got it!",
+      "count": 1
+    },
+    {
+      "source": "　ちゃんと後で二倍にして返しますからね」",
+      "english": "Come back later and I’ll give you twice as much.”",
+      "count": 1
+    }
+  ],
+  "Classes": [
+    {
+      "source": "ちーと",
+      "english": "Cheat",
+      "count": 1
+    },
+    {
+      "source": "サムライ",
+      "english": "Samurai",
+      "count": 1
+    },
+    {
+      "source": "アーチャー",
+      "english": "Archer",
+      "count": 1
+    },
+    {
+      "source": "シーフ",
+      "english": "Thief",
+      "count": 1
+    },
+    {
+      "source": "僧侶",
+      "english": "Cleric",
+      "count": 1
+    },
+    {
+      "source": "魔道士",
+      "english": "Mage",
+      "count": 1
+    },
+    {
+      "source": "賢者",
+      "english": "Sage",
+      "count": 1
+    }
+  ],
+  "Enemies": [
+    {
+      "source": "スライム",
+      "english": "Slime",
+      "count": 1
+    },
+    {
+      "source": "こうもり",
+      "english": "Bat",
+      "count": 1
+    },
+    {
+      "source": "ホーネット",
+      "english": "Hornet",
+      "count": 1
+    },
+    {
+      "source": "大グモ",
+      "english": "Giant Spider",
+      "count": 1
+    },
+    {
+      "source": "大ネズミ",
+      "english": "Giant Rat",
+      "count": 1
+    },
+    {
+      "source": "ウィスプ",
+      "english": "Wisp",
+      "count": 1
+    },
+    {
+      "source": "大蛇",
+      "english": "Giant Snake",
+      "count": 1
+    },
+    {
+      "source": "大サソリ",
+      "english": "Giant Scorpion",
+      "count": 1
+    },
+    {
+      "source": "大クラゲ",
+      "english": "Giant Jellyfish",
+      "count": 1
+    },
+    {
+      "source": "食人花",
+      "english": "Man-Eating Flower",
+      "count": 1
+    },
+    {
+      "source": "ゴースト",
+      "english": "Ghost",
+      "count": 1
+    },
+    {
+      "source": "スケルトン",
+      "english": "Skeleton",
+      "count": 1
+    },
+    {
+      "source": "オーク",
+      "english": "Orc",
+      "count": 1
+    },
+    {
+      "source": "インプ",
+      "english": "Imp",
+      "count": 1
+    },
+    {
+      "source": "ゲイザー",
+      "english": "Gazer",
+      "count": 1
+    },
+    {
+      "source": "パペット",
+      "english": "Puppet",
+      "count": 1
+    },
+    {
+      "source": "ゾンビ",
+      "english": "Zombie",
+      "count": 1
+    },
+    {
+      "source": "コカトリス",
+      "english": "Cockatrice",
+      "count": 1
+    },
+    {
+      "source": "キマイラ",
+      "english": "Chimera",
+      "count": 1
+    },
+    {
+      "source": "ミミック",
+      "english": "Mimic",
+      "count": 1
+    },
+    {
+      "source": "ウェアウルフ",
+      "english": "Werewolf",
+      "count": 1
+    },
+    {
+      "source": "サハギン",
+      "english": "Sahagin",
+      "count": 1
+    },
+    {
+      "source": "オーガ",
+      "english": "Ogre",
+      "count": 1
+    },
+    {
+      "source": "ガーゴイル",
+      "english": "Gargoyle",
+      "count": 1
+    },
+    {
+      "source": "ラミア",
+      "english": "Lamia",
+      "count": 1
+    },
+    {
+      "source": "ヴァンパイア",
+      "english": "Vampire",
+      "count": 1
+    },
+    {
+      "source": "デーモン",
+      "english": "Demon",
+      "count": 1
+    },
+    {
+      "source": "魔王",
+      "english": "Demon King",
+      "count": 1
+    },
+    {
+      "source": "魔神",
+      "english": "Demon God",
+      "count": 1
+    }
+  ],
+  "Skills": [
+    {
+      "source": "魔力貯め",
+      "english": "Gather magical power.",
+      "count": 1
+    },
+    {
+      "source": "りゅうせいぐんチャージ",
+      "english": "Charge Meteor Shower",
+      "count": 1
+    },
+    {
+      "source": "りゅうせいぐん",
+      "english": "Meteor Shower",
+      "count": 1
+    },
+    {
+      "source": "Give up.",
+      "english": "Give Up",
+      "count": 1
+    }
+  ],
+  "States": [
+    {
+      "source": "戦闘不能",
+      "english": "Knocked Out",
+      "count": 1
+    },
+    {
+      "source": "毒",
+      "english": "Poison",
+      "count": 1
+    },
+    {
+      "source": "暗闇",
+      "english": "Blindness",
+      "count": 1
+    },
+    {
+      "source": "沈黙",
+      "english": "Silence",
+      "count": 1
+    },
+    {
+      "source": "混乱",
+      "english": "Confusion",
+      "count": 1
+    },
+    {
+      "source": "睡眠",
+      "english": "Sleep",
+      "count": 1
+    },
+    {
+      "source": "麻痺",
+      "english": "Paralysis",
+      "count": 1
+    },
+    {
+      "source": "スタン",
+      "english": "Stun",
+      "count": 1
+    },
+    {
+      "source": "不死身",
+      "english": "Immortality",
+      "count": 1
+    },
+    {
+      "source": "HP再生",
+      "english": "HP Regen",
+      "count": 1
+    },
+    {
+      "source": "MP再生",
+      "english": "MP Regen",
+      "count": 1
+    },
+    {
+      "source": "物理回避",
+      "english": "Physical Evasion",
+      "count": 1
+    },
+    {
+      "source": "守りの霧",
+      "english": "Protective Mist",
+      "count": 1
+    },
+    {
+      "source": "反撃",
+      "english": "Counterattack",
+      "count": 1
+    },
+    {
+      "source": "魔法回避",
+      "english": "Magic Evasion",
+      "count": 1
+    },
+    {
+      "source": "炎の力",
+      "english": "Fire Power",
+      "count": 1
+    },
+    {
+      "source": "氷の力",
+      "english": "Ice Power",
+      "count": 1
+    },
+    {
+      "source": "雷の力",
+      "english": "Lightning Power",
+      "count": 1
+    },
+    {
+      "source": "異常防止",
+      "english": "Status Immunity",
+      "count": 1
+    },
+    {
+      "source": "消費MP減",
+      "english": "Reduced MP Cost",
+      "count": 1
+    },
+    {
+      "source": "出血",
+      "english": "Bleeding",
+      "count": 1
+    },
+    {
+      "source": "胃液",
+      "english": "Stomach Acid",
+      "count": 1
+    },
+    {
+      "source": "燃焼",
+      "english": "Burning",
+      "count": 1
+    },
+    {
+      "source": "氷結",
+      "english": "Frozen",
+      "count": 1
+    },
+    {
+      "source": "力貯め",
+      "english": "Charge Up",
+      "count": 1
+    },
+    {
+      "source": "HP再生rasubosu",
+      "english": "HP Regen (Final Boss)",
+      "count": 1
+    }
+  ],
+  "System": [
+    {
+      "source": "物理",
+      "english": "Physical",
+      "count": 1
+    },
+    {
+      "source": "吸収",
+      "english": "Drain",
+      "count": 1
+    },
+    {
+      "source": "炎",
+      "english": "Fire",
+      "count": 1
+    },
+    {
+      "source": "氷",
+      "english": "Ice",
+      "count": 1
+    },
+    {
+      "source": "雷",
+      "english": "Lightning",
+      "count": 1
+    },
+    {
+      "source": "水",
+      "english": "Water",
+      "count": 1
+    },
+    {
+      "source": "大地",
+      "english": "Earth",
+      "count": 1
+    },
+    {
+      "source": "風",
+      "english": "Wind",
+      "count": 1
+    },
+    {
+      "source": "神聖",
+      "english": "Holy",
+      "count": 1
+    },
+    {
+      "source": "暗黒",
+      "english": "Dark",
+      "count": 1
+    },
+    {
+      "source": "斧",
+      "english": "Axe",
+      "count": 1
+    },
+    {
+      "source": "爪",
+      "english": "Claws",
+      "count": 1
+    },
+    {
+      "source": "槍",
+      "english": "Spear",
+      "count": 1
+    },
+    {
+      "source": "剣",
+      "english": "Sword",
+      "count": 1
+    },
+    {
+      "source": "刀",
+      "english": "Katana",
+      "count": 1
+    },
+    {
+      "source": "弓",
+      "english": "Bow",
+      "count": 1
+    },
+    {
+      "source": "短剣",
+      "english": "Dagger",
+      "count": 1
+    },
+    {
+      "source": "槌",
+      "english": "Hammer",
+      "count": 1
+    },
+    {
+      "source": "杖",
+      "english": "Staff",
+      "count": 1
+    },
+    {
+      "source": "銃",
+      "english": "Gun",
+      "count": 1
+    },
+    {
+      "source": "一般防具",
+      "english": "General Armor",
+      "count": 1
+    },
+    {
+      "source": "魔法防具",
+      "english": "Magic Armor",
+      "count": 1
+    },
+    {
+      "source": "軽装防具",
+      "english": "Light Armor",
+      "count": 1
+    },
+    {
+      "source": "重装防具",
+      "english": "Heavy Armor",
+      "count": 1
+    },
+    {
+      "source": "小型盾",
+      "english": "Small Shield",
+      "count": 1
+    },
+    {
+      "source": "大型盾",
+      "english": "Large Shield",
+      "count": 1
+    },
+    {
+      "source": "Armors",
+      "english": "Armor",
+      "count": 1
+    },
+    {
+      "source": "To Title",
+      "english": "Title Screen",
+      "count": 1
+    }
+  ],
+  "Armors": [
+    {
+      "source": "普段着",
+      "english": "Everyday Clothes",
+      "count": 1
+    },
+    {
+      "source": "通気性の高い布の服。",
+      "english": "Light clothes made of breathable fabric.",
+      "count": 1
+    },
+    {
+      "source": "レザーベスト",
+      "english": "Leather Vest",
+      "count": 1
+    },
+    {
+      "source": "なめし皮で作られたベスト。",
+      "english": "A vest made of tanned hide.",
+      "count": 1
+    },
+    {
+      "source": "冒険者の服",
+      "english": "Travel Clothes",
+      "count": 1
+    },
+    {
+      "source": "過酷な旅にも耐えられる丈夫な服。",
+      "english": "Sturdy clothes for long, hard journeys.",
+      "count": 1
+    },
+    {
+      "source": "ハードレザー",
+      "english": "Hard Leather",
+      "count": 1
+    },
+    {
+      "source": "にかわで固めた硬皮のベスト。",
+      "english": "A leather vest stiffened with glue.",
+      "count": 1
+    },
+    {
+      "source": "ブリガンダイン",
+      "english": "Brigandine",
+      "count": 1
+    },
+    {
+      "source": "鋼板で補強したなめし皮製の服。",
+      "english": "Tanned leather reinforced with steel plates.",
+      "count": 1
+    },
+    {
+      "source": "バンダナ",
+      "english": "Bandana",
+      "count": 1
+    },
+    {
+      "source": "額を守る布製のハチマキ。",
+      "english": "A cloth band that protects the forehead.",
+      "count": 1
+    },
+    {
+      "source": "レザーバンダナ",
+      "english": "Leather Bandana",
+      "count": 1
+    },
+    {
+      "source": "額を守る皮製のハチマキ。",
+      "english": "A leather band that protects the forehead.",
+      "count": 1
+    },
+    {
+      "source": "毛皮の帽子",
+      "english": "Fur Hat",
+      "count": 1
+    },
+    {
+      "source": "毛皮で作られた帽子。",
+      "english": "A hat made of fur.",
+      "count": 1
+    },
+    {
+      "source": "ターバン",
+      "english": "Turban",
+      "count": 1
+    },
+    {
+      "source": "重ねて巻きつけて頭を守る厚手の布。",
+      "english": "Thick cloth wrapped in layers around the head.",
+      "count": 1
+    },
+    {
+      "source": "羽根付き帽子",
+      "english": "Feathered Hat",
+      "count": 1
+    },
+    {
+      "source": "極楽鳥の羽がついたオシャレな帽子。",
+      "english": "A stylish hat with a bird-of-paradise plume.",
+      "count": 1
+    },
+    {
+      "source": "木綿のローブ",
+      "english": "Cotton Robe",
+      "count": 1
+    },
+    {
+      "source": "木綿で作られた厚手のローブ。",
+      "english": "A thick cotton robe.",
+      "count": 1
+    },
+    {
+      "source": "絹のマント",
+      "english": "Silk Cape",
+      "count": 1
+    },
+    {
+      "source": "絹で作られた上質なマント。",
+      "english": "A cape of fine silk.",
+      "count": 1
+    },
+    {
+      "source": "術士のローブ",
+      "english": "Mage’s Robe",
+      "count": 1
+    },
+    {
+      "source": "裏地にルーン文字が刻まれたローブ。",
+      "english": "A robe with runes inscribed on the lining.",
+      "count": 1
+    },
+    {
+      "source": "ハーミットローブ",
+      "english": "Hermit’s Robe",
+      "count": 1
+    },
+    {
+      "source": "古の老賢者が身につけていたローブ。",
+      "english": "A robe once worn by an ancient sage.",
+      "count": 1
+    },
+    {
+      "source": "エレメンタルマント",
+      "english": "Elemental Cape",
+      "count": 1
+    },
+    {
+      "source": "精霊王の力が宿る究極のマント。",
+      "english": "A peerless cape imbued with the Spirit King’s power.",
+      "count": 1
+    },
+    {
+      "source": "銅の髪飾り",
+      "english": "Bronze Hairpin",
+      "count": 1
+    },
+    {
+      "source": "青銅で作られた髪飾り。",
+      "english": "A bronze hair ornament.",
+      "count": 1
+    },
+    {
+      "source": "サークレット",
+      "english": "Circlet",
+      "count": 1
+    },
+    {
+      "source": "鉄で作られたリング状の額飾り。",
+      "english": "A thin iron band worn around the brow.",
+      "count": 1
+    },
+    {
+      "source": "銀の髪飾り",
+      "english": "Silver Hairpin",
+      "count": 1
+    },
+    {
+      "source": "身につけた者の魔力を高める髪飾り。",
+      "english": "A hair ornament that boosts the wearer’s magic.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルサークレット",
+      "english": "Mithril Circlet",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた額飾り。",
+      "english": "A circlet of mithril, a magical metal.",
+      "count": 1
+    },
+    {
+      "source": "賢者の額冠",
+      "english": "Sage’s Crown",
+      "count": 1
+    },
+    {
+      "source": "古代魔法文明の技術で作られた額飾り。",
+      "english": "A crown crafted with ancient magical techniques.",
+      "count": 1
+    },
+    {
+      "source": "レザーアーマー",
+      "english": "Leather Armor",
+      "count": 1
+    },
+    {
+      "source": "なめし皮を重ねて組んだ鎧。\n",
+      "english": "Armor made of layered hides.",
+      "count": 1
+    },
+    {
+      "source": "ブロンズブレスト",
+      "english": "Bronze Breastplate",
+      "count": 1
+    },
+    {
+      "source": "青銅で作られた粗末な胸当て。",
+      "english": "A crude bronze breastplate.",
+      "count": 1
+    },
+    {
+      "source": "アイアンブレスト",
+      "english": "Iron Breastplate",
+      "count": 1
+    },
+    {
+      "source": "鋼板から打ち出した鉄の胸当て。",
+      "english": "A breastplate hammered from sheet steel.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルブレスト",
+      "english": "Mithril Breastplate",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた胸当て。",
+      "english": "A breastplate of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "ドラゴンスケイル",
+      "english": "Dragon Scale",
+      "count": 1
+    },
+    {
+      "source": "竜の鱗から作られた胸当て。",
+      "english": "A breastplate made of dragon scales.",
+      "count": 1
+    },
+    {
+      "source": "レザーキャップ",
+      "english": "Leather Cap",
+      "count": 1
+    },
+    {
+      "source": "なめし皮で作られた帽子。",
+      "english": "A cap made of tanned hide.",
+      "count": 1
+    },
+    {
+      "source": "ブロンズキャップ",
+      "english": "Bronze Cap",
+      "count": 1
+    },
+    {
+      "source": "青銅で補強された帽子。",
+      "english": "A cap reinforced with bronze.",
+      "count": 1
+    },
+    {
+      "source": "サレット",
+      "english": "Sallet",
+      "count": 1
+    },
+    {
+      "source": "鋼板を加工して作った帽子。",
+      "english": "A helmet shaped from sheet steel.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルキャップ",
+      "english": "Mithril Cap",
+      "count": 1
+    },
+    {
+      "source": "ミスリル銀糸で編まれた帽子。",
+      "english": "A cap woven from strands of mithril silver.",
+      "count": 1
+    },
+    {
+      "source": "ドラゴンスキン",
+      "english": "Dragonhide Cap",
+      "count": 1
+    },
+    {
+      "source": "竜の皮膚から作られた帽子。",
+      "english": "A cap made of dragon hide.",
+      "count": 1
+    },
+    {
+      "source": "チェインメイル",
+      "english": "Chain Mail",
+      "count": 1
+    },
+    {
+      "source": "鉄の鎖を組み上げて作った鎧。",
+      "english": "Armor made of interlocking iron rings.",
+      "count": 1
+    },
+    {
+      "source": "アイアンメイル",
+      "english": "Iron Mail",
+      "count": 1
+    },
+    {
+      "source": "鋼鉄製の鎧。",
+      "english": "A suit of steel armor.",
+      "count": 1
+    },
+    {
+      "source": "プレートメイル",
+      "english": "Plate Mail",
+      "count": 1
+    },
+    {
+      "source": "騎士が身につける板金鎧。",
+      "english": "A knight’s suit of plate armor.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルメイル",
+      "english": "Mithril Mail",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた鎧。",
+      "english": "Armor forged from magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "竜鱗の鎧",
+      "english": "Dragon Scale Mail",
+      "count": 1
+    },
+    {
+      "source": "竜の鱗から作られた鎧。",
+      "english": "Armor made of dragon scales.",
+      "count": 1
+    },
+    {
+      "source": "チェインコイフ",
+      "english": "Mail Coif",
+      "count": 1
+    },
+    {
+      "source": "頭部を覆う鉄鎖で編まれたフード。",
+      "english": "A hood of linked iron rings.",
+      "count": 1
+    },
+    {
+      "source": "アイアンヘルム",
+      "english": "Iron Helm",
+      "count": 1
+    },
+    {
+      "source": "鋼鉄製の兜。",
+      "english": "A steel helmet.",
+      "count": 1
+    },
+    {
+      "source": "ナイトヘルム",
+      "english": "Knight’s Helm",
+      "count": 1
+    },
+    {
+      "source": "騎士が身につける装飾された兜。",
+      "english": "An ornate helmet worn by knights.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルヘルム",
+      "english": "Mithril Helm",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた兜。",
+      "english": "A helmet of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "竜鱗の兜",
+      "english": "Dragon Helm",
+      "count": 1
+    },
+    {
+      "source": "竜の鱗から作られた兜。",
+      "english": "A helmet made of dragon scales.",
+      "count": 1
+    },
+    {
+      "source": "バックラー",
+      "english": "Buckler",
+      "count": 1
+    },
+    {
+      "source": "攻撃を受け流すための小型盾。",
+      "english": "A small shield for parrying blows.",
+      "count": 1
+    },
+    {
+      "source": "ラウンドシールド",
+      "english": "Round Shield",
+      "count": 1
+    },
+    {
+      "source": "鉄の枠で補強した木製の円盾。",
+      "english": "A round wooden shield with an iron rim.",
+      "count": 1
+    },
+    {
+      "source": "スパイクシールド",
+      "english": "Spiked Shield",
+      "count": 1
+    },
+    {
+      "source": "表面に攻撃用のトゲがついた円盾。",
+      "english": "A round shield with spikes for striking foes.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルバックラー",
+      "english": "Mithril Buckler",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた小型盾。",
+      "english": "A small shield of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "ドラゴンバックラー",
+      "english": "Dragon Buckler",
+      "count": 1
+    },
+    {
+      "source": "竜の鱗から作られた小型盾。",
+      "english": "A small shield made of dragon scales.",
+      "count": 1
+    },
+    {
+      "source": "ウッドシールド",
+      "english": "Wooden Shield",
+      "count": 1
+    },
+    {
+      "source": "堅木を重ね合わせて作った盾。",
+      "english": "A shield made of layers of hardwood.",
+      "count": 1
+    },
+    {
+      "source": "アイアンシールド",
+      "english": "Iron Shield",
+      "count": 1
+    },
+    {
+      "source": "鋼鉄製の盾。",
+      "english": "A steel shield.",
+      "count": 1
+    },
+    {
+      "source": "ナイトシールド",
+      "english": "Knight’s Shield",
+      "count": 1
+    },
+    {
+      "source": "グリフォンの紋章が刻まれた鋼の盾。",
+      "english": "A steel shield bearing a griffin crest.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルシールド",
+      "english": "Mithril Shield",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた盾。",
+      "english": "A shield of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "Doubles the droprates.",
+      "english": "Doubles the chance of item drops.",
+      "count": 1
+    }
+  ],
+  "Items": [
+    {
+      "source": "滅びた王国に伝わる剣。行動回数追加+20%",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 20%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+30%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 30%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+40%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 40%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+50%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 50%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+80%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 80%",
+      "count": 1
+    }
+  ],
+  "Weapons": [
+    {
+      "source": "ハンドアクス",
+      "english": "Hand Axe",
+      "count": 1
+    },
+    {
+      "source": "伐採に使う小型の斧。",
+      "english": "A small axe for felling trees.",
+      "count": 1
+    },
+    {
+      "source": "バトルアクス",
+      "english": "Battle Axe",
+      "count": 1
+    },
+    {
+      "source": "戦闘用に作られた両刃の斧。",
+      "english": "A double-edged axe made for battle.",
+      "count": 1
+    },
+    {
+      "source": "バルディッシュ",
+      "english": "Bardiche",
+      "count": 1
+    },
+    {
+      "source": "三日月型の刃をもつ戦斧。",
+      "english": "A battle axe with a crescent blade.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルアクス",
+      "english": "Mithril Axe",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた斧。",
+      "english": "An axe forged from magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "クリムゾンアクス",
+      "english": "Crimson Axe",
+      "count": 1
+    },
+    {
+      "source": "真紅に染め上げられた戦斧。",
+      "english": "A battle axe dyed deep red.",
+      "count": 1
+    },
+    {
+      "source": "魔斧ギガンテス",
+      "english": "Gigantes",
+      "count": 1
+    },
+    {
+      "source": "巨人族の英雄が使ったとされる重斧。",
+      "english": "A heavy axe said to have belonged to a giant hero.",
+      "count": 1
+    },
+    {
+      "source": "セスタス",
+      "english": "Cestus",
+      "count": 1
+    },
+    {
+      "source": "拳頭にトゲがついたグローブ。",
+      "english": "A glove with spikes across the knuckles.",
+      "count": 1
+    },
+    {
+      "source": "バグナウ",
+      "english": "Bagh Nakh",
+      "count": 1
+    },
+    {
+      "source": "短い４本の爪が取りつけられた格闘武器。",
+      "english": "A fist weapon with four short claws.",
+      "count": 1
+    },
+    {
+      "source": "アイアンクロウ",
+      "english": "Iron Claws",
+      "count": 1
+    },
+    {
+      "source": "鋼鉄のかぎ爪が仕込まれた手甲。",
+      "english": "A gauntlet fitted with hooked steel claws.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルクロウ",
+      "english": "Mithril Claws",
+      "count": 1
+    },
+    {
+      "source": "ミスリルのかぎ爪が仕込まれた手甲。",
+      "english": "A gauntlet fitted with hooked mithril claws.",
+      "count": 1
+    },
+    {
+      "source": "ドラゴンファング",
+      "english": "Dragon Fang",
+      "count": 1
+    },
+    {
+      "source": "竜牙の拳頭をもつ手甲。",
+      "english": "A gauntlet with dragon fangs over the knuckles.",
+      "count": 1
+    },
+    {
+      "source": "魔爪ゼファー",
+      "english": "Zephyr",
+      "count": 1
+    },
+    {
+      "source": "西風の名を冠する魔法の爪。",
+      "english": "Magic claws named for the west wind.",
+      "count": 1
+    },
+    {
+      "source": "スピア",
+      "english": "Spear",
+      "count": 1
+    },
+    {
+      "source": "突きに特化させた短めの槍。",
+      "english": "A short spear designed for thrusting.",
+      "count": 1
+    },
+    {
+      "source": "パルチザン",
+      "english": "Partisan",
+      "count": 1
+    },
+    {
+      "source": "幅広の刃をもった鋼鉄製の長槍。",
+      "english": "A long steel spear with a broad blade.",
+      "count": 1
+    },
+    {
+      "source": "ハルバード",
+      "english": "Halberd",
+      "count": 1
+    },
+    {
+      "source": "穂先に斧頭の取りつけられた槍。",
+      "english": "A spear with an axe head below the tip.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルスピア",
+      "english": "Mithril Spear",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた長槍。",
+      "english": "A long spear of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "ホーリーランス",
+      "english": "Holy Lance",
+      "count": 1
+    },
+    {
+      "source": "白き神の祝福を受けた聖なる槍。",
+      "english": "A sacred lance blessed by the White God.",
+      "count": 1
+    },
+    {
+      "source": "魔槍ゲイボルグ",
+      "english": "Gáe Bolg",
+      "count": 1
+    },
+    {
+      "source": "影の国に伝わる魔力を帯びた槍。",
+      "english": "An enchanted spear from the Land of Shadows.",
+      "count": 1
+    },
+    {
+      "source": "ショートソード",
+      "english": "Shortsword",
+      "count": 1
+    },
+    {
+      "source": "軽くて扱いやすい刀身の短い剣。",
+      "english": "A light, easy-to-handle sword with a short blade.",
+      "count": 1
+    },
+    {
+      "source": "ロングソード",
+      "english": "Longsword",
+      "count": 1
+    },
+    {
+      "source": "鋭い切れ味を誇る戦闘用の長剣。",
+      "english": "A long sword with a keen edge.",
+      "count": 1
+    },
+    {
+      "source": "ファルシオン",
+      "english": "Falchion",
+      "count": 1
+    },
+    {
+      "source": "反りのある刀身をもつ幅広の剣。",
+      "english": "A sword with a broad, curved blade.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルソード",
+      "english": "Mithril Sword",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた長剣。",
+      "english": "A longsword forged from magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "ルーンブレード",
+      "english": "Rune Blade",
+      "count": 1
+    },
+    {
+      "source": "刀身にルーン文字の刻まれた剣。",
+      "english": "A sword with runes etched into the blade.",
+      "count": 1
+    },
+    {
+      "source": "魔剣ティルヴィング",
+      "english": "Tyrfing",
+      "count": 1
+    },
+    {
+      "source": "勝利と災厄をもたらす魔剣。",
+      "english": "A magic sword that brings both victory and ruin.",
+      "count": 1
+    },
+    {
+      "source": "無銘の刀",
+      "english": "Unsigned Katana",
+      "count": 1
+    },
+    {
+      "source": "銘をもたない細身の刀。",
+      "english": "A slender blade with no smith’s mark.",
+      "count": 1
+    },
+    {
+      "source": "斬馬刀",
+      "english": "Zanbato",
+      "count": 1
+    },
+    {
+      "source": "破壊力に優れた太刀。",
+      "english": "A long blade that delivers devastating blows.",
+      "count": 1
+    },
+    {
+      "source": "虎徹",
+      "english": "Kotetsu",
+      "count": 1
+    },
+    {
+      "source": "名のある刀匠に鍛えられた業物の刀。",
+      "english": "A masterwork by a renowned swordsmith.",
+      "count": 1
+    },
+    {
+      "source": "霊銀の太刀",
+      "english": "Mithril Katana",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属で作られた太刀。",
+      "english": "A long blade forged from magical metal.",
+      "count": 1
+    },
+    {
+      "source": "七支刀",
+      "english": "Seven-Branch Sword",
+      "count": 1
+    },
+    {
+      "source": "破邪の力を秘めた古代刀。",
+      "english": "An ancient sword with the power to banish evil.",
+      "count": 1
+    },
+    {
+      "source": "妖刀ムラマサ",
+      "english": "Muramasa",
+      "count": 1
+    },
+    {
+      "source": "剣士たちの生き血を吸ってきた魔性の刀。",
+      "english": "A cursed blade that has tasted swordsmen’s blood.",
+      "count": 1
+    },
+    {
+      "source": "ショートボウ",
+      "english": "Shortbow",
+      "count": 1
+    },
+    {
+      "source": "狩猟用に作られた短めの弓。",
+      "english": "A short bow made for hunting.",
+      "count": 1
+    },
+    {
+      "source": "ロングボウ",
+      "english": "Longbow",
+      "count": 1
+    },
+    {
+      "source": "威力を高めた戦闘用の長弓。",
+      "english": "A powerful longbow built for battle.",
+      "count": 1
+    },
+    {
+      "source": "クロスボウ",
+      "english": "Crossbow",
+      "count": 1
+    },
+    {
+      "source": "強力なバネで矢を射出する石弓。",
+      "english": "A powerful spring propels the bolt.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルボウ",
+      "english": "Mithril Bow",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた弓。",
+      "english": "A bow made of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "エルブンボウ",
+      "english": "Elven Bow",
+      "count": 1
+    },
+    {
+      "source": "妖精の森に生える霊木から作られた弓。",
+      "english": "A bow of sacred wood from the fairy forest.",
+      "count": 1
+    },
+    {
+      "source": "魔弓アルテミス",
+      "english": "Artemis",
+      "count": 1
+    },
+    {
+      "source": "月の女神の名を冠する白銀の弓。",
+      "english": "A silver bow named for the moon goddess.",
+      "count": 1
+    },
+    {
+      "source": "ナイフ",
+      "english": "Knife",
+      "count": 1
+    },
+    {
+      "source": "日常生活にも使えるナイフ。",
+      "english": "A practical knife for everyday use.",
+      "count": 1
+    },
+    {
+      "source": "ダガー",
+      "english": "Dagger",
+      "count": 1
+    },
+    {
+      "source": "幅広の刀身をもつ戦闘用の短刀。",
+      "english": "A broad-bladed fighting knife.",
+      "count": 1
+    },
+    {
+      "source": "マインゴーシュ",
+      "english": "Main Gauche",
+      "count": 1
+    },
+    {
+      "source": "攻撃を受け流すこともできる短剣。",
+      "english": "A dagger that can also parry blows.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルナイフ",
+      "english": "Mithril Knife",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られたナイフ。",
+      "english": "A knife forged from magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "アサシンダガー",
+      "english": "Assassin’s Dagger",
+      "count": 1
+    },
+    {
+      "source": "暗殺者が好んで使う漆黒の短刀。",
+      "english": "A jet-black blade favored by assassins.",
+      "count": 1
+    },
+    {
+      "source": "魔刃ヴォーテクス",
+      "english": "Vortex",
+      "count": 1
+    },
+    {
+      "source": "竜巻の名を冠する魔法の短剣。",
+      "english": "A magic dagger named for a whirlwind.",
+      "count": 1
+    },
+    {
+      "source": "メイス",
+      "english": "Mace",
+      "count": 1
+    },
+    {
+      "source": "打撃力を高めた金属製の棍棒。",
+      "english": "A metal club designed to deliver crushing blows.",
+      "count": 1
+    },
+    {
+      "source": "フレイル",
+      "english": "Flail",
+      "count": 1
+    },
+    {
+      "source": "柄の先に鎖で鉄球をつないだ打撃武器。",
+      "english": "An iron ball chained to a handle.",
+      "count": 1
+    },
+    {
+      "source": "ウォーハンマー",
+      "english": "War Hammer",
+      "count": 1
+    },
+    {
+      "source": "戦闘用に作られた鋼鉄のハンマー。",
+      "english": "A steel hammer made for battle.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルメイス",
+      "english": "Mithril Mace",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた戦槌。",
+      "english": "A war hammer forged from magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "アースブレイカー",
+      "english": "Earthbreaker",
+      "count": 1
+    },
+    {
+      "source": "大地の力を秘めた魔法のハンマー。",
+      "english": "A magic hammer imbued with the earth’s power.",
+      "count": 1
+    },
+    {
+      "source": "魔槌ミョルニル",
+      "english": "Mjölnir",
+      "count": 1
+    },
+    {
+      "source": "“打ち砕くもの”の異名をもつ戦神の槌。",
+      "english": "The war god’s hammer, known as “the Crusher.”",
+      "count": 1
+    },
+    {
+      "source": "ウッドスタッフ",
+      "english": "Wooden Staff",
+      "count": 1
+    },
+    {
+      "source": "樫の木で作られた堅い杖。",
+      "english": "A sturdy oak staff.",
+      "count": 1
+    },
+    {
+      "source": "魔道士の杖",
+      "english": "Mage’s Staff",
+      "count": 1
+    },
+    {
+      "source": "精神集中を助ける宝珠のついた杖。",
+      "english": "A staff set with an orb that aids concentration.",
+      "count": 1
+    },
+    {
+      "source": "フォースワンド",
+      "english": "Force Wand",
+      "count": 1
+    },
+    {
+      "source": "術者の魔力を増幅させる銀製の杖。",
+      "english": "A silver wand that amplifies the caster’s magic.",
+      "count": 1
+    },
+    {
+      "source": "ミスリルロッド",
+      "english": "Mithril Rod",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルで作られた杖。",
+      "english": "A rod of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "霊木の杖",
+      "english": "Sacred Staff",
+      "count": 1
+    },
+    {
+      "source": "ヤドリギの老木から作られた杖。",
+      "english": "A staff carved from ancient mistletoe.",
+      "count": 1
+    },
+    {
+      "source": "魔杖アゾット",
+      "english": "Azoth",
+      "count": 1
+    },
+    {
+      "source": "賢者の石が埋め込まれた魔杖。",
+      "english": "A magic staff set with the philosopher’s stone.",
+      "count": 1
+    },
+    {
+      "source": "フリントロック",
+      "english": "Flintlock",
+      "count": 1
+    },
+    {
+      "source": "火打ち式の旧式拳銃。",
+      "english": "An old pistol with a flintlock mechanism.",
+      "count": 1
+    },
+    {
+      "source": "マスケット",
+      "english": "Musket",
+      "count": 1
+    },
+    {
+      "source": "銃士に支給される歩兵銃。",
+      "english": "A firearm issued to musketeers.",
+      "count": 1
+    },
+    {
+      "source": "ドラグーン",
+      "english": "Dragoon",
+      "count": 1
+    },
+    {
+      "source": "騎兵が使用するカービン銃。",
+      "english": "A carbine used by cavalry.",
+      "count": 1
+    },
+    {
+      "source": "霊銀銃",
+      "english": "Mithril Gun",
+      "count": 1
+    },
+    {
+      "source": "魔法の金属ミスリルの銃身をもつ銃。",
+      "english": "A gun with a barrel of magical mithril.",
+      "count": 1
+    },
+    {
+      "source": "ピースメイカー",
+      "english": "Peacemaker",
+      "count": 1
+    },
+    {
+      "source": "黒色火薬を用いたリボルバー式拳銃。",
+      "english": "A revolver that uses black powder.",
+      "count": 1
+    },
+    {
+      "source": "魔銃エーテルブラスト",
+      "english": "Aether Blast",
+      "count": 1
+    },
+    {
+      "source": "霊子を弾丸に換えて撃ち出す魔銃。",
+      "english": "A magic gun that fires bullets of spiritual energy.",
+      "count": 1
+    },
+    {
+      "source": "滅びた王国に伝わる剣。行動回数追加+20%",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 20%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+30%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 30%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+40%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 40%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+50%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 50%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+80%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 80%",
+      "count": 1
+    },
+    {
+      "source": "Sword originating from the ruined kingdom.\nBonus action chance+100%.",
+      "english": "A sword from a fallen kingdom.\nChance of an extra action: 100%",
+      "count": 1
+    }
+  ]
+}

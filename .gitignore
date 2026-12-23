@@ -1,0 +1,12 @@
+*
+!.gitignore
+!README.md
+!patch.py
+!rvdata2.py
+!test_patch.py
+!review.json
+!english.json
+!localize.py
+!test_localize.py
+!build_game.py
+!portable.py

@@ -1,0 +1,13 @@
+{
+  "release": "RJ259845",
+  "status": "Applied to the portable English edition and verified in the running game",
+  "home.dining_table.note": [
+    ["Dear Red Hood,", "It’s going to rain all night, so stay inside!", "The Big Bad Wolf is prowling around outside."],
+    ["Be a good girl and look after the house", "until I get back."],
+    ["Whatever you do, stay out of the basement.", "", "—Grandmother"]
+  ],
+  "inventory.category.armor": "Armor",
+  "skills.surrender.name": "Give Up",
+  "status.next_level": "To Next Level",
+  "quit.title": "Title Screen"
+}
