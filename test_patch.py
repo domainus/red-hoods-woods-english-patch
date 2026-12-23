@@ -43,7 +43,7 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
     assert "イニミニマニモ？" in readme and "English.exe" in readme
     assert "Press Enter" in readme and "Press Esc" in readme
     assert "Title Screen" in readme
-    assert "amulets" in (out / Path(HINT).name).read_text("utf-8-sig")
+    assert "necklaces" in (out / Path(HINT).name).read_text("utf-8-sig")
 
     def strings(name):
         root = rvdata2.loads((game / name).read_bytes())
@@ -83,6 +83,11 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
     _, skills = strings("Data/Skills.rvdata2")
     assert skills["Give Up"] == 1 and "Give up." not in skills
 
+    _, map002 = strings("Data/Map002.rvdata2")
+    assert map002["In no time, Red Hood was surrounded by spiders,"] == 1
+    assert map002["The fishman’s seed poured deep into her throat."] == 1
+    assert "In not time Red Hood was surrounded by spiders," not in map002
+
     scripts = rvdata2.loads((game / "Data/Scripts.rvdata2").read_bytes())
     vocab = None
     for entry in scripts.children:
@@ -96,6 +101,9 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
     assert 'PlayerPosError  = "Player starting position is not set."' in vocab
     assert 'EventOverflow   = "Common event calls exceeded the limit."' in vocab
     assert 'ExpNext         = "To next %s"' not in vocab
+    assert 'def self.formation;   "Formation";' in vocab
+    for verb in ("recovered", "gained", "lost", "was drained of"):
+        assert vocab.count(f'"%1$s {verb} %3$s %2$s!"') == 2, verb
     assert "wend down!" not in vocab
     assert "プレイヤーの初期位置" not in vocab
 

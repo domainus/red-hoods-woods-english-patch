@@ -10,6 +10,19 @@ import rvdata2
 
 source = Path(sys.argv[1])
 catalog = json.loads(Path(__file__).with_name("english.json").read_text("utf-8"))
+assert "Map002" in catalog and "Map030" in catalog
+assert any(
+    row["source"] == "In not time Red Hood was surrounded by spiders,"
+    and row["english"] == "In no time, Red Hood was surrounded by spiders,"
+    and row["count"] == 1
+    for row in catalog["Map002"]
+)
+assert any(
+    row["source"] == "Fishman sperm poured deep into Red Hood's throat."
+    and row["english"] == "The fishman’s seed poured deep into her throat."
+    and row["count"] == 1
+    for row in catalog["Map002"]
+)
 total = 0
 with TemporaryDirectory() as tmp:
     output = Path(tmp) / "Data"
@@ -20,6 +33,8 @@ with TemporaryDirectory() as tmp:
         original = (source / filename).read_bytes()
         result = rvdata2.loads((output / filename).read_bytes())
         expected = {r["source"].encode(): r["english"].encode() for r in rows}
+        assert sum(row["count"] * (row["english"].count("“") - row["english"].count("”"))
+                   for row in rows) == 0, name
         changed = 0
         for before, after in zip(rvdata2.iter_strings(rvdata2.loads(original)),
                                  rvdata2.iter_strings(result), strict=True):

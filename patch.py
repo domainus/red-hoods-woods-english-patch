@@ -26,7 +26,24 @@ NOTE_EDITS = [
     (OLD_SIGNATURE, "—Grandmother"),
 ]
 
+# The engine supplies battler, stat, amount. English puts the amount first.
 VOCAB_EDITS = [
+    ('def self.formation;   command(8);', 'def self.formation;   "Formation";'),
+    ('"Possession"', '"Owned"'),
+    ('"%s took initiative!"', '"%s took the initiative!"'),
+    ('"%s starts running away!"', '"%s tried to escape!"'),
+    ('"But the escape path was blocked!"', '"But the way was blocked!"'),
+    ('"%s Gold found!"', '"Found %s gold!"'),
+    ('"%s was dealt %s damage!"', '"%s took %s damage!"'),
+    ('"%s negated the magic!"', '"%s reflected the spell!"'),
+    ('"Drained %s %s from %s!"', '"%1$s was drained of %3$s %2$s!"'),
+    ('"%s was drained of %s %s!"', '"%1$s was drained of %3$s %2$s!"'),
+    *[
+        (f'{side}{kind:<10} = "%s {verb} %s %s!"',
+         f'{side}{kind:<10} = "%1$s {verb} %3$s %2$s!"')
+        for side in ("Enemy", "Actor")
+        for kind, verb in (("Recovery", "recovered"), ("Gain", "gained"), ("Loss", "lost"))
+    ],
     ('ExpNext         = "To next %s"', 'ExpNext         = "To Next %s"'),
     ('DebuffAdd       = "%s\'s %s wend down!"', 'DebuffAdd       = "%s\'s %s went down!"'),
     (
@@ -84,8 +101,8 @@ def revise(name, data):
     if name == HINT:
         text = (
             "Examine the crack in the basement several times.\n\n"
-            "You’ll find amulets that double the experience and gold you earn "
-            "and the chance that enemies will drop items.\n"
+            "You’ll find three necklaces. One doubles the experience you earn, "
+            "one doubles the gold you earn, and one doubles the chance of an item drop.\n"
         )
     else:
         original = data.decode("cp932").replace("\r\n", "\n")
@@ -118,8 +135,8 @@ Use the arrow keys to move or select a command.
 Press Enter to examine an object, confirm a choice, or advance text.
 Press Esc to open the menu or go back one step.
 
-To save, open the menu and choose Save. If the cursor stops on the
-blank row below Status, press Down once more to reach Save.
+To save, open the menu and choose Save. Formation is unavailable
+when Red Hood is alone.
 To leave the game, choose Quit, then Quit again. Choose Title Screen
 instead if you want to return to the title screen.
 

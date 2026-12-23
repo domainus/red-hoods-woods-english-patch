@@ -43,10 +43,20 @@ python3 test_localize.py /path/to/project/Data
 python3 test_patch.py /path/to/RJ259845.zip /path/to/project dist/RJ259845-English.7z
 ```
 
-The catalog covers 355 text occurrences in ten tables, including deposit
-dialogue and choices, gear, skills, enemy names and system terms. The deposit
-uses gold to match the G balance. The builder also edits Grandmother’s note,
-battle and error messages, the readme and the optional hint.
+The catalog covers 1,466 text occurrences in 41 tables. The grammar pass
+adds 550 entries affecting 845 occurrences across dialogue, signs, gear,
+skills, enemies, battle messages and menus. The explicit-scene pass adds
+266 entries covering the memory and defeat passages in Map002 and their
+Map030 counterparts. Text embedded in artwork remains outside this review.
+The deposit uses gold to match the G balance. The builder also edits
+Grandmother’s note, battle and error messages, the readme and the optional
+hint.
+
+Existing v0.1.0 installations can run RJ259845-English-Update.py beside
+English.exe with Python 3.11+ to apply the v0.2.0 text changes and keep
+backups in English-backup-v0.1.0. New installations can use the complete
+RJ259845-English.7z archive instead. make_update.py rebuilds that updater
+from extracted old and new patch overlays.
 
 The portable test compares the installed files with a fresh build and
 verifies all 74 original files plus a sample save. The localization test
@@ -54,7 +64,19 @@ restores source text in memory and compares serialized tables byte for byte.
 
 ## Runtime coverage
 
-Both launchers reached the inventory under GE-Proton10-34 at 640 × 480
+For the grammar pass, a fresh game showed the Formation label disabled
+with a solo party. A temporary save on Map007 exercised the wolf’s dialogue
+and the Kitchen Knife description. A separate engine test formatted all
+eight actor and enemy recovery, gain, loss and drain messages with a sample
+amount. The default font measurement of all catalog lines found no line
+over the test limits of 500 pixels for events and 610 for other text.
+These checks do not cover every menu column or dynamic substitution.
+
+For the explicit-scene pass, a temporary Map002 launch displayed the revised
+Poisonous Spider memory text under GE-Proton10-34. The same font measurement
+passed for the updated catalog.
+
+For v0.1.0, both launchers reached the inventory under GE-Proton10-34 at 640 × 480
 on the same clean extraction. Earlier tests of the same loose data covered
 the note, menus, selected equipment, Meteor Shower and the deposit event.
 Temporary saves provided access to Map006 and sample gear. Normal progression

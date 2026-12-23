@@ -101,6 +101,51 @@
       "source": "　ちゃんと後で二倍にして返しますからね」",
       "english": "Come back later and I’ll give you twice as much.”",
       "count": 1
+    },
+    {
+      "source": "「To reinforce this weapon you'll need",
+      "english": "“To reinforce this weapon, you’ll need",
+      "count": 30
+    },
+    {
+      "source": "「Looks like you don't have enough",
+      "english": "“It looks like you don’t have enough",
+      "count": 30
+    },
+    {
+      "source": "「Which weapon would you like to reinforce?」",
+      "english": "“Which weapon would you like to reinforce?”",
+      "count": 1
+    },
+    {
+      "source": " 5 Reinforcement Stones.」",
+      "english": " 5 Reinforcement Stones.”",
+      "count": 24
+    },
+    {
+      "source": "「Reinforce it?」",
+      "english": "“Reinforce it?”",
+      "count": 30
+    },
+    {
+      "source": "「Done! Reinforcement complete!」",
+      "english": "“Done! Reinforcement complete!”",
+      "count": 30
+    },
+    {
+      "source": " Reinforcement Stones…」",
+      "english": " Reinforcement Stones…”",
+      "count": 30
+    },
+    {
+      "source": " 10 Reinforcement Stones.」",
+      "english": " 10 Reinforcement Stones.”",
+      "count": 6
+    },
+    {
+      "source": "「Leave it to me!」",
+      "english": "“Leave it to me!”",
+      "count": 1
     }
   ],
   "Classes": [
@@ -285,6 +330,21 @@
       "source": "魔神",
       "english": "Demon God",
       "count": 1
+    },
+    {
+      "source": "Cropse-eater Plant",
+      "english": "Corpse-Eating Plant",
+      "count": 1
+    },
+    {
+      "source": "Man-eating Fish",
+      "english": "Man-Eating Fish",
+      "count": 1
+    },
+    {
+      "source": "Incandecent Demon King",
+      "english": "Incandescent Demon King",
+      "count": 1
     }
   ],
   "Skills": [
@@ -306,6 +366,626 @@
     {
       "source": "Give up.",
       "english": "Give Up",
+      "count": 1
+    },
+    {
+      "source": "Cure all ailments.",
+      "english": "Remove all ailments.",
+      "count": 1
+    },
+    {
+      "source": "Focus on defense, reducing the incoming damage.",
+      "english": "Focus on defense to reduce incoming damage.",
+      "count": 1
+    },
+    {
+      "source": "Used by enemies. The user retreats\nfrom the combat.",
+      "english": "Enemy skill. The user flees from battle.",
+      "count": 1
+    },
+    {
+      "source": " breaths out a gout of flames!",
+      "english": " breathes fire!",
+      "count": 1
+    },
+    {
+      "source": " breaths out a chilling wind!",
+      "english": " breathes out a freezing wind!",
+      "count": 1
+    },
+    {
+      "source": " breaths out Numbing Breath!",
+      "english": " uses Numbing Breath!",
+      "count": 1
+    },
+    {
+      "source": " moves to trip the enemy!",
+      "english": " tries to trip the enemy!",
+      "count": 1
+    },
+    {
+      "source": " rams!",
+      "english": " charges!",
+      "count": 1
+    },
+    {
+      "source": "Drain HP of the target enemy.",
+      "english": "Drain HP from one enemy.",
+      "count": 3
+    },
+    {
+      "source": "Restore HP of the user.",
+      "english": "Restore the user’s HP.",
+      "count": 1
+    },
+    {
+      "source": "Restore HP of the target ally.",
+      "english": "Restore one ally’s HP.",
+      "count": 3
+    },
+    {
+      "source": "Restore HP of all allies.",
+      "english": "Restore HP to all allies.",
+      "count": 2
+    },
+    {
+      "source": "Revive a fallen ally and greatly\nrestore their HP.",
+      "english": "Revive a fallen ally and restore\nmuch of their HP.",
+      "count": 1
+    },
+    {
+      "source": "Blessing of Shield",
+      "english": "Blessing of the Shield",
+      "count": 1
+    },
+    {
+      "source": " casts Blessing of Shield!",
+      "english": " casts Blessing of the Shield!",
+      "count": 1
+    },
+    {
+      "source": "Curse of Shield",
+      "english": "Curse of the Shield",
+      "count": 1
+    },
+    {
+      "source": " casts Curse of Shield!",
+      "english": " casts Curse of the Shield!",
+      "count": 1
+    },
+    {
+      "source": "Drain MP of the target enemy.",
+      "english": "Drain MP from one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal Fire damage to the target enemy.",
+      "english": "Deal fire damage to one enemy.",
+      "count": 2
+    },
+    {
+      "source": " mows down!",
+      "english": " strikes all enemies!",
+      "count": 1
+    },
+    {
+      "source": "Increases Attack of all allies by a bit\nfor 5 turns.",
+      "english": "Slightly raise all allies’ Attack for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Axe Skill.\nDeliver powerful blows to 3 enemies.",
+      "english": "Axe skill. Strike 3 enemies with powerful blows.",
+      "count": 1
+    },
+    {
+      "source": "Axe Skill.\nDeliver powerful blows to all enemies.",
+      "english": "Axe skill. Strike all enemies with powerful blows.",
+      "count": 1
+    },
+    {
+      "source": "Deal damage to the target enemy and stun them.\nThe damage scales with both Attack and Defense.",
+      "english": "Damage and stun one enemy.\nDamage scales with Attack and Defense.",
+      "count": 1
+    },
+    {
+      "source": "chakra",
+      "english": "Chakra",
+      "count": 1
+    },
+    {
+      "source": "Block enemy attacks and counterattack\nfor 3 turns.",
+      "english": "Block enemy attacks and counter for 3 turns.",
+      "count": 1
+    },
+    {
+      "source": "Stance of Crouching Tiger",
+      "english": "Crouching Tiger Stance",
+      "count": 1
+    },
+    {
+      "source": " takes Stance of Crouching Tiger!",
+      "english": " assumes the Crouching Tiger Stance!",
+      "count": 1
+    },
+    {
+      "source": "Deliver powerful, armor-piercing blows to all\nenemies. Preemptive.",
+      "english": "Strike first with a powerful armor-piercing\nattack against all enemies.",
+      "count": 1
+    },
+    {
+      "source": " throws Umbral Kick!",
+      "english": " delivers an Umbral Kick!",
+      "count": 1
+    },
+    {
+      "source": "Claw skill. Deliver two powerful, armor-piercing\nblows to the target enemy.",
+      "english": "Claw skill. Strike one enemy twice with\npowerful armor-piercing blows.",
+      "count": 1
+    },
+    {
+      "source": "Automatically protect low-HP allies for\none turn.",
+      "english": "Protect allies with low HP for 1 turn.",
+      "count": 1
+    },
+    {
+      "source": " protects companions.",
+      "english": " protects the party.",
+      "count": 1
+    },
+    {
+      "source": "Make enemies target the user more for\nfive turns.",
+      "english": "Draw enemy attacks for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": " grabs enemy attention!",
+      "english": " draws the enemy’s attention!",
+      "count": 1
+    },
+    {
+      "source": "Make the user nearly immune to physical\nattacks for three turns.",
+      "english": "Make the user nearly immune to physical\nattacks for 3 turns.",
+      "count": 1
+    },
+    {
+      "source": "Greatly increase Defense of all allies for\nfive turns.",
+      "english": "Greatly raise all allies’ Defense for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Spear skill.\nDeliver 2 powerful blows to 3 enemies.",
+      "english": "Spear skill. Strike 3 enemies twice each\nwith powerful blows.",
+      "count": 1
+    },
+    {
+      "source": "Deliver a powerful blow to the target enemy and\nsilence them. The damage scales with Mag and Atk.",
+      "english": "Strike one enemy hard and silence them.\nDamage scales with Magic and Attack.",
+      "count": 1
+    },
+    {
+      "source": "Greatly increase Resistance of the caster\nfor 3 turns.",
+      "english": "Greatly raise the caster’s Resistance for 3 turns.",
+      "count": 1
+    },
+    {
+      "source": "Adds fire, lightning, and cold attribute\nto the user's attacks for 5 turns.",
+      "english": "Imbue the user’s attacks with fire, lightning\nand ice for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Deliver a powerful, Holy-attributed attack to\nall enemies. The damage scales with Atk and Mag.",
+      "english": "Deal heavy holy damage to all enemies.\nDamage scales with Attack and Magic.",
+      "count": 1
+    },
+    {
+      "source": " pierces through!",
+      "english": " pierces the target!",
+      "count": 1
+    },
+    {
+      "source": "Increase the users' TP by a bit.",
+      "english": "Slightly increase the user’s TP.",
+      "count": 1
+    },
+    {
+      "source": " clears thoughts!",
+      "english": " clears their mind!",
+      "count": 1
+    },
+    {
+      "source": "Return of Swallow",
+      "english": "Return of the Swallow",
+      "count": 1
+    },
+    {
+      "source": " uses Return of Swallow!",
+      "english": " uses Return of the Swallow!",
+      "count": 1
+    },
+    {
+      "source": " delivers disarming blow!",
+      "english": " delivers a disarming blow!",
+      "count": 1
+    },
+    {
+      "source": " delivers dislodging blow!",
+      "english": " delivers a dislodging blow!",
+      "count": 1
+    },
+    {
+      "source": "Greatly increases the user's Speed for\nfive turns.",
+      "english": "Greatly raise the user’s Speed for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Attack 3 enemies at random.\nThe damage scales with both Attack and Speed.",
+      "english": "Attack 3 enemies at random.\nDamage scales with Attack and Speed.",
+      "count": 1
+    },
+    {
+      "source": "Attack all enemies 3 times. The damage\nscales with both Attack and Speed.",
+      "english": "Attack all enemies 3 times.\nDamage scales with Attack and Speed.",
+      "count": 1
+    },
+    {
+      "source": "Makes the user less likely to be targeted\nfor five turns.",
+      "english": "Make the user less likely to be targeted\nfor 5 turns.",
+      "count": 1
+    },
+    {
+      "source": " erases the presence!",
+      "english": " slips out of sight!",
+      "count": 1
+    },
+    {
+      "source": "Greatly increases Luck of the user for\neight turns",
+      "english": "Greatly raise the user’s Luck for 8 turns.",
+      "count": 1
+    },
+    {
+      "source": "Assassin Edge",
+      "english": "Assassin’s Edge",
+      "count": 1
+    },
+    {
+      "source": " uses Assassin Edge!",
+      "english": " uses Assassin’s Edge!",
+      "count": 1
+    },
+    {
+      "source": "Increases Defense of all allies for\nthree turns.",
+      "english": "Raise all allies’ Defense for 3 turns.",
+      "count": 1
+    },
+    {
+      "source": "Give all allies HP Regen for four turns.",
+      "english": "Grant all allies HP regeneration for 4 turns.",
+      "count": 1
+    },
+    {
+      "source": " breaths out Fairy Breath!",
+      "english": " uses Fairy Breath!",
+      "count": 1
+    },
+    {
+      "source": "Damage all enemies with a holy-attributed\nattack scaling with Magic.",
+      "english": "Deal holy damage to all enemies.\nDamage scales with Magic.",
+      "count": 1
+    },
+    {
+      "source": "Greatly increase Defense and Resistance of\nall allies for seven turns.",
+      "english": "Greatly raise all allies’ Defense and\nResistance for 7 turns.",
+      "count": 1
+    },
+    {
+      "source": "Reflect enemy sorceries for one turn.",
+      "english": "Reflect enemy spells for 1 turn.",
+      "count": 1
+    },
+    {
+      "source": "Greatly increase the user's Magic for\nfive turns.",
+      "english": "Greatly raise the user’s Magic for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Enchance Magic",
+      "english": "Enhance Magic",
+      "count": 1
+    },
+    {
+      "source": " uses Enchance Magic!",
+      "english": " uses Enhance Magic!",
+      "count": 1
+    },
+    {
+      "source": "Give the user MP Regen for four turns.",
+      "english": "Grant the user MP regeneration for 4 turns.",
+      "count": 1
+    },
+    {
+      "source": "The user becomes immune to magical attacks\nfor three turns.",
+      "english": "Make the user immune to magic for 3 turns.",
+      "count": 1
+    },
+    {
+      "source": "All allies become immune to ailments for\nfive turns.",
+      "english": "Make all allies immune to ailments for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Greatly reduce the user's MP consumption\nfor five turns.",
+      "english": "Greatly reduce the user’s MP costs for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Increase Magic of the target ally.",
+      "english": "Raise one ally’s Magic.",
+      "count": 1
+    },
+    {
+      "source": " commands!",
+      "english": " gives an order!",
+      "count": 2
+    },
+    {
+      "source": "All Attack",
+      "english": "Attack All",
+      "count": 1
+    },
+    {
+      "source": "Release a gout of flames from the palm,\nburning down the target enemy.",
+      "english": "Scorch one enemy with a burst of flame\nfrom the palm of your hand.",
+      "count": 1
+    },
+    {
+      "source": " quickly moves!",
+      "english": " steps aside!",
+      "count": 1
+    },
+    {
+      "source": "As long as this song lasts, even the dead\ncan be brought back.",
+      "english": "While this song lasts, even the dead\ncan return to life.",
+      "count": 1
+    },
+    {
+      "source": "Restore half of HP and cleanse ailments.",
+      "english": "Restore half of the user’s HP and cure ailments.",
+      "count": 1
+    },
+    {
+      "source": "Increase Attack and Defense of all allies.",
+      "english": "Raise all allies’ Attack and Defense.",
+      "count": 1
+    },
+    {
+      "source": "Dark Side Moon",
+      "english": "Dark Side of the Moon",
+      "count": 1
+    },
+    {
+      "source": " casts Dark Side Moon!",
+      "english": " casts Dark Side of the Moon!",
+      "count": 1
+    },
+    {
+      "source": "Rain hail upon 3 enemies and freeze them.",
+      "english": "Rain hail on 3 enemies and freeze them.",
+      "count": 1
+    },
+    {
+      "source": "Throughly burn all enemies and set them on fire.",
+      "english": "Scorch all enemies and set them ablaze.",
+      "count": 1
+    },
+    {
+      "source": " heralds fall!",
+      "english": " heralds doom!",
+      "count": 1
+    },
+    {
+      "source": "Deal damage to the target enemy.",
+      "english": "Deal damage to one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Attack the target enemy twice.",
+      "english": "Attack one enemy twice.",
+      "count": 1
+    },
+    {
+      "source": "Deal cold damage to all enemies.",
+      "english": "Deal ice damage to all enemies.",
+      "count": 3
+    },
+    {
+      "source": "Paralyze the target enemy.",
+      "english": "Paralyze one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Stun the target enemy.",
+      "english": "Stun one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Deal damage to the target enemy and stun them.",
+      "english": "Deal damage to one enemy and stun them.",
+      "count": 1
+    },
+    {
+      "source": "Increase Attack of the target ally.",
+      "english": "Raise one ally’s Attack.",
+      "count": 2
+    },
+    {
+      "source": "Increase Defense of the target ally.",
+      "english": "Raise one ally’s Defense.",
+      "count": 1
+    },
+    {
+      "source": "Increase Resistance of the target ally.",
+      "english": "Raise one ally’s Resistance.",
+      "count": 1
+    },
+    {
+      "source": "Increase Speed of the target ally.",
+      "english": "Raise one ally’s Speed.",
+      "count": 1
+    },
+    {
+      "source": "Reduce Attack of all enemies.",
+      "english": "Lower all enemies’ Attack.",
+      "count": 1
+    },
+    {
+      "source": "Reduce Defense of all enemies.",
+      "english": "Lower all enemies’ Defense.",
+      "count": 1
+    },
+    {
+      "source": "Reduce Resistance of all enemies.",
+      "english": "Lower all enemies’ Resistance.",
+      "count": 1
+    },
+    {
+      "source": "Reduce Speed of all enemies.",
+      "english": "Lower all enemies’ Speed.",
+      "count": 1
+    },
+    {
+      "source": "Deal cold damage to the target enemy.",
+      "english": "Deal ice damage to one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Deal lightning damage to the target enemy.",
+      "english": "Deal lightning damage to one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Deal water damage to the target enemy.",
+      "english": "Deal water damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal earth damage to the target enemy.",
+      "english": "Deal earth damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal wind damage to the target enemy.",
+      "english": "Deal wind damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal holy damage to the target enemy.",
+      "english": "Deal holy damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal dark damage to the target enemy.",
+      "english": "Deal dark damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal pure damage to the target enemy.",
+      "english": "Deal pure damage to one enemy.",
+      "count": 2
+    },
+    {
+      "source": "For 5 turns make attacks fire-attributed.",
+      "english": "Imbue attacks with fire for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "For 5 turns make attacks cold-attributed.",
+      "english": "Imbue attacks with ice for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "For 5 turns make attacks lightning-attributed.",
+      "english": "Imbue attacks with lightning for 5 turns.",
+      "count": 1
+    },
+    {
+      "source": "Deal heavy damage to the target enemy.",
+      "english": "Deal heavy damage to one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Remove all buffs from the target enemy.",
+      "english": "Remove all buffs from one enemy.",
+      "count": 1
+    },
+    {
+      "source": "Deal unavoidable damage to the target enemy\nand lower their Attack.",
+      "english": "Deal unavoidable damage to one enemy\nand lower their Attack.",
+      "count": 1
+    },
+    {
+      "source": "Deal unavoidable damage to the target enemy\nand lower their Defense.",
+      "english": "Deal unavoidable damage to one enemy\nand lower their Defense.",
+      "count": 1
+    },
+    {
+      "source": "Deliver two powerful blows to the target enemy.\nThe damage scales with both Attack and Luck.",
+      "english": "Deliver two powerful blows to one enemy.\nThe damage scales with both Attack and Luck.",
+      "count": 1
+    },
+    {
+      "source": "Drown and silence the target enemy.",
+      "english": "Drown and silence one enemy.",
+      "count": 2
+    },
+    {
+      "source": "Berserker's Roar",
+      "english": "Berserker’s Roar",
+      "count": 1
+    },
+    {
+      "source": " uses Berserker's Roar!",
+      "english": " uses Berserker’s Roar!",
+      "count": 1
+    },
+    {
+      "source": "Berserker's Dance",
+      "english": "Berserker’s Dance",
+      "count": 1
+    },
+    {
+      "source": " erupts into Berserker's Dance!",
+      "english": " erupts into Berserker’s Dance!",
+      "count": 1
+    },
+    {
+      "source": "Increase the user's Attack, Defense, and Speed.",
+      "english": "Increase the user’s Attack, Defense, and Speed.",
+      "count": 1
+    },
+    {
+      "source": "Robber's Rotten Luck",
+      "english": "Robber’s Rotten Luck",
+      "count": 1
+    },
+    {
+      "source": " uses Robber's Rotten Luck!",
+      "english": " uses Robber’s Rotten Luck!",
+      "count": 1
+    },
+    {
+      "source": "Restore half of the user's MP.",
+      "english": "Restore half of the user’s MP.",
+      "count": 1
+    },
+    {
+      "source": "King's Order",
+      "english": "King’s Order",
+      "count": 2
+    },
+    {
+      "source": "'s magic roars…",
+      "english": "’s magic roars…",
       "count": 1
     }
   ],
@@ -438,6 +1118,66 @@
     {
       "source": "HP再生rasubosu",
       "english": "HP Regen (Final Boss)",
+      "count": 1
+    },
+    {
+      "source": " was turned confused!",
+      "english": " became confused!",
+      "count": 1
+    },
+    {
+      "source": " is sleeping……",
+      "english": " is asleep…",
+      "count": 1
+    },
+    {
+      "source": " can't move from the numbness!",
+      "english": " is too numb to move!",
+      "count": 1
+    },
+    {
+      "source": " lost balance!",
+      "english": " stumbled!",
+      "count": 2
+    },
+    {
+      "source": " recovered the balance!",
+      "english": " regained their balance!",
+      "count": 1
+    },
+    {
+      "source": " can't stand right……",
+      "english": " can’t stand up straight…",
+      "count": 1
+    },
+    {
+      "source": " was covered in a gastric juice!",
+      "english": " was drenched in stomach acid!",
+      "count": 1
+    },
+    {
+      "source": " is melting in the gastric juice!",
+      "english": " is dissolving in stomach acid!",
+      "count": 1
+    },
+    {
+      "source": " broke from the ice!",
+      "english": " broke free of the ice!",
+      "count": 1
+    },
+    {
+      "source": "'s body is too numb to move!",
+      "english": "’s body is too numb to move!",
+      "count": 1
+    },
+    {
+      "source": "'s bleeding stopped.",
+      "english": "’s bleeding stopped.",
+      "count": 1
+    },
+    {
+      "source": "'s song stopped.",
+      "english": "’s song stopped.",
       "count": 1
     }
   ],
@@ -580,6 +1320,16 @@
     {
       "source": "To Title",
       "english": "Title Screen",
+      "count": 1
+    },
+    {
+      "source": "MaxHP",
+      "english": "Max HP",
+      "count": 1
+    },
+    {
+      "source": "MaxMP",
+      "english": "Max MP",
       "count": 1
     }
   ],
@@ -1078,6 +1828,86 @@
       "source": "Doubles the droprates.",
       "english": "Doubles the chance of item drops.",
       "count": 1
+    },
+    {
+      "source": "Cherished red hood received from grandma.",
+      "english": "A treasured red hood from Grandma.",
+      "count": 1
+    },
+    {
+      "source": "Increases critical strike chance.",
+      "english": "Increases the chance of a critical hit.",
+      "count": 1
+    },
+    {
+      "source": "Halves attributed damage taken.",
+      "english": "Halves incoming elemental damage.",
+      "count": 1
+    },
+    {
+      "source": "Metal belt with the name of the god of war\ncraved into it.",
+      "english": "A metal belt engraved with the name\nof the god of war.",
+      "count": 1
+    },
+    {
+      "source": "Belf of the Warrior",
+      "english": "Belt of the Warrior",
+      "count": 1
+    },
+    {
+      "source": "Earrings enchanced with protective magic.",
+      "english": "Earrings enchanted with protective magic.",
+      "count": 1
+    },
+    {
+      "source": "Amulet holding a fragment of power of the king\nof gods. Grants regeneration.",
+      "english": "An amulet imbued with a fraction of the divine\nking’s power. Grants regeneration.",
+      "count": 1
+    },
+    {
+      "source": "Boots wrapped in the power of the wind.",
+      "english": "Boots imbued with the power of the wind.",
+      "count": 1
+    },
+    {
+      "source": "Protects from every ailment in the world.",
+      "english": "Protects against all ailments.",
+      "count": 1
+    },
+    {
+      "source": "Mysterious liquid. Increases HP.",
+      "english": "A mysterious liquid that increases HP.",
+      "count": 1
+    },
+    {
+      "source": "Mysterious liquid. Increases MP.",
+      "english": "A mysterious liquid that increases MP.",
+      "count": 1
+    },
+    {
+      "source": "Bouquet thrown away by the goddess.\nGrants MP regeneration.",
+      "english": "A bouquet the goddess discarded.\nGrants MP regeneration.",
+      "count": 1
+    },
+    {
+      "source": "Goddess' Bouquet",
+      "english": "Goddess’s Bouquet",
+      "count": 1
+    },
+    {
+      "source": "Prevents critical strikes against the wielder.",
+      "english": "Protects the wearer from critical hits.",
+      "count": 1
+    },
+    {
+      "source": "Doubles the experience gained from defeating\nenemies.",
+      "english": "Doubles the experience earned in battle.",
+      "count": 1
+    },
+    {
+      "source": "Doubles the gold gained from enemies.",
+      "english": "Doubles the gold earned in battle.",
+      "count": 1
     }
   ],
   "Items": [
@@ -1104,6 +1934,236 @@
     {
       "source": "Sword originating from the ruined kingdom.\nBonus action chance+80%.",
       "english": "A sword from a fallen kingdom.\nChance of an extra action: 80%",
+      "count": 1
+    },
+    {
+      "source": "Completely restores HP.\nCan be refilled at home.",
+      "english": "Fully restores HP.\nRefill it at home.",
+      "count": 1
+    },
+    {
+      "source": "Completely restores MP.\nCan be refilled at home.",
+      "english": "Fully restores MP.\nRefill it at home.",
+      "count": 1
+    },
+    {
+      "source": "Cures Poison.",
+      "english": "Cures poisoning.",
+      "count": 1
+    },
+    {
+      "source": "Cures Bleed.",
+      "english": "Stops bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Bleed-stopper",
+      "english": "Bleeding Remedy",
+      "count": 1
+    },
+    {
+      "source": "Cures Blind.",
+      "english": "Cures blindness.",
+      "count": 1
+    },
+    {
+      "source": "Cure all ailments.",
+      "english": "Cures all ailments.",
+      "count": 1
+    },
+    {
+      "source": "Completely restores HP and MP.\nUnrecoverable.",
+      "english": "Fully restores HP and MP.\nCannot be refilled.",
+      "count": 1
+    },
+    {
+      "source": "Mirror that returns those who look into it\nback home.",
+      "english": "Look into this mirror to return home.",
+      "count": 1
+    },
+    {
+      "source": "Ore used for reinforcing weapons.",
+      "english": "An ore used to reinforce weapons.",
+      "count": 1
+    },
+    {
+      "source": "Sprinkled on the body, it deceives enemies' vision.",
+      "english": "Sprinkle this powder on yourself to evade detection.",
+      "count": 1
+    },
+    {
+      "source": "Gives MP Regen for a few turns.",
+      "english": "Grants MP regeneration for a few turns.",
+      "count": 1
+    },
+    {
+      "source": "Reflects enemy magic for a few turns.",
+      "english": "Reflects enemy spells for a few turns.",
+      "count": 1
+    },
+    {
+      "source": "Puts the target enemy to sleep.",
+      "english": "Puts one enemy to sleep.",
+      "count": 1
+    },
+    {
+      "source": "Iron ball on a chain.\nHits all enemies.",
+      "english": "An iron ball on a chain.\nHits all enemies.",
+      "count": 5
+    },
+    {
+      "source": "Blunted, it's of no use now.",
+      "english": "The blade is too dull to use.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n10% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n10% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n20% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n20% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n30% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n30% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n40% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n40% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n50% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n50% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n10% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n10% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n20% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n20% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n30% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n30% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n40% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n40% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n50% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n50% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+20%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +20%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+30%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +30%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+40%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +40%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+50%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +50%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+60%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +60%.",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+3.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +3.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun",
+      "english": "Machine Gun",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+4.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +4.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+1",
+      "english": "Machine Gun+1",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+5.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +5.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+2",
+      "english": "Machine Gun+2",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+6.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +6.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+3",
+      "english": "Machine Gun+3",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+7.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +7.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+4",
+      "english": "Machine Gun+4",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow",
+      "english": "Hunter’s Bow",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+1",
+      "english": "Hunter’s Bow+1",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+2",
+      "english": "Hunter’s Bow+2",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+3",
+      "english": "Hunter’s Bow+3",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+4",
+      "english": "Hunter’s Bow+4",
       "count": 1
     }
   ],
@@ -1736,6 +2796,3088 @@
     {
       "source": "Sword originating from the ruined kingdom.\nBonus action chance+100%.",
       "english": "A sword from a fallen kingdom.\nChance of an extra action: 100%",
+      "count": 1
+    },
+    {
+      "source": "Iron ball on a chain.\nHits all enemies.",
+      "english": "An iron ball on a chain.\nHits all enemies.",
+      "count": 6
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n10% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n10% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n20% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n20% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n30% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n30% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n40% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n40% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n50% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n50% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n10% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n10% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n20% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n20% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n30% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n30% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n40% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n40% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n50% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n50% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+20%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +20%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+30%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +30%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+40%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +40%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+50%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +50%.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+60%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +60%.",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+3.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +3.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun",
+      "english": "Machine Gun",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+4.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +4.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+1",
+      "english": "Machine Gun+1",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+5.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +5.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+2",
+      "english": "Machine Gun+2",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+6.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +6.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+3",
+      "english": "Machine Gun+3",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+7.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +7.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+4",
+      "english": "Machine Gun+4",
+      "count": 1
+    },
+    {
+      "source": "Kitchen knife covered in blood.\n80% to instantly kill.",
+      "english": "A bloodstained kitchen knife.\n80% chance of an instant kill.",
+      "count": 1
+    },
+    {
+      "source": "Deals double damage to bleeding enemies.\n100% chance to apply Bleed.",
+      "english": "Deals double damage to bleeding enemies.\n100% chance to cause bleeding.",
+      "count": 1
+    },
+    {
+      "source": "Bow commonly used by hunters.\nCritical strike chance+75%.",
+      "english": "A bow favored by hunters.\nCritical hit chance +75%.",
+      "count": 1
+    },
+    {
+      "source": "Extremely heavy machine-gun.\nAttack count+9.",
+      "english": "An extremely heavy machine gun.\nNumber of attacks +9.",
+      "count": 1
+    },
+    {
+      "source": "Machine-gun+5",
+      "english": "Machine Gun+5",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow",
+      "english": "Hunter’s Bow",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+1",
+      "english": "Hunter’s Bow+1",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+2",
+      "english": "Hunter’s Bow+2",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+3",
+      "english": "Hunter’s Bow+3",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+4",
+      "english": "Hunter’s Bow+4",
+      "count": 1
+    },
+    {
+      "source": "Hunter's Bow+5",
+      "english": "Hunter’s Bow+5",
+      "count": 1
+    },
+    {
+      "source": "Wolf's Claws",
+      "english": "Wolf’s Claws",
+      "count": 1
+    }
+  ],
+  "Map004": [
+    {
+      "source": "Fog Woods  Depths",
+      "english": "Fog Woods Depths",
+      "count": 1
+    }
+  ],
+  "Map007": [
+    {
+      "source": "Clean mirror.",
+      "english": "Clean the mirror.",
+      "count": 1
+    },
+    {
+      "source": "Woods' Entrance",
+      "english": "Forest Entrance",
+      "count": 8
+    },
+    {
+      "source": "Midway Through",
+      "english": "Halfway Point",
+      "count": 2
+    },
+    {
+      "source": "Next to Tent",
+      "english": "By the Tent",
+      "count": 2
+    },
+    {
+      "source": "Path into Depths",
+      "english": "Path to the Depths",
+      "count": 2
+    },
+    {
+      "source": "「Wait, look, I'm sorry for sneaking in.",
+      "english": "“Wait! Look, I’m sorry I snuck in.",
+      "count": 1
+    },
+    {
+      "source": "「…Must be a deja vu?」",
+      "english": "“…Maybe it’s just déjà vu?”",
+      "count": 1
+    },
+    {
+      "source": "「I came to trade. I have things you'll",
+      "english": "“I came to trade. I’ve got a few things",
+      "count": 1
+    },
+    {
+      "source": " find useful in your expeditions.」",
+      "english": " you might find useful on your travels.”",
+      "count": 1
+    },
+    {
+      "source": "Reinforce weapon",
+      "english": "Reinforce Weapon",
+      "count": 10
+    },
+    {
+      "source": "「You're a wolf, why do you even need money?」",
+      "english": "“You’re a wolf. Why do you even need money?”",
+      "count": 1
+    },
+    {
+      "source": "「Trade forms from the exchange of money.",
+      "english": "“Well, money’s part of doing business.",
+      "count": 1
+    },
+    {
+      "source": " I wanted to give it a go at least once.」",
+      "english": " I wanted to try it at least once.”",
+      "count": 1
+    },
+    {
+      "source": "「…Meat, what else?」",
+      "english": "“…Meat. What else?”",
+      "count": 1
+    },
+    {
+      "source": " Stop talking like you're my parents.」",
+      "english": " Stop talking to me like I’m your kid.”",
+      "count": 1
+    },
+    {
+      "source": "「How unusual, you seem deep in thought.」",
+      "english": "“That’s unusual. You’re deep in thought.”",
+      "count": 1
+    },
+    {
+      "source": " If there's a story, there's an end for it.」",
+      "english": " Every story has an ending.”",
+      "count": 1
+    },
+    {
+      "source": "「And I'm sure it's already close.」",
+      "english": "“And I’m sure ours is close.”",
+      "count": 1
+    },
+    {
+      "source": "Visit the room of reminiscence?",
+      "english": "Visit the Room of Reminiscence?",
+      "count": 1
+    },
+    {
+      "source": "「…W-woof!」",
+      "english": "“…W-woof!”",
+      "count": 1
+    },
+    {
+      "source": "「Why is there a wolf in the house?」",
+      "english": "“Why is there a wolf in the house?”",
+      "count": 1
+    },
+    {
+      "source": "「You're here to steal, aren't you?」",
+      "english": "“You’re here to steal, aren’t you?”",
+      "count": 1
+    },
+    {
+      "source": " You won't attack me just for that, right?」",
+      "english": " You won’t attack me just for that, right?”",
+      "count": 1
+    },
+    {
+      "source": "「…Haven't I seen you somewhere before?」",
+      "english": "“…Haven’t I seen you somewhere before?”",
+      "count": 1
+    },
+    {
+      "source": "「Sure. So why are you here?」",
+      "english": "“Sure. So why are you here?”",
+      "count": 1
+    },
+    {
+      "source": "「I don't have any money.」",
+      "english": "“I don’t have any money.”",
+      "count": 1
+    },
+    {
+      "source": "「Oh…but maybe you'll find some?",
+      "english": "“Oh…but maybe you’ll find some?",
+      "count": 1
+    },
+    {
+      "source": " I'll be here for a while.」",
+      "english": " I’ll be here for a while.”",
+      "count": 1
+    },
+    {
+      "source": "「…What a bother.」",
+      "english": "“…What a bother.”",
+      "count": 1
+    },
+    {
+      "source": "「Can I help you?」",
+      "english": "“Can I help you?”",
+      "count": 5
+    },
+    {
+      "source": "「…Pearls before the wolf.」",
+      "english": "“…Pearls before the wolf.”",
+      "count": 1
+    },
+    {
+      "source": "「I'm huuuungry.」",
+      "english": "“I’m huuuungry.”",
+      "count": 1
+    },
+    {
+      "source": "「What do you eat?」",
+      "english": "“What do you eat?”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood, are you tired?",
+      "english": "“Red Hood, are you tired?",
+      "count": 1
+    },
+    {
+      "source": " Or maybe hungry?」",
+      "english": " Or maybe hungry?”",
+      "count": 1
+    },
+    {
+      "source": "「I'm fine.",
+      "english": "“I’m fine.",
+      "count": 1
+    },
+    {
+      "source": "「Hey, I'm just worried, you know?」",
+      "english": "“Hey, I’m just worried, you know?”",
+      "count": 1
+    },
+    {
+      "source": "「Every story comes to an end…」",
+      "english": "“Every story comes to an end…”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah.",
+      "english": "“Yeah.",
+      "count": 1
+    }
+  ],
+  "Map010": [
+    {
+      "source": "My mother and father went missing, I'm looking",
+      "english": "My parents are missing. I’m looking for them.",
+      "count": 1
+    },
+    {
+      "source": "for them. If you find them, please inform me",
+      "english": "If you see either of them, please let me know",
+      "count": 1
+    },
+    {
+      "source": "at once.",
+      "english": "right away.",
+      "count": 1
+    },
+    {
+      "source": "　　　　　　　　　　　　　　　　　-Red Hood",
+      "english": "—Red Hood",
+      "count": 1
+    },
+    {
+      "source": "↑This way, to the spore-taken village",
+      "english": "↑ This way to the spore-infested village",
+      "count": 1
+    },
+    {
+      "source": "←That way, to castle Andor",
+      "english": "← This way to Andor Castle",
+      "count": 1
+    }
+  ],
+  "Map013": [
+    {
+      "source": "The torch is crackling....",
+      "english": "The torch crackles…",
+      "count": 1
+    },
+    {
+      "source": "「…Morning, night, it's always fine for",
+      "english": "“…Day or night, it’s always hunting",
+      "count": 1
+    },
+    {
+      "source": " spiders to kill, ha?」",
+      "english": " time for spiders, huh?”",
+      "count": 1
+    }
+  ],
+  "Map016": [
+    {
+      "source": "There's no reaction.",
+      "english": "No response.",
+      "count": 1
+    },
+    {
+      "source": "「Oh my, girl…」",
+      "english": "“Oh, my dear…”",
+      "count": 1
+    },
+    {
+      "source": "「Hihihi, no need to worry.",
+      "english": "“Hee hee! Don’t worry.",
+      "count": 1
+    },
+    {
+      "source": "「It's much too dense here,",
+      "english": "“The fog’s too thick here.",
+      "count": 1
+    },
+    {
+      "source": " even I can't move as I want.」",
+      "english": " Even I have trouble getting around.”",
+      "count": 1
+    },
+    {
+      "source": " Would you like to buy something?」",
+      "english": " Would you like to buy something?”",
+      "count": 1
+    },
+    {
+      "source": "「Ah, leaving already?」",
+      "english": "“Ah, leaving already?”",
+      "count": 2
+    }
+  ],
+  "Map017": [
+    {
+      "source": "Fog Woods  Depths",
+      "english": "Fog Woods Depths",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood, there's a troublesome monster",
+      "english": "“Red Hood, there’s a nasty monster",
+      "count": 1
+    },
+    {
+      "source": " hiding in the fog here.」",
+      "english": " hiding in the fog.”",
+      "count": 1
+    },
+    {
+      "source": " Seems to be just ahead.」",
+      "english": " It should be just ahead.”",
+      "count": 1
+    },
+    {
+      "source": " I'll go check it out then.」",
+      "english": " I’ll go take a look.”",
+      "count": 1
+    },
+    {
+      "source": "「Just don't do anything rash, alright…?」",
+      "english": "“Just don’t do anything rash, all right?”",
+      "count": 1
+    },
+    {
+      "source": "「What kind of monster?」",
+      "english": "“What kind of monster?”",
+      "count": 1
+    },
+    {
+      "source": "「A great, ancient tree.",
+      "english": "“A great, ancient tree.",
+      "count": 1
+    },
+    {
+      "source": "「Got it.",
+      "english": "“Got it.",
+      "count": 1
+    }
+  ],
+  "Map018": [
+    {
+      "source": "「Hopping and skipping around looks so fun!",
+      "english": "“Hopping around like that looks like fun!",
+      "count": 1
+    },
+    {
+      "source": "「Want to try? I'm not helping you even if",
+      "english": "“Want to try? If you slip and start",
+      "count": 1
+    },
+    {
+      "source": " you slip and start drowning.」",
+      "english": " drowning, I’m not rescuing you.”",
+      "count": 1
+    },
+    {
+      "source": " I wanna do it too!」",
+      "english": " I wanna do it too!”",
+      "count": 1
+    },
+    {
+      "source": "「Guess I shouldn't…」",
+      "english": "“Guess I shouldn’t…”",
+      "count": 1
+    }
+  ],
+  "Map019": [
+    {
+      "source": "「A girl like you should be eaten by the depths.",
+      "english": "“The depths should swallow you whole.",
+      "count": 1
+    },
+    {
+      "source": "「Uhohohohohoho.",
+      "english": "“Uhohohohohoho.",
+      "count": 1
+    },
+    {
+      "source": " What a shabby little girl.」",
+      "english": " What a shabby little girl.”",
+      "count": 1
+    },
+    {
+      "source": " Uhohohoho.」",
+      "english": " Uhohohoho.”",
+      "count": 1
+    }
+  ],
+  "Map020": [
+    {
+      "source": "「Ah, but if you jump like me, you won't get wet.",
+      "english": "“Ah, but jump like me and you’ll stay dry.",
+      "count": 2
+    },
+    {
+      "source": " From one foothold to another, you'll cross the lake.」",
+      "english": " Hop from stone to stone across the lake.”",
+      "count": 2
+    },
+    {
+      "source": " It would be a shame for a child like to",
+      "english": " It’d be a shame for a child like you to",
+      "count": 1
+    },
+    {
+      "source": " get wet in these cold waters.」",
+      "english": " get wet in these icy waters.”",
+      "count": 1
+    },
+    {
+      "source": "「Oh, what a lovely little miss.",
+      "english": "“Oh, what a lovely little miss.",
+      "count": 2
+    },
+    {
+      "source": " to get wet in these cold waters.」",
+      "english": " to get wet in these cold waters.”",
+      "count": 1
+    },
+    {
+      "source": "「Step lightly…」",
+      "english": "“Step lightly…”",
+      "count": 2
+    }
+  ],
+  "Map021": [
+    {
+      "source": "Shore of Depths",
+      "english": "Shore of the Depths",
+      "count": 1
+    },
+    {
+      "source": "「If I cook a fishman, would it be a fish dish,",
+      "english": "“If I cooked a fishman, would I be eating",
+      "count": 1
+    },
+    {
+      "source": " or a human dish? Now that's a real question.」",
+      "english": " fish or human flesh? Now there’s a question.”",
+      "count": 1
+    }
+  ],
+  "Map022": [
+    {
+      "source": "「Wow, Red Hood, you can even breath underwater!」",
+      "english": "“Wow, Red Hood! You can breathe underwater!”",
+      "count": 1
+    },
+    {
+      "source": "「Can't you too?」",
+      "english": "“Can’t you?”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah, I can too!」",
+      "english": "“Yeah, I can!”",
+      "count": 1
+    },
+    {
+      "source": "「Is that really so…?」",
+      "english": "“Are you sure…?”",
+      "count": 1
+    },
+    {
+      "source": "「Then there's nothing amazing about it.",
+      "english": "“Then there’s nothing amazing about it.",
+      "count": 1
+    },
+    {
+      "source": " Everyone can do it.」",
+      "english": " Everyone can do it.”",
+      "count": 1
+    }
+  ],
+  "Map023": [
+    {
+      "source": "Lake of Goddess",
+      "english": "Lake of the Goddess",
+      "count": 1
+    },
+    {
+      "source": "Throw Rusty Axe into the lake?",
+      "english": "Throw the Rusted Axe into the lake?",
+      "count": 1
+    },
+    {
+      "source": "「Wow…you even killed the spring goddess.」",
+      "english": "“Wow…you even killed the spring goddess.”",
+      "count": 1
+    },
+    {
+      "source": "「That was an accident.」",
+      "english": "“That was an accident.”",
+      "count": 1
+    },
+    {
+      "source": "「That's what all criminals say.」",
+      "english": "“That’s what all criminals say.”",
+      "count": 1
+    },
+    {
+      "source": "「Shut it.」",
+      "english": "“Shut it.”",
+      "count": 1
+    }
+  ],
+  "Map025": [
+    {
+      "source": "Temple of Depths",
+      "english": "Temple of the Depths",
+      "count": 1
+    }
+  ],
+  "Map026": [
+    {
+      "source": "Kill the mad king.",
+      "english": "Kill the Mad King.",
+      "count": 1
+    },
+    {
+      "source": "Or else the dark abyss shall spread.",
+      "english": "Otherwise, the Abyss will spread.",
+      "count": 1
+    },
+    {
+      "source": "「You're everywhere, huh.」",
+      "english": "“You’re everywhere, huh?”",
+      "count": 1
+    },
+    {
+      "source": "「Imitating Cheshire Cat doesn't fit you.」",
+      "english": "“Playing the Cheshire Cat doesn’t suit you.”",
+      "count": 1
+    },
+    {
+      "source": "「Au…hey, have you began to remember?」",
+      "english": "“Oh…hey, are you starting to remember?”",
+      "count": 1
+    },
+    {
+      "source": "「But it's close. That's what I feel.」",
+      "english": "“But I’m close. I can feel it.”",
+      "count": 1
+    },
+    {
+      "source": "「The castle ahead won't be easy, good luck.」",
+      "english": "“The castle ahead won’t be easy. Good luck.”",
+      "count": 2
+    },
+    {
+      "source": "「Because I'm everywhere, I'm nowhere.」",
+      "english": "“Because I’m everywhere, I’m nowhere.”",
+      "count": 1
+    },
+    {
+      "source": "「…Dunno.」",
+      "english": "“…Dunno.”",
+      "count": 1
+    }
+  ],
+  "Map028": [
+    {
+      "source": "「Oh my. I was wondering who it may be,",
+      "english": "“Oh, my! I wondered who it was.",
+      "count": 1
+    },
+    {
+      "source": " but aren't you Red Hood?」",
+      "english": " Why, if it isn’t Red Hood!”",
+      "count": 1
+    },
+    {
+      "source": "「You don't remember me? How mean.",
+      "english": "“You don’t remember me? How mean!",
+      "count": 1
+    },
+    {
+      "source": " Even though we've studied together.」",
+      "english": " We went to school together!”",
+      "count": 1
+    },
+    {
+      "source": " How dare you, strike back, you…」",
+      "english": " How dare you fight back, you…”",
+      "count": 1
+    },
+    {
+      "source": "「So, who were you anyway?」",
+      "english": "“So, who were you, anyway?”",
+      "count": 1
+    },
+    {
+      "source": "「Gh…gha…",
+      "english": "“Gh…gha…",
+      "count": 1
+    }
+  ],
+  "Map029": [
+    {
+      "source": "Reinforce weapon",
+      "english": "Reinforce Weapon",
+      "count": 2
+    }
+  ],
+  "Map030": [
+    {
+      "source": "「Mister Santa…you've never came to me…」",
+      "english": "“Santa…you never came to see me…”",
+      "count": 1
+    },
+    {
+      "source": "And a one and a two",
+      "english": "And a one, and a two…",
+      "count": 1
+    },
+    {
+      "source": "「Oh. Rarely anyone reaches so deep.」",
+      "english": "“Oh. Hardly anyone makes it this far.”",
+      "count": 1
+    },
+    {
+      "source": "「Be careful, for what will happen is unknown.",
+      "english": "“Be careful. Who knows what lies ahead?",
+      "count": 1
+    },
+    {
+      "source": " The more conscious you are, the more restrained.」",
+      "english": " The more you know, the less free you are.”",
+      "count": 1
+    },
+    {
+      "source": "「For example, no matter what past a person has…",
+      "english": "“Take the past, for instance. Try as you",
+      "count": 1
+    },
+    {
+      "source": " it cannot be buried beyond oblvion.」",
+      "english": " might, you can never bury it for good.”",
+      "count": 1
+    },
+    {
+      "source": "「MERRY CHRISTMAS!」",
+      "english": "“MERRY CHRISTMAS!”",
+      "count": 1
+    },
+    {
+      "source": "While grandma is busy in the back yard,",
+      "english": "While Grandma is busy in the backyard,",
+      "count": 1
+    },
+    {
+      "source": "Red Hood is sucking the grandpa's dick.",
+      "english": "Red Hood is sucking Grandpa’s dick.",
+      "count": 1
+    },
+    {
+      "source": "「C'mon, can't you suck harder?",
+      "english": "“C’mon, can’t you suck harder?",
+      "count": 1
+    },
+    {
+      "source": " It ain't feeling good whatsoever.」",
+      "english": " It doesn’t feel good at all.”",
+      "count": 1
+    },
+    {
+      "source": "She cried and screamed in the beginning, but as the",
+      "english": "She cried and screamed in the beginning, but as",
+      "count": 1
+    },
+    {
+      "source": "time passed, the girl became her grandpa's sex slave.",
+      "english": "time passed, she became her grandpa’s sex slave.",
+      "count": 1
+    },
+    {
+      "source": "In the reality where no one will help her, she gave up.",
+      "english": "In a world where no one would help, she gave up.",
+      "count": 1
+    },
+    {
+      "source": "「Your parents died, and yet I took you in.",
+      "english": "“Your parents died, and yet I took you in.",
+      "count": 1
+    },
+    {
+      "source": " Gotta put more gratitude into your service, eh?」",
+      "english": " You’d better show more gratitude for it, eh?”",
+      "count": 1
+    },
+    {
+      "source": "「Grandfather…I'm, thankful…sluurp…mwaah.」",
+      "english": "“Grandfather… I’m thankful…sluurp…mwaah.”",
+      "count": 1
+    },
+    {
+      "source": "「Hohoho, good, polish the glans more.",
+      "english": "“Hohoho, good. Polish the glans more.",
+      "count": 1
+    },
+    {
+      "source": " Aaah, now that's more like it.」",
+      "english": " Aaah, now that’s more like it.”",
+      "count": 1
+    },
+    {
+      "source": "「Hey, gonna spurt now, swallow it all!」",
+      "english": "“Hey, I’m gonna spurt now. Swallow it all!”",
+      "count": 1
+    },
+    {
+      "source": "she's used by grandpa to satisfy his urges.",
+      "english": "she’s used by Grandpa to satisfy his urges.",
+      "count": 1
+    },
+    {
+      "source": "For how long will it last? There's still a faint hope",
+      "english": "How long will it last? A faint hope remains",
+      "count": 1
+    },
+    {
+      "source": "in Red Hood's mind that someone will come to save her.",
+      "english": "that someone will come to save her.",
+      "count": 1
+    },
+    {
+      "source": "Red Hood was called into the grandpa's room and was ",
+      "english": "Red Hood was called into Grandpa’s room and was ",
+      "count": 1
+    },
+    {
+      "source": "「Hoho, ××'s tight pussy is as good as ever.」",
+      "english": "“Hoho, ××’s tight pussy is as good as ever.”",
+      "count": 1
+    },
+    {
+      "source": "「Boring, ain't cha?",
+      "english": "“Boring, ain’tcha?",
+      "count": 1
+    },
+    {
+      "source": " Girl's gotta pant, at least pretend to.」",
+      "english": " A girl’s gotta pant. At least pretend to.”",
+      "count": 1
+    },
+    {
+      "source": "「Ah, whatever. Silence is good too.",
+      "english": "“Ah, whatever. Silence is good, too.",
+      "count": 1
+    },
+    {
+      "source": " At least the old bitch won't find out.」",
+      "english": " At least the old bitch won’t find out.”",
+      "count": 1
+    },
+    {
+      "source": "as she's being continiously pierced, Red Hood is simply",
+      "english": "as she’s continuously pierced, Red Hood is simply",
+      "count": 1
+    },
+    {
+      "source": "「Hey, I'm cumming. Take it all, got it?」",
+      "english": "“Hey, I’m cumming. Take it all, got it?”",
+      "count": 1
+    },
+    {
+      "source": "Bubbling, dirty grandpa's seed pours inside,",
+      "english": "Bubbling, dirty Grandpa’s seed pours inside,",
+      "count": 1
+    },
+    {
+      "source": "「Fuuh…you'll help me out tomorrow again, right?",
+      "english": "“Fuuh…you’ll help me out again tomorrow, right?",
+      "count": 1
+    },
+    {
+      "source": " Uehehehe.」",
+      "english": " Uehehehe.”",
+      "count": 1
+    },
+    {
+      "source": "Today too Red Hood is serving her grandpa.",
+      "english": "Today, too, Red Hood is serving her grandpa.",
+      "count": 1
+    },
+    {
+      "source": "「Thanks, grandpa.」",
+      "english": "“Thanks, Grandpa.”",
+      "count": 1
+    },
+    {
+      "source": "What would happen if she told grandma about this?",
+      "english": "What would happen if she told Grandma about this?",
+      "count": 1
+    },
+    {
+      "source": "The tiny body jolts, exactly as told.",
+      "english": "The tiny body jolts, just as told.",
+      "count": 1
+    },
+    {
+      "source": "It already memorized what spots to attack.",
+      "english": "It already knows which spots to attack.",
+      "count": 1
+    },
+    {
+      "source": "Red Hood tightens in responce, squeezing",
+      "english": "Red Hood tightens in response, squeezing",
+      "count": 1
+    },
+    {
+      "source": "In Red Hood's eyes, grandpa basking in the aftertaste",
+      "english": "To Red Hood, Grandpa basking in the afterglow",
+      "count": 1
+    },
+    {
+      "source": "of the ejaculation looks entierly like a writhing",
+      "english": "of his climax looks entirely like a writhing",
+      "count": 1
+    },
+    {
+      "source": "she'd go weird from stress, that's for sure.",
+      "english": "she’d go strange from stress, that’s for sure.",
+      "count": 1
+    },
+    {
+      "source": "So Red Hood can't say anything.",
+      "english": "So Red Hood can’t say anything.",
+      "count": 1
+    },
+    {
+      "source": "「Mh…fuah…slurp, gguha…」",
+      "english": "“Mh…fuah…slurp, gguha…”",
+      "count": 1
+    },
+    {
+      "source": "「Mguh…kha…ghh…」",
+      "english": "“Mguh…kha…ghh…”",
+      "count": 1
+    },
+    {
+      "source": "「Aaah, unfriendly girl, but your cunt is the best.」",
+      "english": "“Aaah, unfriendly girl, but your cunt is best.”",
+      "count": 1
+    },
+    {
+      "source": "「Aah-yeah…good girl.",
+      "english": "“Aah-yeah…good girl.",
+      "count": 1
+    },
+    {
+      "source": " Bounce on it some more.」",
+      "english": " Bounce on it some more.”",
+      "count": 1
+    },
+    {
+      "source": "「Oooh, I'm getting there!」",
+      "english": "“Oooh, I’m getting there!”",
+      "count": 1
+    },
+    {
+      "source": "maggot….",
+      "english": "maggot…",
+      "count": 1
+    }
+  ],
+  "Map035": [
+    {
+      "source": "No point going there anymore.",
+      "english": "There’s no point in going there anymore.",
+      "count": 1
+    },
+    {
+      "source": "「I heard of an intruder…and yet all I see",
+      "english": "“I heard there was an intruder, yet all",
+      "count": 3
+    },
+    {
+      "source": " before me is a little girl.」",
+      "english": " I see before me is a little girl.”",
+      "count": 3
+    },
+    {
+      "source": "「Still, you must be something special to get",
+      "english": "“Still, you must be quite something to",
+      "count": 3
+    },
+    {
+      "source": " so far, yes?",
+      "english": " have come this far, hmm?",
+      "count": 3
+    },
+    {
+      "source": " …Exactly what I needed.」",
+      "english": " …Just what I needed.”",
+      "count": 3
+    },
+    {
+      "source": "「An entertainment while I wait for the deep",
+      "english": "“A little entertainment while I wait for",
+      "count": 3
+    },
+    {
+      "source": " darkness to consume the world…」",
+      "english": " the darkness to consume the world…”",
+      "count": 3
+    },
+    {
+      "source": "「Couldn't do anything without his knights,",
+      "english": "“He couldn’t do a thing without his",
+      "count": 3
+    },
+    {
+      "source": " ha.」",
+      "english": " knights, could he?”",
+      "count": 3
+    },
+    {
+      "source": "「I wonder if that dark abyss thing",
+      "english": "“I wonder if that Abyss he mentioned",
+      "count": 3
+    },
+    {
+      "source": " is beyond his throne then.」",
+      "english": " is just beyond the throne.”",
+      "count": 3
+    }
+  ],
+  "Map037": [
+    {
+      "source": "「Is this wolf's…」",
+      "english": "“Is this the wolf’s…”",
+      "count": 1
+    },
+    {
+      "source": "「……No, just my imagination.」",
+      "english": "“……No, just my imagination.”",
+      "count": 1
+    }
+  ],
+  "Map039": [
+    {
+      "source": "「Hey, you there, mister Wolf.",
+      "english": "“Hey, you there, Mr. Wolf.",
+      "count": 2
+    },
+    {
+      "source": " Can you give me a moment?」",
+      "english": " Can you spare a moment?”",
+      "count": 2
+    },
+    {
+      "source": "「Yeah. With silver fur and brutal claws,",
+      "english": "“Yes, you, Mr. Wolf, with your silver fur",
+      "count": 2
+    },
+    {
+      "source": " savage mister Wolf.",
+      "english": " and your fierce claws.",
+      "count": 2
+    },
+    {
+      "source": " There's a person I want you to eat.」",
+      "english": " There’s someone I want you to eat.”",
+      "count": 2
+    },
+    {
+      "source": "「I'm, uh, just an ordinary cowardly wolf…」",
+      "english": "“I’m, uh, just an ordinary, timid wolf…”",
+      "count": 2
+    },
+    {
+      "source": "「I know from the books that it's hard for wild",
+      "english": "“I read that wild animals have a hard time",
+      "count": 2
+    },
+    {
+      "source": " animals to get food, right? You must be hungry,",
+      "english": " finding food. You must be hungry,",
+      "count": 2
+    },
+    {
+      "source": " right?」",
+      "english": " right?”",
+      "count": 2
+    },
+    {
+      "source": "「I, uh, yeah…but…attacking a human is",
+      "english": "“I…uh, yeah, but…attack a human?",
+      "count": 2
+    },
+    {
+      "source": " a bit, I can't…」",
+      "english": " I don’t think I can…”",
+      "count": 2
+    },
+    {
+      "source": "「…I see, I understand. Then I'll just bring",
+      "english": "“…I see. Then I’ll just bring you",
+      "count": 2
+    },
+    {
+      "source": " you some food, alright?」",
+      "english": " some food, all right?”",
+      "count": 2
+    },
+    {
+      "source": "「It may be a bit smelly, but for putting",
+      "english": "“It might smell a little, but it’ll",
+      "count": 2
+    },
+    {
+      "source": " on a bit of weight it'll do just fine.」",
+      "english": " put some meat on your bones.”",
+      "count": 2
+    },
+    {
+      "source": "「Woah, you're so kind!",
+      "english": "“Whoa, you’re so kind!",
+      "count": 2
+    },
+    {
+      "source": " My name is Poro, I'll be waiting for you!」",
+      "english": " My name’s Poro. I’ll wait for you!”",
+      "count": 2
+    },
+    {
+      "source": "「Hihihi, I want you to eat all I'll bring,",
+      "english": "“Hee hee! I want you to eat everything",
+      "count": 2
+    },
+    {
+      "source": " so make sure to get real hungry, ok?」",
+      "english": " I bring, so work up an appetite, okay?”",
+      "count": 2
+    },
+    {
+      "source": "A knife easily penetrates the grandpa's stout belly.",
+      "english": "The knife slips easily into Grandpa’s belly.",
+      "count": 2
+    },
+    {
+      "source": "It's only the first time she's killing a human,",
+      "english": "It’s her first time killing a person,",
+      "count": 2
+    },
+    {
+      "source": "yet it turned out to be rather exciting.",
+      "english": "yet she finds it oddly exciting.",
+      "count": 2
+    },
+    {
+      "source": "「S-stop this……××.",
+      "english": "“S-stop it…××.",
+      "count": 2
+    },
+    {
+      "source": " I'm sorry…. Please, help me……」",
+      "english": " I’m sorry… Please, help me…”",
+      "count": 2
+    },
+    {
+      "source": "As his eyes roll up, grandpa falls,",
+      "english": "Grandpa’s eyes roll back as he falls,",
+      "count": 2
+    },
+    {
+      "source": "coughing blood.",
+      "english": "coughing up blood.",
+      "count": 2
+    },
+    {
+      "source": "「I wanted to do this for so very long.",
+      "english": "“I’ve wanted to do this for so long,",
+      "count": 2
+    },
+    {
+      "source": " Dear grandpa.」",
+      "english": " dear Grandpa.”",
+      "count": 2
+    },
+    {
+      "source": "Before she can return to grandma, Red Hood first",
+      "english": "Before she goes back to Grandma, Red Hood",
+      "count": 2
+    },
+    {
+      "source": "should feed the meat to the wolf. To make it easier",
+      "english": "has to feed the wolf. She cuts the meat",
+      "count": 2
+    },
+    {
+      "source": "to carry, she slices it into neat cubes.",
+      "english": "into neat cubes to make it easier to carry.",
+      "count": 2
+    },
+    {
+      "source": "With this…the peace must return into her life.",
+      "english": "Now her life can finally be peaceful again.",
+      "count": 2
+    },
+    {
+      "source": "A calm and confident smile appeared on the girl's",
+      "english": "For the first time in ages, a calm,",
+      "count": 2
+    },
+    {
+      "source": "face, for the first time in a long while.",
+      "english": "confident smile spreads across her face.",
+      "count": 2
+    },
+    {
+      "source": "「Then, grandpa's meat in Poro……",
+      "english": "“Then…Poro ate Grandpa’s flesh…",
+      "count": 2
+    },
+    {
+      "source": " and I lived happily with grandma……」",
+      "english": " and I lived happily with Grandma…”",
+      "count": 2
+    },
+    {
+      "source": "「Huh? Me?」",
+      "english": "“Huh? Me?”",
+      "count": 2
+    },
+    {
+      "source": "「Gufah…! Why, you…」",
+      "english": "“Gufah…! Why, you…”",
+      "count": 2
+    },
+    {
+      "source": "「Guh…ghAAaaa……!!」",
+      "english": "“Guh…ghAAaaa……!!”",
+      "count": 2
+    },
+    {
+      "source": "「Ah, right.",
+      "english": "“Ah, right.",
+      "count": 2
+    },
+    {
+      "source": " But why did I forget?」",
+      "english": " But why did I forget?”",
+      "count": 2
+    },
+    {
+      "source": "「……Where am I?」",
+      "english": "“……Where am I?”",
+      "count": 2
+    }
+  ],
+  "Map040": [
+    {
+      "source": "Abomination hiding the entire woods in fog.",
+      "english": "The abomination that shrouds the woods in fog.",
+      "count": 1
+    },
+    {
+      "source": "God fish, its song echoing from the depths.",
+      "english": "The God Fish, singing from the depths.",
+      "count": 1
+    },
+    {
+      "source": "Gaze long into an abyss, and it'll gaze into you.",
+      "english": "Gaze into the Abyss, and it gazes back.",
+      "count": 1
+    },
+    {
+      "source": "Hell king who came from the scorching gate.",
+      "english": "The king of hell from the Scorching Gate.",
+      "count": 1
+    }
+  ],
+  "Map042": [
+    {
+      "source": "Lake in Well",
+      "english": "Lake in the Well",
+      "count": 1
+    }
+  ],
+  "Map043": [
+    {
+      "source": "　Red Hood…I'm, kinda…weird……」",
+      "english": " Red Hood…I feel kind of…strange…”",
+      "count": 1
+    },
+    {
+      "source": "「My belly is so empty, it's unbearable…",
+      "english": "“I’m so hungry I can’t stand it…",
+      "count": 1
+    },
+    {
+      "source": " One more time, that taste of flesh…",
+      "english": " That taste of flesh…just once more…",
+      "count": 1
+    },
+    {
+      "source": " I want to try it, I need to!」",
+      "english": " I want to taste it again. I have to!”",
+      "count": 1
+    },
+    {
+      "source": "「……Sorry. It's my fault」",
+      "english": "“…I’m sorry. It’s my fault.”",
+      "count": 1
+    },
+    {
+      "source": "「I'll calm you down a bit, alright?」",
+      "english": "“I’ll help you calm down, all right?”",
+      "count": 1
+    },
+    {
+      "source": "「Hey, back to your senses?」",
+      "english": "“Hey, are you back to your senses?”",
+      "count": 1
+    },
+    {
+      "source": "「These wounds, is that, did I…!?」",
+      "english": "“Those wounds… Did I do that?!”",
+      "count": 1
+    },
+    {
+      "source": "「I, I'm so sorry…why did I, ",
+      "english": "“I-I’m so sorry… How could I do",
+      "count": 1
+    },
+    {
+      "source": " something so cruel…」",
+      "english": " something so cruel…?”",
+      "count": 1
+    },
+    {
+      "source": "「……I'm the one who did a cruel thing.",
+      "english": "“…I’m the one who was cruel.",
+      "count": 1
+    },
+    {
+      "source": " I'm the one who taught you the taste",
+      "english": " I’m the one who gave you a taste",
+      "count": 1
+    },
+    {
+      "source": "「But it looked like you forgot…and I",
+      "english": "“But you seemed to have forgotten, and I",
+      "count": 1
+    },
+    {
+      "source": " didn't know how to break it to you…uh.」",
+      "english": " didn’t know how to tell you…”",
+      "count": 1
+    },
+    {
+      "source": "「You may've noticed…but this",
+      "english": "“You may have noticed already…",
+      "count": 1
+    },
+    {
+      "source": " isn't the reality.」",
+      "english": " None of this is real.”",
+      "count": 1
+    },
+    {
+      "source": "「…No, doesn't matter.",
+      "english": "“…No, it doesn’t matter.",
+      "count": 1
+    },
+    {
+      "source": " I'll know once I reach the innermost part.」",
+      "english": " I’ll know when I reach the heart of it.”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood, I'll go with you too,",
+      "english": "“Red Hood, I’ll come with you.",
+      "count": 1
+    },
+    {
+      "source": " I want to protect you…」",
+      "english": " I want to protect you…”",
+      "count": 1
+    },
+    {
+      "source": "「I'm not so weak as to need protection.」",
+      "english": "“I’m not so weak that I need protecting.”",
+      "count": 1
+    },
+    {
+      "source": "「Then, then I'll go to help you!」",
+      "english": "“Then…then I’ll come along to help!”",
+      "count": 1
+    },
+    {
+      "source": "「I see. Let's work together then.」",
+      "english": "“I see. Let’s work together, then.”",
+      "count": 1
+    },
+    {
+      "source": "「Poro…」",
+      "english": "“Poro…”",
+      "count": 1
+    },
+    {
+      "source": "「Haa…haaa…",
+      "english": "“Haa…haaa…",
+      "count": 1
+    },
+    {
+      "source": "「Unfulfilled…",
+      "english": "“Unfulfilled…",
+      "count": 1
+    },
+    {
+      "source": " alone…cold…yearning…」",
+      "english": " alone…cold…yearning…”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood…?」",
+      "english": "“Red Hood…?”",
+      "count": 1
+    },
+    {
+      "source": "「Just some scratches.」",
+      "english": "“Just some scratches.”",
+      "count": 1
+    },
+    {
+      "source": " of human flesh.」",
+      "english": " of human flesh.”",
+      "count": 1
+    },
+    {
+      "source": "「Sorry.」",
+      "english": "“Sorry.”",
+      "count": 1
+    },
+    {
+      "source": "「Th-that's not true. I came because",
+      "english": "“Th-that’s not true. I came because",
+      "count": 1
+    },
+    {
+      "source": " I wanted to protect you and…」",
+      "english": " I wanted to protect you and…”",
+      "count": 1
+    },
+    {
+      "source": "「…Poro, come.」",
+      "english": "“…Poro, come.”",
+      "count": 1
+    },
+    {
+      "source": "「It isn't?」",
+      "english": "“It isn’t?”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah, I'm sure this is…」",
+      "english": "“Yeah, I’m sure this is…”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah!」",
+      "english": "“Yeah!”",
+      "count": 1
+    },
+    {
+      "source": "Red Hood's Home",
+      "english": "Red Hood’s Home",
+      "count": 1
+    }
+  ],
+  "Map045": [
+    {
+      "source": "「Do you remember that day? Red Hood.",
+      "english": "“Do you remember that day, Red Hood?",
+      "count": 1
+    },
+    {
+      "source": " Yes, it was raining then, such a heavy rain.」",
+      "english": " It was raining then, too. Pouring.”",
+      "count": 1
+    },
+    {
+      "source": "「You killed my husband and fed his remains to",
+      "english": "“You killed my husband and fed his body",
+      "count": 1
+    },
+    {
+      "source": " a wolf. And by chance I saw it all.」",
+      "english": " to a wolf. I happened to see it all.”",
+      "count": 1
+    },
+    {
+      "source": "「As I was running away in tears, you've noticed me",
+      "english": "“I ran away in tears. You saw me and",
+      "count": 1
+    },
+    {
+      "source": " and chased. And then I slipped near the river…」",
+      "english": " chased me. Then I slipped by the river…”",
+      "count": 1
+    },
+    {
+      "source": " Only you were always kind to me.",
+      "english": " You were the only one who was kind to me.",
+      "count": 1
+    },
+    {
+      "source": " There's no way I wanted to hurt you.」",
+      "english": " I never wanted to hurt you.”",
+      "count": 1
+    },
+    {
+      "source": "「I don't need your pretty words. You're only",
+      "english": "“Spare me your pretty words. You’re the",
+      "count": 1
+    },
+    {
+      "source": " a sinner who killed my husband, nothing more.」",
+      "english": " sinner who killed my husband. That’s all.”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood, do not be crushed by self-denial.",
+      "english": "“Red Hood, don’t let guilt destroy you.",
+      "count": 1
+    },
+    {
+      "source": "「Craking jokes, are you? I'm harbouring enough",
+      "english": "“Is that a joke? I’ve got enough hatred",
+      "count": 1
+    },
+    {
+      "source": " resentment to take revenge against even you.」",
+      "english": " left to take my revenge on you, too.”",
+      "count": 1
+    },
+    {
+      "source": "「This is my world. What should you do to me?",
+      "english": "“This is my world. What you think of me",
+      "count": 1
+    },
+    {
+      "source": " What do you think? None of that matters.」",
+      "english": " or what you plan to do here means nothing.”",
+      "count": 1
+    },
+    {
+      "source": "「……ah!」",
+      "english": "“…Ah!”",
+      "count": 1
+    },
+    {
+      "source": "「With this it's over.」",
+      "english": "“It’s over.”",
+      "count": 1
+    },
+    {
+      "source": "「I'm sure soon you'll wake up from this dream.",
+      "english": "“I’m sure you’ll wake up soon.",
+      "count": 1
+    },
+    {
+      "source": " There's nothing left for you to do in here.」",
+      "english": " There’s nothing left for you to do here.”",
+      "count": 1
+    },
+    {
+      "source": "「…what?」",
+      "english": "“…What?”",
+      "count": 1
+    },
+    {
+      "source": "「……alright.」",
+      "english": "“…All right.”",
+      "count": 1
+    },
+    {
+      "source": "「I'm already waking up.」",
+      "english": "“I’m starting to wake up.”",
+      "count": 1
+    },
+    {
+      "source": "「Poro, good bye.」",
+      "english": "“Goodbye, Poro.”",
+      "count": 1
+    },
+    {
+      "source": "「Noo……don't…",
+      "english": "“No…don’t…",
+      "count": 1
+    },
+    {
+      "source": " don't go…don't leave…Red Hood……」",
+      "english": " Don’t go… Don’t leave me, Red Hood…”",
+      "count": 1
+    },
+    {
+      "source": "「……\\.sorry.」",
+      "english": "“…\\.Sorry.”",
+      "count": 1
+    },
+    {
+      "source": "「Good bye.」",
+      "english": "“Goodbye.”",
+      "count": 1
+    },
+    {
+      "source": "「…Granny.」",
+      "english": "“…Granny.”",
+      "count": 1
+    },
+    {
+      "source": "「I'm sorry…」",
+      "english": "“I’m sorry…”",
+      "count": 1
+    },
+    {
+      "source": "「Granny, I'm sorry…",
+      "english": "“Granny, I’m sorry…",
+      "count": 1
+    },
+    {
+      "source": "「Shut up.」",
+      "english": "“Shut up.”",
+      "count": 1
+    },
+    {
+      "source": " She isn't your real grandmother.」",
+      "english": " She isn’t your real grandmother.”",
+      "count": 1
+    },
+    {
+      "source": "「Die, Red Hood.」",
+      "english": "“Die, Red Hood.”",
+      "count": 1
+    },
+    {
+      "source": "「……Poro.」",
+      "english": "“……Poro.”",
+      "count": 1
+    },
+    {
+      "source": "「I want you to hold me…」",
+      "english": "“I want you to hold me…”",
+      "count": 1
+    },
+    {
+      "source": "「Poro.」",
+      "english": "“Poro.”",
+      "count": 1
+    },
+    {
+      "source": "「We'll meet again.」",
+      "english": "“We’ll meet again.”",
+      "count": 1
+    },
+    {
+      "source": "「Until then……」",
+      "english": "“Until then……”",
+      "count": 1
+    }
+  ],
+  "Map049": [
+    {
+      "source": "You were too foolish. Grandma wasn't ",
+      "english": "You were a fool. Grandma was still there",
+      "count": 1
+    },
+    {
+      "source": "gone when you were killing grandpa. ",
+      "english": "when you killed Grandpa.",
+      "count": 1
+    },
+    {
+      "source": "You actions led only to the solitude.",
+      "english": "Now you’re all alone because of what you did.",
+      "count": 1
+    },
+    {
+      "source": " Somehow I'm sure that once you enter, there's",
+      "english": " I have a feeling that once you go out there,",
+      "count": 1
+    },
+    {
+      "source": " no going back.」",
+      "english": " there’ll be no turning back.”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood….",
+      "english": "“Red Hood…",
+      "count": 1
+    },
+    {
+      "source": " Maybe…it wouldn't be so bad to just",
+      "english": " Maybe it wouldn’t be so bad to stay here",
+      "count": 1
+    },
+    {
+      "source": " live here, in this world?」",
+      "english": " and live in this world, would it?”",
+      "count": 1
+    },
+    {
+      "source": "「I understand, I understand it all…",
+      "english": "“I know. I understand it all…",
+      "count": 1
+    },
+    {
+      "source": " And yet…ending it like this is so painful.」",
+      "english": " But it hurts so much to end it like this.”",
+      "count": 1
+    },
+    {
+      "source": " But ignoring the reality is irresponsible.」",
+      "english": " But I can’t just turn my back on reality.”",
+      "count": 1
+    },
+    {
+      "source": "「Let's go?」",
+      "english": "“Shall we go?”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood, there's someone in the backyard.",
+      "english": "“Red Hood, there’s someone in the backyard.",
+      "count": 1
+    },
+    {
+      "source": "「Thanks, Poro.",
+      "english": "“Thanks, Poro.",
+      "count": 1
+    },
+    {
+      "source": "It's locked.",
+      "english": "It’s locked.",
+      "count": 1
+    }
+  ],
+  "Map050": [
+    {
+      "source": "Temple of Depths",
+      "english": "Temple of the Depths",
+      "count": 1
+    }
+  ],
+  "Map052": [
+    {
+      "source": "RPGMaker VXAce",
+      "english": "RPG Maker VX Ace",
+      "count": 1
+    },
+    {
+      "source": "　　　　　　　　Created by:イニミニマニモ?",
+      "english": "Created by イニミニマニモ？",
+      "count": 1
+    }
+  ],
+  "Map053": [
+    {
+      "source": "「Poro, come.」",
+      "english": "“Poro, come.”",
+      "count": 1
+    }
+  ],
+  "Troops": [
+    {
+      "source": "Cropse-eater Plant",
+      "english": "Corpse-Eating Plant",
+      "count": 1
+    },
+    {
+      "source": "Incandecent Demon King",
+      "english": "Incandescent Demon King",
+      "count": 1
+    },
+    {
+      "source": " You thought this much would enough",
+      "english": " You thought that would be enough",
+      "count": 1
+    },
+    {
+      "source": " for you to win!?」",
+      "english": " to beat me?!”",
+      "count": 1
+    },
+    {
+      "source": "「Really, you're just too sweet,",
+      "english": "“You’re just too sweet,",
+      "count": 1
+    },
+    {
+      "source": "「Why hasn't anyone came…?」",
+      "english": "“Why hasn’t anyone come…?”",
+      "count": 1
+    },
+    {
+      "source": "「Impossible, were all of them defeated…?",
+      "english": "“Impossible! Were they all defeated?",
+      "count": 1
+    },
+    {
+      "source": " My elite knights!? Absurd…!」",
+      "english": " My elite knights?! Absurd…!”",
+      "count": 1
+    },
+    {
+      "source": "「How foolish…. You may've defeated me,",
+      "english": "“How foolish… You may have defeated me,",
+      "count": 1
+    },
+    {
+      "source": "「Yes…the whole world will fall into",
+      "english": "“Yes…the whole world will sink into",
+      "count": 1
+    },
+    {
+      "source": " the dark night…」",
+      "english": " endless night…”",
+      "count": 1
+    },
+    {
+      "source": "「It won't end…this is my dream.」",
+      "english": "“It won’t end… This is my dream.”",
+      "count": 1
+    },
+    {
+      "source": "「It is my hand that'll end my paradise.",
+      "english": "“Only I can bring my paradise to an end.",
+      "count": 1
+    },
+    {
+      "source": " It's not something you may touch…!」",
+      "english": " You have no right to touch it…!”",
+      "count": 1
+    },
+    {
+      "source": "「Now dance, Red Hood. Inside this dream.」",
+      "english": "“Now dance in this dream, Red Hood.”",
+      "count": 1
+    },
+    {
+      "source": "「Ahaha-hahaha-aAAHAHAHAHA!!",
+      "english": "“Ahaha-hahaha-aAAHAHAHAHA!!",
+      "count": 1
+    },
+    {
+      "source": " arEn't yOuUAUAAAAAAAA!!!」",
+      "english": " arEn’t yOuUAUAAAAAAAA!!!”",
+      "count": 1
+    },
+    {
+      "source": "「Come, my knights…」",
+      "english": "“Come, my knights…”",
+      "count": 1
+    },
+    {
+      "source": " but you won't be able to stop the Abyss.」",
+      "english": " but you won’t be able to stop the Abyss.”",
+      "count": 1
+    },
+    {
+      "source": "「Kukuku…hahahaha……」",
+      "english": "“Kukuku…hahahaha……”",
+      "count": 1
+    }
+  ],
+  "Map005": [
+    {
+      "source": "Red Hood's Home",
+      "english": "Red Hood’s Home",
+      "count": 1
+    },
+    {
+      "source": "It's locked.",
+      "english": "It’s locked.",
+      "count": 1
+    }
+  ],
+  "Map002": [
+    {
+      "source": "In not time Red Hood was surrounded by spiders,",
+      "english": "In no time, Red Hood was surrounded by spiders,",
+      "count": 1
+    },
+    {
+      "source": "brought down, and tied in tough threads.",
+      "english": "brought down, and bound in tough threads.",
+      "count": 1
+    },
+    {
+      "source": "Next they'll drag me into their nest and feed",
+      "english": "Next, they’ll drag me into their nest and feed",
+      "count": 1
+    },
+    {
+      "source": "upon me. So triumphant I was to leave home,",
+      "english": "upon me. I was so triumphant to leave home,",
+      "count": 1
+    },
+    {
+      "source": "only to meet so disappointing a death.",
+      "english": "only to meet such a disappointing death.",
+      "count": 1
+    },
+    {
+      "source": "Thinking that, Red Hood gazed upon spider fangs",
+      "english": "Thinking that, Red Hood gazed at the spider’s fangs",
+      "count": 1
+    },
+    {
+      "source": "in her final moments….",
+      "english": "in her final moments…",
+      "count": 1
+    },
+    {
+      "source": "Taking the soldier's virginity.",
+      "english": "Taking the soldier’s virginity.",
+      "count": 1
+    },
+    {
+      "source": "「Well, go on, put it in.」",
+      "english": "“Well, go on. Put it in.”",
+      "count": 1
+    },
+    {
+      "source": "「Huh? Just like that?」",
+      "english": "“Huh? Just like that?”",
+      "count": 1
+    },
+    {
+      "source": "「Look at your thing, it's hard already. You want",
+      "english": "“Look at your thing. It’s already hard. You want",
+      "count": 1
+    },
+    {
+      "source": " to fuck me before you kick the bucket, right?」",
+      "english": " to fuck me before you kick the bucket, right?”",
+      "count": 1
+    },
+    {
+      "source": "「That's certainly true…khh…」",
+      "english": "“That’s certainly true…khh…”",
+      "count": 1
+    },
+    {
+      "source": "「A-ah, so this is…how it feels",
+      "english": "“A-ah, so this is…how it feels",
+      "count": 1
+    },
+    {
+      "source": " to be inside a woman…」",
+      "english": " to be inside a woman…”",
+      "count": 1
+    },
+    {
+      "source": "「Enjoying your first cunt?」",
+      "english": "“Enjoying your first cunt?”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah…so tight, so warm and squishy…",
+      "english": "“Yeah…so tight, so warm and squishy…",
+      "count": 1
+    },
+    {
+      "source": " It's incomparable to masturbation…」",
+      "english": " It’s incomparable to masturbation…”",
+      "count": 1
+    },
+    {
+      "source": "「I'll be moving, so just sit still, ok?",
+      "english": "“I’ll be moving, so just sit still, okay?",
+      "count": 1
+    },
+    {
+      "source": " If you feel like cumming, just spurt it",
+      "english": " If you feel like cumming, just let it out",
+      "count": 1
+    },
+    {
+      "source": " all inside, it's no problem.」",
+      "english": " all inside. It’s no problem.”",
+      "count": 1
+    },
+    {
+      "source": "the quiet corner of the forest with a rhytmic",
+      "english": "the quiet corner of the forest with rhythmic",
+      "count": 1
+    },
+    {
+      "source": "「Liking what you feel?」",
+      "english": "“Liking what you feel?”",
+      "count": 1
+    },
+    {
+      "source": "「Aah…yes…it feels so good…」",
+      "english": "“Aah…yes…it feels so good…”",
+      "count": 1
+    },
+    {
+      "source": "「I see. Thought you'd worry about fucking",
+      "english": "“I see. I thought you’d worry about fucking",
+      "count": 1
+    },
+    {
+      "source": " an underaged girl, but looks like you're",
+      "english": " an underage girl, but it looks like you’re",
+      "count": 1
+    },
+    {
+      "source": " a dirty pedo, huh.」",
+      "english": " a dirty pedo, huh.”",
+      "count": 1
+    },
+    {
+      "source": "「Girl…? Th-that…that can't be.",
+      "english": "“Girl…? Th-that…that can’t be.",
+      "count": 1
+    },
+    {
+      "source": " I couldn't see you well in the fog…」",
+      "english": " I couldn’t see you well in the fog…”",
+      "count": 1
+    },
+    {
+      "source": "「At this rate you'll pump me full and may",
+      "english": "“At this rate, you’ll pump me full and may",
+      "count": 1
+    },
+    {
+      "source": " even impregnate me, right?」",
+      "english": " even impregnate me, right?”",
+      "count": 1
+    },
+    {
+      "source": "「I, I'd never…you need to get it out at once…",
+      "english": "“I-I’d never… You need to pull out at once…",
+      "count": 1
+    },
+    {
+      "source": " impregnating a young girl, such deed…」",
+      "english": " impregnating a young girl—such a deed…”",
+      "count": 1
+    },
+    {
+      "source": "「Then try to endure through it?」",
+      "english": "“Then try to hold it in?”",
+      "count": 1
+    },
+    {
+      "source": "「Uuh…aa.」",
+      "english": "“Uuh…aa.”",
+      "count": 1
+    },
+    {
+      "source": "「You can't, can you?",
+      "english": "“You can’t, can you?",
+      "count": 1
+    },
+    {
+      "source": " Well, cum inside me as much as you want.」",
+      "english": " Well, cum inside me as much as you want.”",
+      "count": 1
+    },
+    {
+      "source": "squished the trembling dick even harder.",
+      "english": "squeezed the trembling dick even harder.",
+      "count": 1
+    },
+    {
+      "source": "「UguAAaAAAAAah!」",
+      "english": "“UguAAaAAAAAah!”",
+      "count": 1
+    },
+    {
+      "source": "「Good job, you did it.」",
+      "english": "“Good job. You did it.”",
+      "count": 1
+    },
+    {
+      "source": "All it took was a moment a carelessness.",
+      "english": "All it took was a moment of carelessness.",
+      "count": 1
+    },
+    {
+      "source": "Countless branches entangled Red Hood's body",
+      "english": "Countless branches entangled Red Hood’s body",
+      "count": 1
+    },
+    {
+      "source": "And not pausing for even a moment mercilessly",
+      "english": "Without pausing for even a moment, they mercilessly",
+      "count": 1
+    },
+    {
+      "source": "pierced her every hole.",
+      "english": "pierced every hole.",
+      "count": 1
+    },
+    {
+      "source": "「Mguh, kha-umh.」",
+      "english": "“Mguh, kha-umh.”",
+      "count": 1
+    },
+    {
+      "source": "A sour expression on her face, the girl wonders,",
+      "english": "A sour expression on her face, the girl wonders:",
+      "count": 1
+    },
+    {
+      "source": "do even trees feel lust? That's all this violent",
+      "english": "do even trees feel lust? That’s all this violent",
+      "count": 1
+    },
+    {
+      "source": "wrapped her body tight, and, finally, dragged",
+      "english": "wrapped her body tight, and finally dragged",
+      "count": 1
+    },
+    {
+      "source": "Guess I'll be drained for nutriens just like this.",
+      "english": "Guess I’ll be drained for nutrients just like this.",
+      "count": 1
+    },
+    {
+      "source": "time ago, her adventure ends here.",
+      "english": "ago, her adventure ends here.",
+      "count": 1
+    },
+    {
+      "source": "(And it's melting only the clothes, how very",
+      "english": "(And it’s only melting the clothes. How very",
+      "count": 1
+    },
+    {
+      "source": "Surging, the slime burst into the exposed pussy.",
+      "english": "Surging, the slime burst into her exposed pussy.",
+      "count": 1
+    },
+    {
+      "source": "「Hn…」",
+      "english": "“Hn…”",
+      "count": 1
+    },
+    {
+      "source": "Slighlt pleasure mixed with an unknown discomfort",
+      "english": "Slight pleasure mixed with unfamiliar discomfort,",
+      "count": 1
+    },
+    {
+      "source": "comes from the rhytmic pulses.",
+      "english": "comes from the rhythmic pulses.",
+      "count": 1
+    },
+    {
+      "source": "There's no escape from it.",
+      "english": "There’s no escape from it.",
+      "count": 1
+    },
+    {
+      "source": "At some point I'll be swallowed whole and die",
+      "english": "At some point I’ll be swallowed whole and die",
+      "count": 1
+    },
+    {
+      "source": "by suffocation, huh. Thinking so, Red Hood calmly",
+      "english": "of suffocation, huh. Thinking so, Red Hood calmly",
+      "count": 1
+    },
+    {
+      "source": "「Mhh-guuh.」",
+      "english": "“Mhh-guuh.”",
+      "count": 1
+    },
+    {
+      "source": "The fishman pushed exhausted Red Hood down and",
+      "english": "The fishman pushed the exhausted Red Hood down and",
+      "count": 1
+    },
+    {
+      "source": "violating her mouth, marking her.",
+      "english": "violating her mouth and marking her.",
+      "count": 1
+    },
+    {
+      "source": "「Hnn…slurp, mguh…kha.」",
+      "english": "“Hnn…slurp, mguh…kha.”",
+      "count": 1
+    },
+    {
+      "source": "Each thrust pierces deep into the girl's",
+      "english": "Each thrust pierces deep into the girl’s",
+      "count": 1
+    },
+    {
+      "source": "breath through the nose.",
+      "english": "breathe through her nose.",
+      "count": 1
+    },
+    {
+      "source": "In no time the hard rod began to pulsate, swell ",
+      "english": "In no time, the hard rod began to pulsate and swell ",
+      "count": 1
+    },
+    {
+      "source": "even more, a sign of incoming ejaculation.",
+      "english": "even more—a sign of his impending ejaculation.",
+      "count": 1
+    },
+    {
+      "source": "Fishman sperm poured deep into Red Hood's throat.",
+      "english": "The fishman’s seed poured deep into her throat.",
+      "count": 1
+    },
+    {
+      "source": "of the lake. To be used as a breeding sow until her death.",
+      "english": "of the lake—a breeding sow until the day she dies.",
+      "count": 1
+    },
+    {
+      "source": "Inside, she was pushed into the breeding room.",
+      "english": "Inside, she was pushed into the breeding chamber.",
+      "count": 1
+    },
+    {
+      "source": "implants them with its seed.",
+      "english": "implants its seed in them.",
+      "count": 1
+    },
+    {
+      "source": "squeeze, control her every movement. And soon she",
+      "english": "squeeze, and control her every movement. Soon she",
+      "count": 1
+    },
+    {
+      "source": "It convulses, pulsates…churns her insides.",
+      "english": "It convulses, pulsates…churning her insides.",
+      "count": 1
+    },
+    {
+      "source": "the girl, she can't even open her eyes anymore. In",
+      "english": "the girl until she can’t even open her eyes. In",
+      "count": 1
+    },
+    {
+      "source": "the darkness, there's only rape left for Red Hood.",
+      "english": "the darkness, there is only rape left for Red Hood.",
+      "count": 1
+    },
+    {
+      "source": "「Look here, Red Hood. See my penis? Surprised,",
+      "english": "“Look here, Red Hood. See my penis? Surprised,",
+      "count": 1
+    },
+    {
+      "source": " aren't you? That's the power of magic too.」",
+      "english": " aren’t you? That’s the power of magic, too.”",
+      "count": 1
+    },
+    {
+      "source": "The oversized, pulsating thing sprouted from the ",
+      "english": "The oversized, pulsating thing sprouting from the ",
+      "count": 1
+    },
+    {
+      "source": "monster's groin presses against the girl's slit.",
+      "english": "monster’s groin presses against the girl’s slit.",
+      "count": 1
+    },
+    {
+      "source": "But Red Hood's expression doesn't change one bit.",
+      "english": "But Red Hood’s expression doesn’t change one bit.",
+      "count": 1
+    },
+    {
+      "source": "「Like it or not, you're remembering me, right?",
+      "english": "“Like it or not, you’re remembering me, right?",
+      "count": 1
+    },
+    {
+      "source": " Your dear classmate ××.」",
+      "english": " Your dear classmate ××.”",
+      "count": 1
+    },
+    {
+      "source": "「Nah, don't remember.」",
+      "english": "“Nah. Don’t remember.”",
+      "count": 1
+    },
+    {
+      "source": "「You…then I'll just bully you more!」",
+      "english": "“You… Then I’ll just bully you more!”",
+      "count": 1
+    },
+    {
+      "source": "The hips slam into the butt,",
+      "english": "The hips slam against her butt,",
+      "count": 1
+    },
+    {
+      "source": "「Mm, hihihi…♥ Getting into it, right?",
+      "english": "“Mm, hihihi…♥ Getting into it, right?",
+      "count": 1
+    },
+    {
+      "source": " You won't mind serving as an outlet for",
+      "english": " You won’t mind serving as an outlet for",
+      "count": 1
+    },
+    {
+      "source": " my lust, right?」",
+      "english": " my lust, right?”",
+      "count": 1
+    },
+    {
+      "source": "「Answer me, say something.",
+      "english": "“Answer me. Say something.",
+      "count": 1
+    },
+    {
+      "source": " There's no one else here, only the two of us.」",
+      "english": " There’s no one else here—only the two of us.”",
+      "count": 1
+    },
+    {
+      "source": "The hips move faster and faster, casually piercing",
+      "english": "The hips move faster and faster, easily piercing",
+      "count": 1
+    },
+    {
+      "source": "each rough thrust.",
+      "english": "every rough thrust.",
+      "count": 1
+    },
+    {
+      "source": "「Almost there…cumming, hnnn…」",
+      "english": "“Almost there…cumming, hnnn…”",
+      "count": 1
+    },
+    {
+      "source": "the pussy even more.",
+      "english": "her pussy even more.",
+      "count": 1
+    },
+    {
+      "source": "「Huff…huff…huff…」",
+      "english": "“Huff…huff…huff…”",
+      "count": 1
+    },
+    {
+      "source": "「Done?」",
+      "english": "“Done?”",
+      "count": 1
+    },
+    {
+      "source": "「What are you talking about? I'm not done until",
+      "english": "“What are you talking about? I’m not done until",
+      "count": 1
+    },
+    {
+      "source": " you're panting on my cock and begging for more!",
+      "english": " you’re panting on my cock and begging for more!",
+      "count": 1
+    },
+    {
+      "source": " I'll rape you for eternity!」",
+      "english": " I’ll rape you for eternity!”",
+      "count": 1
+    },
+    {
+      "source": "「I see.」",
+      "english": "“I see.”",
+      "count": 1
+    },
+    {
+      "source": "There's no waking up from this nightmare.",
+      "english": "There’s no waking up from this nightmare.",
+      "count": 1
+    },
+    {
+      "source": "continued raping Red Hood forever more.",
+      "english": "continued raping Red Hood forevermore.",
+      "count": 1
+    },
+    {
+      "source": "「Aah…a woman after so long, unbearable.」",
+      "english": "“Aah…a woman after so long. Unbearable.”",
+      "count": 1
+    },
+    {
+      "source": "「Hey, don't slack off on sucking either.」",
+      "english": "“Hey, don’t slack off on sucking, either.”",
+      "count": 1
+    },
+    {
+      "source": "while the other one forces his hard shaft into",
+      "english": "while the other forces his hard shaft into",
+      "count": 1
+    },
+    {
+      "source": "「To bad she doesn't react, but her tightness,",
+      "english": "“Too bad she doesn’t react, but her tightness,",
+      "count": 1
+    },
+    {
+      "source": " oh Lord.」",
+      "english": " oh Lord.”",
+      "count": 1
+    },
+    {
+      "source": "「Khh…grip me harder, you emotionless bitch!」",
+      "english": "“Khh…grip me harder, you emotionless bitch!”",
+      "count": 1
+    },
+    {
+      "source": "「Ooh, I can feel it coming, take it all!」",
+      "english": "“Ooh, I can feel it coming. Take it all!”",
+      "count": 1
+    },
+    {
+      "source": "Semen bursts inside her, from the top lips",
+      "english": "Semen bursts inside her—from the upper lips",
+      "count": 1
+    },
+    {
+      "source": "and from the bottom one. Will she then become",
+      "english": "and from the lower pair. Will she then become",
+      "count": 1
+    },
+    {
+      "source": "a sex slave for every knight of this castle?",
+      "english": "a sex slave to every knight in this castle?",
+      "count": 1
+    },
+    {
+      "source": "from morning till night, day after day….",
+      "english": "from morning till night, day after day…",
+      "count": 1
+    },
+    {
+      "source": "Rough, thick tentacle penetrated Red Hood's",
+      "english": "A rough, thick tentacle penetrated Red Hood’s",
+      "count": 1
+    },
+    {
+      "source": "Around, there's only silent, all-consuming darkness.",
+      "english": "Around her is only silent, all-consuming darkness.",
+      "count": 1
+    },
+    {
+      "source": "unittentionally cries out. But within the abyss",
+      "english": "unintentionally cries out. But within the abyss",
+      "count": 1
+    },
+    {
+      "source": "After what may've been seconds or hours, the limbs",
+      "english": "After what may have been seconds or hours, the limbs",
+      "count": 1
+    },
+    {
+      "source": "of darkness swell and beging pumping the girl full",
+      "english": "of darkness swell and begin pumping the girl full",
+      "count": 1
+    },
+    {
+      "source": "Before her, there's only unfathomable darkness.",
+      "english": "Before her is only unfathomable darkness.",
+      "count": 1
+    },
+    {
+      "source": "In despair Red Hood meets her final moments,",
+      "english": "In despair, Red Hood meets her final moments,",
+      "count": 1
+    },
+    {
+      "source": "Memory of the past.",
+      "english": "Memory of the Past.",
+      "count": 1
+    },
+    {
+      "source": "Memory of the past 2.",
+      "english": "Memory of the Past 2.",
+      "count": 1
+    },
+    {
+      "source": "Memory of the past 3.",
+      "english": "Memory of the Past 3.",
+      "count": 1
+    },
+    {
+      "source": "While grandma is busy in the back yard,",
+      "english": "While Grandma is busy in the backyard,",
+      "count": 1
+    },
+    {
+      "source": "Red Hood is sucking the grandpa's dick.",
+      "english": "Red Hood is sucking Grandpa’s dick.",
+      "count": 1
+    },
+    {
+      "source": "「C'mon, can't you suck harder?",
+      "english": "“C’mon, can’t you suck harder?",
+      "count": 1
+    },
+    {
+      "source": " It ain't feeling good whatsoever.」",
+      "english": " It doesn’t feel good at all.”",
+      "count": 1
+    },
+    {
+      "source": "She cried and screamed in the beginning, but as the",
+      "english": "She cried and screamed in the beginning, but as",
+      "count": 1
+    },
+    {
+      "source": "time passed, the girl became her grandpa's sex slave.",
+      "english": "time passed, she became her grandpa’s sex slave.",
+      "count": 1
+    },
+    {
+      "source": "In the reality where no one will help her, she gave up.",
+      "english": "In a world where no one would help, she gave up.",
+      "count": 1
+    },
+    {
+      "source": "「Your parents died, and yet I took you in.",
+      "english": "“Your parents died, and yet I took you in.",
+      "count": 1
+    },
+    {
+      "source": " Gotta put more gratitude into your service, eh?」",
+      "english": " You’d better show more gratitude for it, eh?”",
+      "count": 1
+    },
+    {
+      "source": "「Grandfather…I'm, thankful…sluurp…mwaah.」",
+      "english": "“Grandfather… I’m thankful…sluurp…mwaah.”",
+      "count": 1
+    },
+    {
+      "source": "「Hohoho, good, polish the glans more.",
+      "english": "“Hohoho, good. Polish the glans more.",
+      "count": 1
+    },
+    {
+      "source": " Aaah, now that's more like it.」",
+      "english": " Aaah, now that’s more like it.”",
+      "count": 1
+    },
+    {
+      "source": "「Hey, gonna spurt now, swallow it all!」",
+      "english": "“Hey, I’m gonna spurt now. Swallow it all!”",
+      "count": 1
+    },
+    {
+      "source": "she's used by grandpa to satisfy his urges.",
+      "english": "she’s used by Grandpa to satisfy his urges.",
+      "count": 1
+    },
+    {
+      "source": "For how long will it last? There's still a faint hope",
+      "english": "How long will it last? A faint hope remains",
+      "count": 1
+    },
+    {
+      "source": "in Red Hood's mind that someone will come to save her.",
+      "english": "that someone will come to save her.",
+      "count": 1
+    },
+    {
+      "source": "Red Hood was called into the grandpa's room and was ",
+      "english": "Red Hood was called into Grandpa’s room and was ",
+      "count": 1
+    },
+    {
+      "source": "「Hoho, ××'s tight pussy is as good as ever.」",
+      "english": "“Hoho, ××’s tight pussy is as good as ever.”",
+      "count": 1
+    },
+    {
+      "source": "「Boring, ain't cha?",
+      "english": "“Boring, ain’tcha?",
+      "count": 1
+    },
+    {
+      "source": " Girl's gotta pant, at least pretend to.」",
+      "english": " A girl’s gotta pant. At least pretend to.”",
+      "count": 1
+    },
+    {
+      "source": "「Ah, whatever. Silence is good too.",
+      "english": "“Ah, whatever. Silence is good, too.",
+      "count": 1
+    },
+    {
+      "source": " At least the old bitch won't find out.」",
+      "english": " At least the old bitch won’t find out.”",
+      "count": 1
+    },
+    {
+      "source": "as she's being continiously pierced, Red Hood is simply",
+      "english": "as she’s continuously pierced, Red Hood is simply",
+      "count": 1
+    },
+    {
+      "source": "「Hey, I'm cumming. Take it all, got it?」",
+      "english": "“Hey, I’m cumming. Take it all, got it?”",
+      "count": 1
+    },
+    {
+      "source": "Bubbling, dirty grandpa's seed pours inside,",
+      "english": "Bubbling, dirty Grandpa’s seed pours inside,",
+      "count": 1
+    },
+    {
+      "source": "「Fuuh…you'll help me out tomorrow again, right?",
+      "english": "“Fuuh…you’ll help me out again tomorrow, right?",
+      "count": 1
+    },
+    {
+      "source": " Uehehehe.」",
+      "english": " Uehehehe.”",
+      "count": 1
+    },
+    {
+      "source": "Today too Red Hood is serving her grandpa.",
+      "english": "Today, too, Red Hood is serving her grandpa.",
+      "count": 1
+    },
+    {
+      "source": "「Thanks, grandpa.」",
+      "english": "“Thanks, Grandpa.”",
+      "count": 1
+    },
+    {
+      "source": "What would happen if she told grandma about this?",
+      "english": "What would happen if she told Grandma about this?",
+      "count": 1
+    },
+    {
+      "source": "The tiny body jolts, exactly as told.",
+      "english": "The tiny body jolts, just as told.",
+      "count": 1
+    },
+    {
+      "source": "It already memorized what spots to attack.",
+      "english": "It already knows which spots to attack.",
+      "count": 1
+    },
+    {
+      "source": "Red Hood tightens in responce, squeezing",
+      "english": "Red Hood tightens in response, squeezing",
+      "count": 1
+    },
+    {
+      "source": "In Red Hood's eyes, grandpa basking in the aftertaste",
+      "english": "To Red Hood, Grandpa basking in the afterglow",
+      "count": 1
+    },
+    {
+      "source": "of the ejaculation looks entierly like a writhing",
+      "english": "of his climax looks entirely like a writhing",
+      "count": 1
+    },
+    {
+      "source": "she'd go weird from stress, that's for sure.",
+      "english": "she’d go strange from stress, that’s for sure.",
+      "count": 1
+    },
+    {
+      "source": "So Red Hood can't say anything.",
+      "english": "So Red Hood can’t say anything.",
+      "count": 1
+    },
+    {
+      "source": "「Ah…Red Hood…?」",
+      "english": "“Ah…Red Hood…?”",
+      "count": 1
+    },
+    {
+      "source": "「Hihi, you're so cute…」",
+      "english": "“Hihi, you’re so cute…”",
+      "count": 1
+    },
+    {
+      "source": "「Poro, do you like me?」",
+      "english": "“Poro, do you like me?”",
+      "count": 1
+    },
+    {
+      "source": "「……I like you.」",
+      "english": "“……I like you.”",
+      "count": 1
+    },
+    {
+      "source": "「Do you want to get naughty with me?」",
+      "english": "“Do you want to get naughty with me?”",
+      "count": 1
+    },
+    {
+      "source": "「I do……」",
+      "english": "“I do……”",
+      "count": 1
+    },
+    {
+      "source": "「It's fine. Come here, you can take",
+      "english": "“It’s fine. Come here. You can take",
+      "count": 1
+    },
+    {
+      "source": " me without holding back, see…?」",
+      "english": " me without holding back, see…?”",
+      "count": 1
+    },
+    {
+      "source": "「Hnn…Poro, it's so big…」",
+      "english": "“Hnn…Poro, it’s so big…”",
+      "count": 1
+    },
+    {
+      "source": "「Move as you like, I'm enjoying it too.",
+      "english": "“Move as you like. I’m enjoying it, too.",
+      "count": 1
+    },
+    {
+      "source": " So you can use my pussy all you want.」",
+      "english": " So you can use my pussy all you want.”",
+      "count": 1
+    },
+    {
+      "source": "「Haa…haah…it feels so good…」",
+      "english": "“Haa…haah…it feels so good…”",
+      "count": 1
+    },
+    {
+      "source": "「Hnn…aaAah…aa.」",
+      "english": "“Hnn…aaAah…aa.”",
+      "count": 1
+    },
+    {
+      "source": "The wolf thrusts, taken by the most simple desire",
+      "english": "The wolf thrusts, driven by the simplest desire",
+      "count": 1
+    },
+    {
+      "source": "for pleasure. And seeing Poro's panting, excited",
+      "english": "for pleasure. Seeing Poro’s panting, excited",
+      "count": 1
+    },
+    {
+      "source": "form, Red Hood too smiles in happiness.",
+      "english": "form, Red Hood smiles happily, too.",
+      "count": 1
+    },
+    {
+      "source": "「Poro, it seems pleasant for you…. Would",
+      "english": "“Poro, it seems to feel good for you… Would",
+      "count": 1
+    },
+    {
+      "source": " you like to mate with me forever more…?」",
+      "english": " you like to mate with me forevermore…?”",
+      "count": 1
+    },
+    {
+      "source": "「Aah…I would…」",
+      "english": "“Aah…I would…”",
+      "count": 1
+    },
+    {
+      "source": "「I'm glad…」",
+      "english": "“I’m glad…”",
+      "count": 1
+    },
+    {
+      "source": "Flesh tightly presses into flesh as the",
+      "english": "Flesh presses tightly against flesh as the",
+      "count": 1
+    },
+    {
+      "source": "animalistic sex grows more and more intense.",
+      "english": "animalistic sex grows more intense.",
+      "count": 1
+    },
+    {
+      "source": "「Aaa-Aaah…you're so rough…」",
+      "english": "“Aaa-Aaah…you’re so rough…”",
+      "count": 1
+    },
+    {
+      "source": "「I, I can't hold anymore!」",
+      "english": "“I-I can’t hold it anymore!”",
+      "count": 1
+    },
+    {
+      "source": "「That's fine, fill me, pour it all inside…」",
+      "english": "“That’s fine. Fill me, pour it all inside…”",
+      "count": 1
+    },
+    {
+      "source": "「Did you like it?」",
+      "english": "“Did you like it?”",
+      "count": 1
+    },
+    {
+      "source": "「Me too…it felt great.」",
+      "english": "“Me too…it felt great.”",
+      "count": 1
+    },
+    {
+      "source": "「It's nothing.」",
+      "english": "“It’s nothing.”",
+      "count": 1
+    },
+    {
+      "source": "his body tightly into hers, pushing the pulsating cock",
+      "english": "his body against hers, driving his thick cock",
+      "count": 1
+    },
+    {
+      "source": "to scrape out every drop of scattering love",
+      "english": "to scrape out every last drop of his spilling love",
+      "count": 1
+    },
+    {
+      "source": "jucies.",
+      "english": "juices.",
+      "count": 1
+    },
+    {
+      "source": "locks her legs behind the wolf's back and",
+      "english": "locks her legs behind the wolf’s back and",
+      "count": 1
+    },
+    {
+      "source": "「Like you…Poro, love you…」",
+      "english": "“Like you…Poro, love you…”",
+      "count": 1
+    },
+    {
+      "source": "「I too, love you……aah-haa…」",
+      "english": "“I love you, too……aah-haa…”",
+      "count": 1
+    },
+    {
+      "source": "「Me too, I'm ready……!」",
+      "english": "“Me too. I’m ready……!”",
+      "count": 1
+    },
+    {
+      "source": "The bodies convulse in the climax, Poro's shaft is",
+      "english": "The bodies convulse in climax as Poro’s shaft is",
+      "count": 1
+    },
+    {
+      "source": "squeezed in the last, special burst of tightness, and",
+      "english": "squeezed in one last burst of tightness, and",
+      "count": 1
+    },
+    {
+      "source": "「Mh…fuah…slurp, gguha…」",
+      "english": "“Mh…fuah…slurp, gguha…”",
+      "count": 1
+    },
+    {
+      "source": "「Mguh…kha…ghh…」",
+      "english": "“Mguh…kha…ghh…”",
+      "count": 1
+    },
+    {
+      "source": "「Aaah, unfriendly girl, but your cunt is the best.」",
+      "english": "“Aaah, unfriendly girl, but your cunt is best.”",
+      "count": 1
+    },
+    {
+      "source": "「Aah-yeah…good girl.",
+      "english": "“Aah-yeah…good girl.",
+      "count": 1
+    },
+    {
+      "source": " Bounce on it some more.」",
+      "english": " Bounce on it some more.”",
+      "count": 1
+    },
+    {
+      "source": "「Oooh, I'm getting there!」",
+      "english": "“Oooh, I’m getting there!”",
+      "count": 1
+    },
+    {
+      "source": "「Chuu…」",
+      "english": "“Chuu…”",
+      "count": 1
+    },
+    {
+      "source": "「Fuah…?」",
+      "english": "“Fuah…?”",
+      "count": 1
+    },
+    {
+      "source": "「Aah, Red Hood…」",
+      "english": "“Aah, Red Hood…”",
+      "count": 1
+    },
+    {
+      "source": "「Fuuh-haaa…」",
+      "english": "“Fuuh-haaa…”",
+      "count": 1
+    },
+    {
+      "source": "「Yeah…」",
+      "english": "“Yeah…”",
+      "count": 1
+    },
+    {
+      "source": "「Huh?」",
+      "english": "“Huh?”",
+      "count": 1
+    },
+    {
+      "source": "「Hnn…hnn-aAah…」",
+      "english": "“Hnn…hnn-aAah…”",
+      "count": 1
+    },
+    {
+      "source": "「Haa-haa…khhAah…」",
+      "english": "“Haa-haa…khhAah…”",
+      "count": 1
+    },
+    {
+      "source": "「Aa-aAa-aah…cumming……」",
+      "english": "“Aa-aAa-aah…cumming……”",
+      "count": 1
+    },
+    {
+      "source": "「Hn…ah.」",
+      "english": "“Hn…ah.”",
+      "count": 1
+    },
+    {
+      "source": "「Haa-uaaah……」",
+      "english": "“Haa-uaaah……”",
+      "count": 1
+    },
+    {
+      "source": "「……kha…aaah.」",
+      "english": "“……kha…aaah.”",
+      "count": 1
+    },
+    {
+      "source": "「Uu…uaa-kha…aa…」",
+      "english": "“Uu…uaa-kha…aa…”",
+      "count": 1
+    },
+    {
+      "source": "「Kh…gha.」",
+      "english": "“Kh…gha.”",
+      "count": 1
+    },
+    {
+      "source": "「Mguh…hnn…」",
+      "english": "“Mguh…hnn…”",
+      "count": 1
+    },
+    {
+      "source": "「Mm…mwuaah…」",
+      "english": "“Mm…mwuaah…”",
+      "count": 1
+    },
+    {
+      "source": "「Red Hood…Red Hoood…」",
+      "english": "“Red Hood…Red Hoood…”",
+      "count": 1
+    },
+    {
+      "source": "The stream erupts, and the girl firmly accepts",
+      "english": "The stream erupts, and the girl takes every drop.",
+      "count": 1
+    },
+    {
+      "source": "all of it. As her petite body trembles in bliss,",
+      "english": "As her petite body trembles in bliss,",
+      "count": 1
+    },
+    {
+      "source": "maggot….",
+      "english": "maggot…",
       "count": 1
     }
   ]
