@@ -57,7 +57,8 @@ readme and the optional hint, and injects an Options menu (`options.rb`) into
 Open **Options** from the title screen or the in-game menu to configure:
 
 - **Graphics**: Display Mode (Windowed / Borderless / Windowed Fullscreen /
-  Fullscreen), Resolution (640x480 through 2560x1440 and Fit Screen), Resizable
+  Fullscreen), Resolution (640x480 through 2560x1440 and Fit Screen), Aspect
+  Ratio (Keep 4:3 / Stretch), Scaling Filter (Smooth / Sharp), Resizable
   Window, Always on Top, Screen Brightness, Window Opacity, Window Theme, Font
   Style, Screen Shake, Screen Flash, and FPS Counter.
 - **Audio**: Master, Music (BGM), Ambience (BGS), Fanfares (ME), Sound Effects

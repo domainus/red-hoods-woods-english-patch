@@ -24,6 +24,8 @@ module RHWOptions
     ["2560x1440 (16:9)", 2560, 1440],
     ["Fit Screen",          0,    0]
   ]
+  ASPECT_MODES  = ["Keep 4:3", "Stretch"]
+  SCALE_FILTERS = ["Smooth", "Sharp"]
   WINDOW_THEMES = [
     ["Default",  nil],
     ["Slate",    [-24, -18,  -8,   0]],
@@ -142,6 +144,8 @@ module RHWOptions
   DEFAULTS = {
     :display_mode      => 0,     # 0=Windowed, 1=Borderless, 2=Windowed Fullscreen, 3=Fullscreen
     :resolution        => 0,     # index in RESOLUTIONS (0 = 640x480)
+    :aspect_mode       => 0,     # 0=Keep 4:3, 1=Stretch
+    :scale_filter      => 0,     # 0=Smooth (HALFTONE), 1=Sharp (COLORONCOLOR)
     :resizable_window  => true,  # WS_THICKFRAME | WS_MAXIMIZEBOX in Windowed mode
     :always_on_top     => false, # HWND_TOPMOST in Windowed / Borderless
     :brightness        => 0,     # -40..+40 step 10
@@ -404,6 +408,8 @@ module RHWOptions
       case sym
       when :display_mode   then clamp(val, 0, DISPLAY_MODES.size - 1)
       when :resolution     then clamp(val, 0, RESOLUTIONS.size - 1)
+      when :aspect_mode    then clamp(val, 0, ASPECT_MODES.size - 1)
+      when :scale_filter   then clamp(val, 0, SCALE_FILTERS.size - 1)
       when :brightness     then clamp((val / 10) * 10, -40, 40)
       when :window_opacity then clamp((val / 5) * 5, 50, 100)
       when :window_theme   then clamp(val, 0, WINDOW_THEMES.size - 1)
@@ -422,9 +428,9 @@ module RHWOptions
       lines << "# Red Hood's Woods - English Patch Options"
       lines << ""
       lines << "[Graphics]"
-      [:display_mode, :resolution, :resizable_window, :always_on_top,
-       :brightness, :window_opacity, :window_theme, :font_style,
-       :screen_shake, :screen_flash, :show_fps].each do |k|
+      [:display_mode, :resolution, :aspect_mode, :scale_filter,
+       :resizable_window, :always_on_top, :brightness, :window_opacity,
+       :window_theme, :font_style, :screen_shake, :screen_flash, :show_fps].each do |k|
         lines << "#{k}=#{@data[k]}"
       end
       lines << ""
@@ -456,8 +462,13 @@ module RHWOptions
   module Win32
     GWL_STYLE          = -16
     GWL_EXSTYLE        = -20
+    GCL_HBRBACKGROUND  = -10
+    BLACK_BRUSH        = 4
     WS_POPUP           = 0x80000000
+    WS_CHILD           = 0x40000000
     WS_VISIBLE         = 0x10000000
+    WS_DISABLED        = 0x08000000
+    WS_CLIPCHILDREN    = 0x02000000
     WS_THICKFRAME      = 0x00040000
     WS_MAXIMIZEBOX     = 0x00010000
     SWP_FRAMECHANGED   = 0x0020
@@ -641,7 +652,7 @@ module RHWOptions
 
       case mode
       when 0 # Windowed (framed, optionally resizable)
-        style = @orig_style
+        style = @orig_style | Win32::WS_CLIPCHILDREN
         if resizable
           style |= Win32::WS_THICKFRAME | Win32::WS_MAXIMIZEBOX
         else
@@ -664,8 +675,9 @@ module RHWOptions
         py = wy + [(wh - outer_h) / 2, 0].max
         swp.call(h, z_order, px, py, outer_w, outer_h,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        RHWOptions::Scaler.mark_dirty
       when 1 # Borderless Window (frameless at chosen resolution, centered)
-        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE)
+        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE | Win32::WS_CLIPCHILDREN)
         swl.call(h, Win32::GWL_EXSTYLE, 0)
         wx, wy, ww, wh = Win32.work_area
         cw, ch = compute_client_size(res_idx, ww, wh, 0, 0)
@@ -673,13 +685,16 @@ module RHWOptions
         py = wy + [(wh - ch) / 2, 0].max
         swp.call(h, z_order, px, py, cw, ch,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        RHWOptions::Scaler.mark_dirty
       when 2 # Windowed Fullscreen (borderless full monitor)
         mx, my, mw, mh = Win32.monitor_rect(h)
-        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE)
+        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE | Win32::WS_CLIPCHILDREN)
         swl.call(h, Win32::GWL_EXSTYLE, 0)
         swp.call(h, topmost ? Win32::HWND_TOPMOST : Win32::HWND_TOP, mx, my, mw, mh,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        RHWOptions::Scaler.mark_dirty
       when 3 # Native RGSS3 Exclusive Fullscreen
+        RHWOptions::Scaler.hide
         unless @native_fullscreen
           swl.call(h, Win32::GWL_STYLE, @orig_style)
           swl.call(h, Win32::GWL_EXSTYLE, @orig_exstyle)
@@ -687,6 +702,202 @@ module RHWOptions
           @native_fullscreen = true
         end
       end
+    rescue Exception
+      nil
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Zero-flicker child-window GDI scaler (works on Windows, Wine no3d & D3D)
+  #----------------------------------------------------------------------------
+  module Scaler
+    SW_HIDE           = 0
+    SW_SHOWNOACTIVATE = 4
+    DIB_RGB_COLORS    = 0
+    SRCCOPY           = 0x00CC0020
+    BLACKNESS         = 0x00000042
+    COLORONCOLOR      = 3
+    HALFTONE          = 4
+
+    def self.mark_dirty
+      @bars_dirty = true
+    end
+
+    def self.active?
+      !!@child_visible
+    end
+
+    def self.hide
+      if @child && @child != 0 && @child_visible
+        sw = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
+        sw.call(@child, SW_HIDE) if sw
+        @child_visible = false
+      end
+    rescue Exception
+      nil
+    end
+
+    def self.bitmap_pixels_addr(bmp)
+      rmm = Win32.api("kernel32", "RtlMoveMemory", ["p", "L", "L"], "v")
+      return 0 unless rmm
+      buf = "\0" * 4
+      rmm.call(buf, bmp.object_id * 2 + 16, 4)
+      p1 = buf.unpack("L")[0]
+      return 0 if p1 == 0
+      rmm.call(buf, p1 + 8, 4)
+      p2 = buf.unpack("L")[0]
+      return 0 if p2 == 0
+      rmm.call(buf, p2 + 16, 4)
+      buf.unpack("L")[0]
+    end
+
+    def self.ensure_bg_black(h)
+      return if @bg_black
+      @bg_black = true
+      scl = Win32.api("user32", "SetClassLongA", ["L", "i", "L"], "L")
+      gso = Win32.api("gdi32",  "GetStockObject", ["i"], "L")
+      scl.call(h, Win32::GCL_HBRBACKGROUND, gso.call(Win32::BLACK_BRUSH)) if scl && gso
+    end
+
+    def self.ensure_child(h)
+      return @child if @child && @child != 0
+      gwl = Win32.api("user32", "GetWindowLongA", ["L", "i"], "L")
+      swl = Win32.api("user32", "SetWindowLongA", ["L", "i", "L"], "L")
+      cwe = Win32.api("user32", "CreateWindowExA", ["L", "p", "p", "L", "i", "i", "i", "i", "L", "L", "L", "L"], "L")
+      return 0 unless cwe
+      if gwl && swl
+        st = gwl.call(h, Win32::GWL_STYLE)
+        swl.call(h, Win32::GWL_STYLE, st | Win32::WS_CLIPCHILDREN) if (st & Win32::WS_CLIPCHILDREN) == 0
+      end
+      @child = cwe.call(0, "STATIC", "", Win32::WS_CHILD | Win32::WS_DISABLED, 0, 0, 640, 480, h, 0, 0, 0)
+      @child_visible = false
+      @child_w = 0
+      @child_h = 0
+      @bars_dirty = true
+      @child
+    end
+
+    def self.present
+      h = Win32.hwnd
+      return if !h || h == 0
+      ensure_bg_black(h)
+
+      if RHWOptions[:display_mode] == 3
+        hide
+        return
+      end
+
+      gcr = Win32.api("user32", "GetClientRect", ["L", "p"], "L")
+      return unless gcr
+      buf = [0, 0, 0, 0].pack("l4")
+      return if gcr.call(h, buf) == 0
+      _, _, cw, ch = buf.unpack("l4")
+      sw = Graphics.width
+      sh = Graphics.height
+      return if cw <= 0 || ch <= 0
+
+      if cw == sw && ch == sh
+        hide
+        return
+      end
+
+      child = ensure_child(h)
+      return if !child || child == 0
+
+      move_w = Win32.api("user32", "MoveWindow", ["L", "i", "i", "i", "i", "L"], "L")
+      show_w = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
+      if @child_w != cw || @child_h != ch
+        move_w.call(child, 0, 0, cw, ch, 0) if move_w
+        @child_w = cw
+        @child_h = ch
+        @bars_dirty = true
+      end
+      if !@child_visible && show_w
+        show_w.call(child, SW_SHOWNOACTIVATE)
+        @child_visible = true
+        @bars_dirty = true
+      end
+
+      get_dc = Win32.api("user32", "GetDC", ["L"], "L")
+      rel_dc = Win32.api("user32", "ReleaseDC", ["L", "L"], "i")
+      patblt = Win32.api("gdi32",  "PatBlt", ["L", "i", "i", "i", "i", "L"], "L")
+      ssbm   = Win32.api("gdi32",  "SetStretchBltMode", ["L", "i"], "i")
+      sbo    = Win32.api("gdi32",  "SetBrushOrgEx", ["L", "i", "i", "L"], "L")
+      sdib   = Win32.api("gdi32",  "StretchDIBits", ["L", "i", "i", "i", "i", "i", "i", "i", "i", "L", "p", "L", "L"], "i")
+      return unless get_dc && rel_dc && sdib
+
+      hdc = get_dc.call(child)
+      return if hdc == 0
+      begin
+        if Graphics.brightness <= 0
+          patblt.call(hdc, 0, 0, cw, ch, BLACKNESS) if patblt
+          return
+        end
+
+        bmp = Graphics.snap_to_bitmap
+        return unless bmp
+        begin
+          addr = bitmap_pixels_addr(bmp)
+          return if addr == 0
+
+          keep_aspect = (RHWOptions[:aspect_mode] == 0)
+          if keep_aspect
+            if cw * sh <= ch * sw
+              dw = cw
+              dh = (cw * sh) / sw
+            else
+              dh = ch
+              dw = (ch * sw) / sh
+            end
+            dx = (cw - dw) / 2
+            dy = (ch - dh) / 2
+          else
+            dx = 0; dy = 0; dw = cw; dh = ch
+          end
+
+          @bar_tick = (@bar_tick || 0) + 1
+          if (@bars_dirty || @bar_tick >= 15) && patblt
+            @bar_tick = 0
+            patblt.call(hdc, 0, 0, dx, ch, BLACKNESS) if dx > 0
+            patblt.call(hdc, dx + dw, 0, cw - (dx + dw), ch, BLACKNESS) if dx + dw < cw
+            patblt.call(hdc, dx, 0, dw, dy, BLACKNESS) if dy > 0
+            patblt.call(hdc, dx, dy + dh, dw, ch - (dy + dh), BLACKNESS) if dy + dh < ch
+            @bars_dirty = false
+          end
+
+          smooth = (RHWOptions[:scale_filter] == 0)
+          if ssbm
+            ssbm.call(hdc, smooth ? HALFTONE : COLORONCOLOR)
+            sbo.call(hdc, 0, 0, 0) if smooth && sbo
+          end
+          @bmi ||= {}
+          bmi = (@bmi[[sw, sh]] ||= [40, sw, sh, 1, 32, 0, sw * sh * 4, 0, 0, 0, 0].pack("LllSSLLLLLL"))
+          sdib.call(hdc, dx, dy, dw, dh, 0, 0, sw, sh, addr, bmi, DIB_RGB_COLORS, SRCCOPY)
+        ensure
+          bmp.dispose
+        end
+      ensure
+        rel_dc.call(child, hdc)
+      end
+    rescue Exception
+      nil
+    end
+
+    def self.fade_overlay(alpha)
+      if alpha <= 0
+        if @fade_spr && !@fade_spr.disposed?
+          @fade_spr.visible = false
+        end
+        return
+      end
+      if !@fade_spr || @fade_spr.disposed?
+        @fade_spr = Sprite.new
+        @fade_spr.z = 99998
+        @fade_spr.bitmap = Bitmap.new(Graphics.width, Graphics.height)
+        @fade_spr.bitmap.fill_rect(@fade_spr.bitmap.rect, Color.new(0, 0, 0, 255))
+      end
+      @fade_spr.opacity = RHWOptions.clamp(alpha.round, 0, 255)
+      @fade_spr.visible = true
     rescue Exception
       nil
     end
@@ -1082,10 +1293,62 @@ end
 # ■ Graphics hook — Overlay / FPS / Unfocused mute updates
 #==============================================================================
 class << Graphics
-  alias rhw_orig_update update
+  alias rhw_orig_update     update
+  alias rhw_orig_wait       wait
+  alias rhw_orig_fadeout    fadeout
+  alias rhw_orig_fadein     fadein
+  alias rhw_orig_transition transition
+
   def update
     RHWOptions::Overlay.update
     rhw_orig_update
+    RHWOptions::Scaler.present
+  end
+
+  def wait(duration)
+    if RHWOptions::Scaler.active?
+      duration.to_i.times { update }
+    else
+      rhw_orig_wait(duration)
+    end
+  end
+
+  def fadeout(duration)
+    if RHWOptions::Scaler.active? && duration.to_i > 0
+      n = duration.to_i
+      n.times do |i|
+        RHWOptions::Scaler.fade_overlay(255.0 * (i + 1) / n)
+        update
+      end
+      self.brightness = 0
+      RHWOptions::Scaler.fade_overlay(0)
+      RHWOptions::Scaler.present
+    else
+      rhw_orig_fadeout(duration)
+    end
+  end
+
+  def fadein(duration)
+    if RHWOptions::Scaler.active? && duration.to_i > 0
+      self.brightness = 255
+      n = duration.to_i
+      n.times do |i|
+        RHWOptions::Scaler.fade_overlay(255.0 * (n - i - 1) / n)
+        update
+      end
+      RHWOptions::Scaler.fade_overlay(0)
+    else
+      rhw_orig_fadein(duration)
+    end
+  end
+
+  def transition(duration = 10, filename = "", vague = 40)
+    if RHWOptions::Scaler.active?
+      rhw_orig_transition(0)
+      RHWOptions::Scaler.present
+    else
+      rhw_orig_transition(duration, filename, vague)
+    end
   end
 end
 
@@ -1366,6 +1629,10 @@ class Window_OptionsList < Window_Selectable
        :help => "Windowed, Borderless, Windowed Fullscreen, Fullscreen."},
       {:type => :cycle,  :key => :resolution,       :label => "Resolution",
        :help => "Set window resolution for Windowed & Borderless modes."},
+      {:type => :cycle,  :key => :aspect_mode,      :label => "Aspect Ratio",
+       :help => "Keep 4:3 with black bars, or Stretch to fill the window."},
+      {:type => :cycle,  :key => :scale_filter,     :label => "Scaling Filter",
+       :help => "Choose Smooth (bilinear) or Sharp (pixel-art) scaling."},
       {:type => :toggle, :key => :resizable_window, :label => "Resizable Window",
        :help => "Allow dragging window edges and maximizing the window."},
       {:type => :toggle, :key => :always_on_top,    :label => "Always on Top",
@@ -1464,6 +1731,8 @@ class Window_OptionsList < Window_Selectable
       case item[:key]
       when :display_mode then RHWOptions::DISPLAY_MODES[idx] || "Windowed"
       when :resolution   then (RHWOptions::RESOLUTIONS[idx] || RHWOptions::RESOLUTIONS[0])[0]
+      when :aspect_mode  then RHWOptions::ASPECT_MODES[idx] || "Keep 4:3"
+      when :scale_filter then RHWOptions::SCALE_FILTERS[idx] || "Smooth"
       when :window_theme then (RHWOptions::WINDOW_THEMES[idx] || RHWOptions::WINDOW_THEMES[0])[0]
       when :font_style   then (RHWOptions::FONT_STYLES[idx] || RHWOptions::FONT_STYLES[0])[0]
       when :text_speed   then RHWOptions::TEXT_SPEEDS[idx] || "Normal"
@@ -1601,6 +1870,8 @@ class Window_OptionsList < Window_Selectable
     case key
     when :display_mode then RHWOptions::DISPLAY_MODES.size
     when :resolution   then RHWOptions::RESOLUTIONS.size
+    when :aspect_mode  then RHWOptions::ASPECT_MODES.size
+    when :scale_filter then RHWOptions::SCALE_FILTERS.size
     when :window_theme then RHWOptions::WINDOW_THEMES.size
     when :font_style   then RHWOptions::FONT_STYLES.size
     when :text_speed   then RHWOptions::TEXT_SPEEDS.size
@@ -1614,6 +1885,8 @@ class Window_OptionsList < Window_Selectable
     case key
     when :display_mode, :resolution, :resizable_window, :always_on_top
       RHWOptions.apply_display(true)
+    when :aspect_mode, :scale_filter
+      RHWOptions::Scaler.mark_dirty
     when :brightness, :show_fps
       RHWOptions::Overlay.refresh
     when :window_opacity
