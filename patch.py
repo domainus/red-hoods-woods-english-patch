@@ -1,5 +1,7 @@
 """English text edits for the RJ259845 loose VX Ace project."""
 
+from pathlib import Path
+
 import rvdata2
 
 README = "RJ259845/read_me.txt"
@@ -94,7 +96,9 @@ def patch_map(data):
 
 
 def patch_scripts(data):
-    return rvdata2.replace_script(data, "Vocab", VOCAB_EDITS)
+    data = rvdata2.replace_script(data, "Vocab", VOCAB_EDITS)
+    options_code = Path(__file__).with_name("options.rb").read_text("utf-8")
+    return rvdata2.insert_script(data, "Main", "Options", options_code)
 
 
 def revise(name, data):
@@ -134,6 +138,8 @@ Keyboard controls
 Use the arrow keys to move or select a command.
 Press Enter to examine an object, confirm a choice, or advance text.
 Press Esc to open the menu or go back one step.
+Open Options from the title screen or pause menu to adjust graphics,
+audio volumes, rebindable keys, and gameplay settings (saved in Options.ini).
 
 To save, open the menu and choose Save. Formation is unavailable
 when Red Hood is alone.

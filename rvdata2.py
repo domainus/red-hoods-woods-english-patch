@@ -243,3 +243,33 @@ def replace_script(data, title, edits):
         text = text.replace(old, new)
     code_node.data = zlib.compress(text.encode("utf-8"))
     return dumps(root)
+
+
+def insert_script(data, before_title, title, code, script_id="99900001"):
+    """Insert a new compressed script immediately before before_title in Scripts.rvdata2."""
+    root = loads(data)
+    target_idx = None
+    for idx, entry in enumerate(root.children):
+        strings = list(iter_strings(entry))
+        if len(strings) < 3:
+            continue
+        if strings[1].data == title.encode("utf-8"):
+            raise ValueError(f"Script {title!r} already exists")
+        if strings[1].data == before_title.encode("utf-8"):
+            if target_idx is not None:
+                raise ValueError(f"Multiple scripts named {before_title!r}")
+            target_idx = idx
+    if target_idx is None:
+        raise ValueError(f"Could not find script named {before_title!r}")
+
+    def utf8_wrapped(payload):
+        return Wrapped("I", [String(payload), Raw(b";\x00"), Raw(b"T")], b"\x06")
+
+    compressed = zlib.compress(code.encode("utf-8"))
+    new_entry = Seq("[", [
+        utf8_wrapped(script_id.encode("utf-8")),
+        utf8_wrapped(title.encode("utf-8")),
+        utf8_wrapped(compressed),
+    ])
+    root.children.insert(target_idx, new_entry)
+    return dumps(root)

@@ -42,6 +42,7 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
     assert readme.split("Credits", 1)[1] == credits.replace("\r\n", "\n")
     assert "イニミニマニモ？" in readme and "English.exe" in readme
     assert "Press Enter" in readme and "Press Esc" in readme
+    assert "Options.ini" in readme
     assert "Title Screen" in readme
     assert "necklaces" in (out / Path(HINT).name).read_text("utf-8-sig")
 
@@ -89,13 +90,25 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
     assert "In not time Red Hood was surrounded by spiders," not in map002
 
     scripts = rvdata2.loads((game / "Data/Scripts.rvdata2").read_bytes())
+    orig_scripts = rvdata2.loads((project / "Data/Scripts.rvdata2").read_bytes())
+    assert len(scripts.children) == len(orig_scripts.children) + 1
     vocab = None
+    options_script = None
+    titles = []
     for entry in scripts.children:
         nodes = list(rvdata2.iter_strings(entry))
-        if len(nodes) >= 3 and nodes[1].data == b"Vocab":
-            vocab = zlib.decompress(nodes[2].data).decode("utf-8")
-            break
+        if len(nodes) >= 3:
+            title = nodes[1].data.decode("utf-8", "replace")
+            titles.append(title)
+            if title == "Vocab":
+                vocab = zlib.decompress(nodes[2].data).decode("utf-8")
+            elif title == "Options":
+                options_script = zlib.decompress(nodes[2].data).decode("utf-8")
     assert vocab is not None
+    assert options_script is not None
+    assert titles[-2:] == ["Options", "Main"]
+    for token in ("module RHWOptions", "class Scene_Options", "Options.ini", "PRESET_WASD"):
+        assert token in options_script, token
     assert 'ExpNext         = "To Next %s"' in vocab
     assert 'DebuffAdd       = "%s\'s %s went down!"' in vocab
     assert 'PlayerPosError  = "Player starting position is not set."' in vocab

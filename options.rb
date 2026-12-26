@@ -1,0 +1,1838 @@
+#==============================================================================
+# ■ RHWOptions — Graphics, Audio, Controls, and Gameplay Options
+#------------------------------------------------------------------------------
+# Adds a persistent Options menu (saved to Options.ini next to English.exe)
+# accessible from both the Title Screen and the In-Game Menu.
+#==============================================================================
+
+module RHWOptions
+  CONFIG_FILE = "Options.ini"
+
+  DISPLAY_MODES = ["Windowed", "Borderless", "Windowed Fullscreen", "Fullscreen"]
+  RESOLUTIONS = [
+    ["640x480 (1x)",      640,  480],
+    ["800x600 (4:3)",     800,  600],
+    ["960x720 (1.5x)",    960,  720],
+    ["1024x768 (4:3)",   1024,  768],
+    ["1280x720 (16:9)",  1280,  720],
+    ["1280x960 (2x)",    1280,  960],
+    ["1440x1080 (4:3)",  1440, 1080],
+    ["1600x900 (16:9)",  1600,  900],
+    ["1600x1200 (4:3)",  1600, 1200],
+    ["1920x1080 (16:9)", 1920, 1080],
+    ["1920x1440 (3x)",   1920, 1440],
+    ["2560x1440 (16:9)", 2560, 1440],
+    ["Fit Screen",          0,    0]
+  ]
+  WINDOW_THEMES = [
+    ["Default",  nil],
+    ["Slate",    [-24, -18,  -8,   0]],
+    ["Midnight", [-48, -36,  12,   0]],
+    ["Crimson",  [ 24, -40, -36,   0]],
+    ["Forest",   [-38,  -6, -34,   0]],
+    ["Amber",    [ 20,  -4, -44,   0]]
+  ]
+  FONT_STYLES = [
+    ["Default",       false, false, true],
+    ["Bold",          true,  false, true],
+    ["Shadow",        false, true,  true],
+    ["Bold + Shadow", true,  true,  true],
+    ["Clean",         false, false, false]
+  ]
+  TEXT_SPEEDS   = ["Normal", "Fast", "Instant"]
+  SKIP_MODES    = ["Hold", "Toggle"]
+  BATTLE_SPEEDS = [
+    ["0.75x", 75],
+    ["1.0x", 100],
+    ["1.5x", 150],
+    ["2.0x", 200]
+  ]
+
+  ACTIONS = [
+    [:UP,    "Move Up"],
+    [:DOWN,  "Move Down"],
+    [:LEFT,  "Move Left"],
+    [:RIGHT, "Move Right"],
+    [:C,     "Confirm / Interact"],
+    [:B,     "Cancel / Menu"],
+    [:A,     "Dash / Fast Battle"],
+    [:L,     "Page Up"],
+    [:R,     "Page Down"],
+    [:SKIP,  "Message Skip"]
+  ]
+
+  PRESET_CLASSIC = {
+    :UP    => [0x26, 0x68],
+    :DOWN  => [0x28, 0x62],
+    :LEFT  => [0x25, 0x64],
+    :RIGHT => [0x27, 0x66],
+    :C     => [0x5A, 0x0D, 0x20],
+    :B     => [0x58, 0x1B, 0x60],
+    :A     => [0x10],
+    :L     => [0x51, 0x21],
+    :R     => [0x57, 0x22],
+    :SKIP  => [0x11]
+  }
+
+  PRESET_WASD = {
+    :UP    => [0x57, 0x26],
+    :DOWN  => [0x53, 0x28],
+    :LEFT  => [0x41, 0x25],
+    :RIGHT => [0x44, 0x27],
+    :C     => [0x20, 0x0D, 0x46],
+    :B     => [0x1B, 0x08],
+    :A     => [0x10],
+    :L     => [0x51, 0x21],
+    :R     => [0x45, 0x22],
+    :SKIP  => [0x11]
+  }
+
+  # RGSS3 built-in keyboard mappings, used to separate gamepad input from keyboard
+  RGSS_DEFAULT_KB = {
+    :UP    => [0x26, 0x68],
+    :DOWN  => [0x28, 0x62],
+    :LEFT  => [0x25, 0x64],
+    :RIGHT => [0x27, 0x66],
+    :C     => [0x5A, 0x0D, 0x20],
+    :B     => [0x58, 0x1B, 0x2D, 0x60],
+    :A     => [0x10],
+    :L     => [0x51, 0x21],
+    :R     => [0x57, 0x22],
+    :X     => [0x41],
+    :Y     => [0x53],
+    :Z     => [0x44],
+    :CTRL  => [0x11]
+  }
+
+  KEY_NAMES = {
+    0x08 => "Backspace",
+    0x09 => "Tab",
+    0x0D => "Enter",
+    0x10 => "Shift",
+    0x11 => "Ctrl",
+    0x1B => "Esc",
+    0x20 => "Space",
+    0x21 => "PgUp",
+    0x22 => "PgDn",
+    0x23 => "End",
+    0x24 => "Home",
+    0x25 => "Left",
+    0x26 => "Up",
+    0x27 => "Right",
+    0x28 => "Down",
+    0x2D => "Ins",
+    0x2E => "Del",
+    0x60 => "Num0", 0x61 => "Num1", 0x62 => "Num2", 0x63 => "Num3",
+    0x64 => "Num4", 0x65 => "Num5", 0x66 => "Num6", 0x67 => "Num7",
+    0x68 => "Num8", 0x69 => "Num9",
+    0x6A => "Num*", 0x6B => "Num+", 0x6D => "Num-", 0x6E => "Num.", 0x6F => "Num/",
+    0x72 => "F3",  0x73 => "F4",  0x74 => "F5",  0x75 => "F6",
+    0x76 => "F7",  0x77 => "F8",  0x78 => "F9",  0x79 => "F10", 0x7A => "F11",
+    0xBA => ";",   0xBB => "=",   0xBC => ",",   0xBD => "-",
+    0xBE => ".",   0xBF => "/",   0xC0 => "`",
+    0xDB => "[",   0xDC => "\\",  0xDD => "]",   0xDE => "'"
+  }
+  (0x30..0x39).each { |vk| KEY_NAMES[vk] = (vk - 0x30).to_s }
+  (0x41..0x5A).each { |vk| KEY_NAMES[vk] = vk.chr }
+
+  BINDABLE_VKS = KEY_NAMES.keys.sort
+  NAME_TO_VK   = {}
+  KEY_NAMES.each { |vk, name| NAME_TO_VK[name.upcase] = vk }
+
+  DEFAULTS = {
+    :display_mode      => 0,     # 0=Windowed, 1=Borderless, 2=Windowed Fullscreen, 3=Fullscreen
+    :resolution        => 0,     # index in RESOLUTIONS (0 = 640x480)
+    :resizable_window  => true,  # WS_THICKFRAME | WS_MAXIMIZEBOX in Windowed mode
+    :always_on_top     => false, # HWND_TOPMOST in Windowed / Borderless
+    :brightness        => 0,     # -40..+40 step 10
+    :window_opacity    => 75,    # 50..100 step 5 (75% = 192)
+    :window_theme      => 0,     # index in WINDOW_THEMES
+    :font_style        => 0,     # index in FONT_STYLES
+    :screen_shake      => true,
+    :screen_flash      => true,
+    :show_fps          => false,
+    :master_volume     => 100,   # 0..100 step 5
+    :bgm_volume        => 100,
+    :bgs_volume        => 100,
+    :me_volume         => 100,
+    :se_volume         => 100,
+    :mute_all          => false,
+    :mute_unfocused    => false,
+    :always_dash       => false,
+    :text_speed        => 0,     # 0=Normal, 1=Fast, 2=Instant
+    :skip_mode         => 0,     # 0=Hold, 1=Toggle
+    :battle_speed      => 1,     # index in BATTLE_SPEEDS (1 = 1.0x)
+    :remember_command  => false
+  }
+
+  class << self
+    attr_reader :data, :bindings, :window_opacity_version, :font_version
+    attr_accessor :skip_toggled
+
+    def init
+      return if @initialized
+      @initialized = true
+      @window_opacity_version = 0
+      @font_version = 0
+      @skip_toggled = false
+      @unfocused_muted = false
+      @data = {}
+      @bindings = {}
+      reset_defaults_in_memory
+      load
+      apply_all(false)
+    end
+
+    def reset_defaults_in_memory
+      DEFAULTS.each { |k, v| @data[k] = v }
+      apply_preset_in_memory(PRESET_CLASSIC)
+    end
+
+    def apply_preset_in_memory(preset)
+      @bindings = {}
+      preset.each { |sym, vks| @bindings[sym] = vks.dup }
+    end
+
+    def clone_bindings(src)
+      out = {}
+      src.each { |sym, vks| out[sym] = vks.dup }
+      out
+    end
+
+    def clamp(val, lo, hi)
+      return lo if val < lo
+      return hi if val > hi
+      val
+    end
+
+    def [](key)
+      @data[key]
+    end
+
+    def []=(key, val)
+      @data[key] = val
+    end
+
+    def key_name(vk)
+      KEY_NAMES[vk] || sprintf("0x%02X", vk)
+    end
+
+    def binding_label(sym)
+      vks = @bindings[sym] || []
+      return "Unbound" if vks.empty?
+      vks.map { |vk| key_name(vk) }.join(" / ")
+    end
+
+    def current_preset_index
+      return 0 if bindings_equal?(PRESET_CLASSIC)
+      return 1 if bindings_equal?(PRESET_WASD)
+      2
+    end
+
+    def current_preset_name
+      ["Classic", "WASD", "Custom"][current_preset_index]
+    end
+
+    def bindings_equal?(other)
+      ACTIONS.all? { |sym, _| (@bindings[sym] || []) == (other[sym] || []) }
+    end
+
+    def set_preset(index)
+      if index == 0
+        apply_preset_in_memory(PRESET_CLASSIC)
+      elsif index == 1
+        apply_preset_in_memory(PRESET_WASD)
+      end
+      save
+    end
+
+    def rebind_primary(sym, new_vk)
+      return false unless KEY_NAMES[new_vk]
+      old_list = @bindings[sym] ? @bindings[sym].dup : []
+      old_primary = old_list[0]
+
+      # Resolve conflicts cleanly: remove from multi-key actions, swap single-key actions
+      ACTIONS.each do |other_sym, _|
+        next if other_sym == sym
+        list = @bindings[other_sym]
+        next unless list && list.include?(new_vk)
+        if list.size > 1
+          list.delete(new_vk)
+        elsif old_primary && old_primary != new_vk
+          @bindings[other_sym] = [old_primary]
+        else
+          list.delete(new_vk)
+        end
+      end
+
+      new_list = [new_vk]
+      old_list[1..-1].each { |vk| new_list << vk unless vk == new_vk } if old_list.size > 1
+      @bindings[sym] = new_list
+      save
+      true
+    end
+
+    def effective_volume(channel, raw_volume)
+      return 0 if @data[:mute_all] || @unfocused_muted
+      master = @data[:master_volume].to_i
+      chan = case channel
+             when :bgm then @data[:bgm_volume].to_i
+             when :bgs then @data[:bgs_volume].to_i
+             when :me  then @data[:me_volume].to_i
+             when :se  then @data[:se_volume].to_i
+             else 100
+             end
+      scaled = (raw_volume.to_i * master * chan) / 10000.0
+      clamp(scaled.round, 0, 100)
+    end
+
+    def window_back_opacity
+      clamp((@data[:window_opacity].to_i * 255 / 100.0).round, 0, 255)
+    end
+
+    def window_tone_override
+      entry = WINDOW_THEMES[@data[:window_theme].to_i]
+      return nil unless entry && entry[1]
+      r, g, b, gr = entry[1]
+      @cached_tone ||= Tone.new
+      @cached_tone.set(r, g, b, gr)
+      @cached_tone
+    end
+
+    def battle_speed_percent
+      entry = BATTLE_SPEEDS[@data[:battle_speed].to_i]
+      entry ? entry[1] : 100
+    end
+
+    def apply_font_style
+      entry = FONT_STYLES[@data[:font_style].to_i] || FONT_STYLES[0]
+      Font.default_bold    = entry[1]
+      Font.default_shadow  = entry[2]
+      Font.default_outline = entry[3]
+      @font_version += 1
+    end
+
+    def bump_window_opacity
+      @window_opacity_version += 1
+    end
+
+    def apply_audio_live
+      RHWOptions::AudioHook.refresh_live_channels
+    end
+
+    def set_unfocused_muted(flag)
+      flag = !!flag
+      return if @unfocused_muted == flag
+      @unfocused_muted = flag
+      apply_audio_live
+    end
+
+    def apply_display(force = true)
+      if !force && @data[:display_mode] == 0 && @data[:resolution] == 0 &&
+         !@data[:resizable_window] && !@data[:always_on_top]
+        return
+      end
+      RHWOptions::Display.apply(
+        @data[:display_mode],
+        @data[:resolution],
+        @data[:resizable_window],
+        @data[:always_on_top]
+      )
+    end
+
+    def apply_all(force_display = true)
+      apply_font_style
+      bump_window_opacity
+      apply_audio_live
+      apply_display(force_display)
+      RHWOptions::Overlay.refresh
+    end
+
+    def reset_all
+      reset_defaults_in_memory
+      apply_all(true)
+      save
+    end
+
+    def load
+      return unless File.exist?(CONFIG_FILE)
+      section = nil
+      File.open(CONFIG_FILE, "r:utf-8") do |f|
+        f.each_line do |line|
+          s = line.strip
+          next if s.empty? || s.start_with?("#", ";")
+          if s.start_with?("[") && s.end_with?("]")
+            section = s[1..-2].strip
+            next
+          end
+          k, v = s.split("=", 2)
+          next unless k && v
+          k = k.strip
+          v = v.strip
+          if section == "Controls"
+            sym = k.upcase.to_sym
+            next unless @bindings.key?(sym)
+            vks = []
+            v.split(",").each do |tok|
+              t = tok.strip.upcase
+              vk = NAME_TO_VK[t]
+              if !vk && t =~ /\A0X([0-9A-F]+)\z/
+                vk = $1.to_i(16)
+              elsif !vk && t =~ /\A\d+\z/
+                vk = t.to_i
+              end
+              vks << vk if vk && KEY_NAMES[vk] && !vks.include?(vk)
+            end
+            @bindings[sym] = vks unless vks.empty?
+          else
+            sym = k.to_sym
+            next unless DEFAULTS.key?(sym)
+            default_val = DEFAULTS[sym]
+            if default_val == true || default_val == false
+              @data[sym] = (v.downcase == "true" || v == "1")
+            else
+              @data[sym] = sanitize_int(sym, v.to_i)
+            end
+          end
+        end
+      end
+    rescue Exception
+      reset_defaults_in_memory
+    end
+
+    def sanitize_int(sym, val)
+      case sym
+      when :display_mode   then clamp(val, 0, DISPLAY_MODES.size - 1)
+      when :resolution     then clamp(val, 0, RESOLUTIONS.size - 1)
+      when :brightness     then clamp((val / 10) * 10, -40, 40)
+      when :window_opacity then clamp((val / 5) * 5, 50, 100)
+      when :window_theme   then clamp(val, 0, WINDOW_THEMES.size - 1)
+      when :font_style     then clamp(val, 0, FONT_STYLES.size - 1)
+      when :master_volume, :bgm_volume, :bgs_volume, :me_volume, :se_volume
+        clamp((val / 5) * 5, 0, 100)
+      when :text_speed     then clamp(val, 0, TEXT_SPEEDS.size - 1)
+      when :skip_mode      then clamp(val, 0, SKIP_MODES.size - 1)
+      when :battle_speed   then clamp(val, 0, BATTLE_SPEEDS.size - 1)
+      else val
+      end
+    end
+
+    def save
+      lines = []
+      lines << "# Red Hood's Woods - English Patch Options"
+      lines << ""
+      lines << "[Graphics]"
+      [:display_mode, :resolution, :resizable_window, :always_on_top,
+       :brightness, :window_opacity, :window_theme, :font_style,
+       :screen_shake, :screen_flash, :show_fps].each do |k|
+        lines << "#{k}=#{@data[k]}"
+      end
+      lines << ""
+      lines << "[Audio]"
+      [:master_volume, :bgm_volume, :bgs_volume, :me_volume, :se_volume,
+       :mute_all, :mute_unfocused].each do |k|
+        lines << "#{k}=#{@data[k]}"
+      end
+      lines << ""
+      lines << "[Gameplay]"
+      [:always_dash, :text_speed, :skip_mode, :battle_speed, :remember_command].each do |k|
+        lines << "#{k}=#{@data[k]}"
+      end
+      lines << ""
+      lines << "[Controls]"
+      ACTIONS.each do |sym, _|
+        names = (@bindings[sym] || []).map { |vk| key_name(vk) }
+        lines << "#{sym}=#{names.join(",")}"
+      end
+      File.open(CONFIG_FILE, "w:utf-8") { |f| f.write(lines.join("\n") + "\n") }
+    rescue Exception
+      nil
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Win32API helpers for Window, Focus, and Keyboard polling
+  #----------------------------------------------------------------------------
+  module Win32
+    GWL_STYLE          = -16
+    GWL_EXSTYLE        = -20
+    WS_POPUP           = 0x80000000
+    WS_VISIBLE         = 0x10000000
+    WS_THICKFRAME      = 0x00040000
+    WS_MAXIMIZEBOX     = 0x00010000
+    SWP_FRAMECHANGED   = 0x0020
+    SWP_SHOWWINDOW     = 0x0040
+    HWND_TOP           = 0
+    HWND_TOPMOST       = -1
+    HWND_NOTOPMOST     = -2
+    SPI_GETWORKAREA    = 0x0030
+    SM_CXSCREEN        = 0
+    SM_CYSCREEN        = 1
+    MONITOR_DEFAULTTONEAREST = 2
+    KEYEVENTF_KEYUP    = 0x0002
+
+    def self.api(dll, name, args, ret)
+      @apis ||= {}
+      key = "#{dll}:#{name}"
+      return @apis[key] if @apis.key?(key)
+      @apis[key] = Win32API.new(dll, name, args, ret)
+    rescue Exception
+      @apis[key] = nil
+    end
+
+    def self.get_current_pid
+      fn = api("kernel32", "GetCurrentProcessId", [], "L")
+      fn ? fn.call : 0
+    end
+
+    def self.hwnd
+      if @hwnd && @hwnd != 0
+        is_win = api("user32", "IsWindow", ["L"], "L")
+        return @hwnd if is_win && is_win.call(@hwnd) != 0
+        @hwnd = nil
+      end
+      find_ex = api("user32", "FindWindowExA", ["L", "L", "p", "L"], "L")
+      get_tid = api("user32", "GetWindowThreadProcessId", ["L", "p"], "L")
+      my_pid = get_current_pid
+      if find_ex && get_tid && my_pid != 0
+        cur = 0
+        pid_buf = [0].pack("L")
+        32.times do
+          cur = find_ex.call(0, cur, "RGSS Player", 0)
+          break if cur == 0
+          get_tid.call(cur, pid_buf)
+          if pid_buf.unpack("L")[0] == my_pid
+            @hwnd = cur
+            return @hwnd
+          end
+        end
+      end
+      find_w = api("user32", "FindWindowA", ["p", "L"], "L")
+      @hwnd = find_w ? find_w.call("RGSS Player", 0) : 0
+      @hwnd
+    rescue Exception
+      0
+    end
+
+    def self.window_focused?
+      h = hwnd
+      return true if !h || h == 0
+      fg = api("user32", "GetForegroundWindow", [], "L")
+      return true unless fg
+      cur = fg.call
+      return true if cur == 0
+      cur == h
+    rescue Exception
+      true
+    end
+
+    def self.key_state(vk)
+      fn = api("user32", "GetAsyncKeyState", ["i"], "i")
+      return 0 unless fn
+      fn.call(vk)
+    rescue Exception
+      0
+    end
+
+    def self.key_down?(vk)
+      (key_state(vk) & 0x8000) != 0
+    end
+
+    def self.work_area
+      buf = [0, 0, 0, 0].pack("l4")
+      spi = api("user32", "SystemParametersInfoA", ["L", "L", "p", "L"], "L")
+      if spi && spi.call(SPI_GETWORKAREA, 0, buf, 0) != 0
+        l, t, r, b = buf.unpack("l4")
+        return [l, t, r - l, b - t] if r > l && b > t
+      end
+      sm = api("user32", "GetSystemMetrics", ["i"], "i")
+      w = sm ? sm.call(SM_CXSCREEN) : 1280
+      h = sm ? sm.call(SM_CYSCREEN) : 720
+      [0, 0, [w, 640].max, [h, 480].max]
+    rescue Exception
+      [0, 0, 1280, 720]
+    end
+
+    def self.monitor_rect(h)
+      mfw = api("user32", "MonitorFromWindow", ["L", "L"], "L")
+      gmi = api("user32", "GetMonitorInfoA", ["L", "p"], "L")
+      if mfw && gmi && h && h != 0
+        mon = mfw.call(h, MONITOR_DEFAULTTONEAREST)
+        if mon != 0
+          buf = [40, 0, 0, 0, 0, 0, 0, 0, 0, 0].pack("LllllllllL")
+          if gmi.call(mon, buf) != 0
+            _, l, t, r, b = buf.unpack("Lllll")
+            return [l, t, r - l, b - t] if r > l && b > t
+          end
+        end
+      end
+      sm = api("user32", "GetSystemMetrics", ["i"], "i")
+      w = sm ? sm.call(SM_CXSCREEN) : 1280
+      h2 = sm ? sm.call(SM_CYSCREEN) : 720
+      [0, 0, [w, 640].max, [h2, 480].max]
+    rescue Exception
+      [0, 0, 1280, 720]
+    end
+
+    def self.send_alt_enter
+      ke = api("user32", "keybd_event", ["i", "i", "L", "L"], "v")
+      return unless ke
+      ke.call(0x12, 0, 0, 0)
+      ke.call(0x0D, 0, 0, 0)
+      ke.call(0x0D, 0, KEYEVENTF_KEYUP, 0)
+      ke.call(0x12, 0, KEYEVENTF_KEYUP, 0)
+    rescue Exception
+      nil
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Display mode & window scaling manager
+  #----------------------------------------------------------------------------
+  module Display
+    def self.capture_original_style(h)
+      return if @orig_style
+      gwl = Win32.api("user32", "GetWindowLongA", ["L", "i"], "L")
+      return unless gwl
+      @orig_style   = gwl.call(h, Win32::GWL_STYLE)
+      @orig_exstyle = gwl.call(h, Win32::GWL_EXSTYLE)
+      @native_fullscreen = false
+    end
+
+    def self.compute_client_size(res_idx, ww, wh, margin_w, margin_h)
+      entry = RESOLUTIONS[res_idx] || RESOLUTIONS[0]
+      cw, ch = entry[1], entry[2]
+      max_w = [ww - margin_w, 640].max
+      max_h = [wh - margin_h, 480].max
+      if cw == 0 || ch == 0 # Fit Screen (4:3 inside work area)
+        if max_w * 3 <= max_h * 4
+          cw = max_w
+          ch = (cw * 3) / 4
+        else
+          ch = max_h
+          cw = (ch * 4) / 3
+        end
+      elsif cw > max_w || ch > max_h
+        ratio = [max_w.to_f / cw, max_h.to_f / ch].min
+        cw = [(cw * ratio).to_i, 640].max
+        ch = [(ch * ratio).to_i, 480].max
+      end
+      [cw, ch]
+    end
+
+    def self.apply(mode, res_idx, resizable = true, topmost = false)
+      h = Win32.hwnd
+      return if !h || h == 0
+      capture_original_style(h)
+      return unless @orig_style
+
+      swl = Win32.api("user32", "SetWindowLongA", ["L", "i", "L"], "L")
+      swp = Win32.api("user32", "SetWindowPos", ["L", "L", "i", "i", "i", "i", "L"], "L")
+      adj = Win32.api("user32", "AdjustWindowRectEx", ["p", "L", "L", "L"], "L")
+      return unless swl && swp
+
+      # Leave RGSS3 native fullscreen if switching away from mode 3
+      if @native_fullscreen && mode != 3
+        Win32.send_alt_enter
+        @native_fullscreen = false
+      end
+
+      z_order = topmost ? Win32::HWND_TOPMOST : Win32::HWND_NOTOPMOST
+
+      case mode
+      when 0 # Windowed (framed, optionally resizable)
+        style = @orig_style
+        if resizable
+          style |= Win32::WS_THICKFRAME | Win32::WS_MAXIMIZEBOX
+        else
+          style &= ~(Win32::WS_THICKFRAME | Win32::WS_MAXIMIZEBOX)
+        end
+        swl.call(h, Win32::GWL_STYLE, style)
+        swl.call(h, Win32::GWL_EXSTYLE, @orig_exstyle)
+        wx, wy, ww, wh = Win32.work_area
+        cw, ch = compute_client_size(res_idx, ww, wh, 16, 48)
+        outer_w, outer_h = cw, ch
+        if adj
+          rect = [0, 0, cw, ch].pack("l4")
+          if adj.call(rect, style, 0, @orig_exstyle) != 0
+            l, t, r, b = rect.unpack("l4")
+            outer_w = r - l
+            outer_h = b - t
+          end
+        end
+        px = wx + [(ww - outer_w) / 2, 0].max
+        py = wy + [(wh - outer_h) / 2, 0].max
+        swp.call(h, z_order, px, py, outer_w, outer_h,
+                 Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+      when 1 # Borderless Window (frameless at chosen resolution, centered)
+        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE)
+        swl.call(h, Win32::GWL_EXSTYLE, 0)
+        wx, wy, ww, wh = Win32.work_area
+        cw, ch = compute_client_size(res_idx, ww, wh, 0, 0)
+        px = wx + [(ww - cw) / 2, 0].max
+        py = wy + [(wh - ch) / 2, 0].max
+        swp.call(h, z_order, px, py, cw, ch,
+                 Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+      when 2 # Windowed Fullscreen (borderless full monitor)
+        mx, my, mw, mh = Win32.monitor_rect(h)
+        swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE)
+        swl.call(h, Win32::GWL_EXSTYLE, 0)
+        swp.call(h, topmost ? Win32::HWND_TOPMOST : Win32::HWND_TOP, mx, my, mw, mh,
+                 Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+      when 3 # Native RGSS3 Exclusive Fullscreen
+        unless @native_fullscreen
+          swl.call(h, Win32::GWL_STYLE, @orig_style)
+          swl.call(h, Win32::GWL_EXSTYLE, @orig_exstyle)
+          Win32.send_alt_enter
+          @native_fullscreen = true
+        end
+      end
+    rescue Exception
+      nil
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Brightness overlay & FPS counter HUD (lives above all scenes)
+  #----------------------------------------------------------------------------
+  module Overlay
+    def self.refresh
+      refresh_brightness
+      refresh_fps_visibility
+    end
+
+    def self.refresh_brightness
+      level = RHWOptions[:brightness].to_i
+      if level == 0
+        if @bright_sprite && !@bright_sprite.disposed?
+          @bright_sprite.visible = false
+        end
+        return
+      end
+      if !@bright_sprite || @bright_sprite.disposed?
+        @bright_sprite = Sprite.new
+        @bright_sprite.z = 99990
+        @bright_sprite.bitmap = Bitmap.new(Graphics.width, Graphics.height)
+        @bright_last_level = nil
+      end
+      if @bright_last_level != level
+        @bright_last_level = level
+        bmp = @bright_sprite.bitmap
+        bmp.clear
+        if level < 0
+          @bright_sprite.blend_type = 0
+          bmp.fill_rect(bmp.rect, Color.new(0, 0, 0, 255))
+          @bright_sprite.opacity = (level.abs * 255 / 100.0).round
+        else
+          @bright_sprite.blend_type = 1
+          bmp.fill_rect(bmp.rect, Color.new(255, 255, 255, 255))
+          @bright_sprite.opacity = (level * 180 / 100.0).round
+        end
+      end
+      @bright_sprite.visible = true
+    rescue Exception
+      nil
+    end
+
+    def self.refresh_fps_visibility
+      show = !!RHWOptions[:show_fps]
+      unless show
+        if @fps_sprite && !@fps_sprite.disposed?
+          @fps_sprite.visible = false
+        end
+        return
+      end
+      if !@fps_sprite || @fps_sprite.disposed?
+        @fps_sprite = Sprite.new
+        @fps_sprite.z = 99995
+        @fps_sprite.x = Graphics.width - 82
+        @fps_sprite.y = Graphics.height - 24
+        @fps_sprite.bitmap = Bitmap.new(78, 22)
+        @fps_sprite.bitmap.font.size = 15
+        @fps_sprite.bitmap.font.bold = true
+        @fps_frames = 0
+        @fps_last_time = Time.now
+        draw_fps(Graphics.frame_rate)
+      end
+      @fps_sprite.visible = true
+    rescue Exception
+      nil
+    end
+
+    def self.draw_fps(fps_val)
+      return unless @fps_sprite && !@fps_sprite.disposed?
+      bmp = @fps_sprite.bitmap
+      bmp.clear
+      bmp.fill_rect(0, 0, 78, 20, Color.new(0, 0, 0, 165))
+      bmp.font.color.set(240, 248, 255, 255)
+      bmp.draw_text(2, 0, 74, 20, sprintf("FPS: %2d", fps_val.round), 1)
+    end
+
+    def self.update
+      @focus_tick = (@focus_tick || 0) + 1
+      if @focus_tick >= 15
+        @focus_tick = 0
+        if RHWOptions[:mute_unfocused]
+          RHWOptions.set_unfocused_muted(!Win32.window_focused?)
+        else
+          RHWOptions.set_unfocused_muted(false)
+        end
+      end
+
+      if RHWOptions[:show_fps]
+        refresh_fps_visibility if !@fps_sprite || @fps_sprite.disposed?
+        @fps_frames = (@fps_frames || 0) + 1
+        now = Time.now
+        @fps_last_time ||= now
+        elapsed = now - @fps_last_time
+        if elapsed >= 0.5
+          draw_fps(@fps_frames / elapsed)
+          @fps_frames = 0
+          @fps_last_time = now
+        end
+      end
+    rescue Exception
+      nil
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Audio channel scaling & live volume refresh
+  #----------------------------------------------------------------------------
+  module AudioHook
+    class << self
+      attr_accessor :last_bgm, :last_bgs
+
+      def refresh_live_channels
+        if @last_bgm
+          name, vol, pitch = @last_bgm
+          pos = Audio.bgm_pos rescue 0
+          scaled = RHWOptions.effective_volume(:bgm, vol)
+          if pos && pos > 0
+            Audio.rhw_orig_bgm_play(name, scaled, pitch, pos)
+          else
+            Audio.rhw_orig_bgm_play(name, scaled, pitch)
+          end
+        end
+        if @last_bgs
+          name, vol, pitch = @last_bgs
+          pos = Audio.bgs_pos rescue 0
+          scaled = RHWOptions.effective_volume(:bgs, vol)
+          if pos && pos > 0
+            Audio.rhw_orig_bgs_play(name, scaled, pitch, pos)
+          else
+            Audio.rhw_orig_bgs_play(name, scaled, pitch)
+          end
+        end
+      rescue Exception
+        nil
+      end
+    end
+  end
+
+  #----------------------------------------------------------------------------
+  # Custom keyboard state tracker (preserves native RGSS3 gamepad input)
+  #----------------------------------------------------------------------------
+  module InputHook
+    MANAGED_SYMS = [:UP, :DOWN, :LEFT, :RIGHT, :C, :B, :A, :L, :R, :X, :Y, :Z, :CTRL, :SKIP]
+    DIRS = [:DOWN, :LEFT, :RIGHT, :UP]
+
+    class << self
+      attr_accessor :capturing
+
+      def init
+        return if @ready
+        @ready = true
+        @capturing = false
+        @hold = {}
+        MANAGED_SYMS.each { |s| @hold[s] = 0 }
+        @dir_order = []
+        @vk_down = {}
+        @vk_prev = {}
+        @vk_tapped = {}
+        @skip_latch_once = true
+        # Flush any stale GetAsyncKeyState latch bits at startup
+        BINDABLE_VKS.each { |vk| Win32.key_state(vk) }
+      end
+
+      def flush_latches
+        @skip_latch_once = true
+        BINDABLE_VKS.each do |vk|
+          Win32.key_state(vk)
+          @vk_tapped[vk] = false
+        end
+      end
+
+      def update
+        init
+        focused = Win32.window_focused?
+        use_latch = !@skip_latch_once
+        @skip_latch_once = false
+
+        # Snapshot all bindable VKs once per frame (including sub-frame taps via 0x0001)
+        BINDABLE_VKS.each do |vk|
+          prev = @vk_down[vk] ? true : false
+          @vk_prev[vk] = prev
+          st = focused ? Win32.key_state(vk) : 0
+          down = (st & 0x8000) != 0
+          @vk_down[vk] = down
+          @vk_tapped[vk] = use_latch && !down && !prev && ((st & 0x0001) != 0)
+        end
+
+        if @capturing
+          MANAGED_SYMS.each { |s| @hold[s] = 0 }
+          @dir_order.clear
+          return
+        end
+
+        MANAGED_SYMS.each do |sym|
+          kb_vks = RHWOptions.bindings[sym]
+          custom_down = kb_vks ? kb_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] } : false
+
+          # Keep native gamepad working: if RGSS3 reports the symbol pressed and
+          # none of RGSS3's default keyboard keys for that symbol are physically
+          # pressed, the signal is coming from a gamepad.
+          gp_down = false
+          if sym != :SKIP
+            def_vks = RGSS_DEFAULT_KB[sym]
+            def_kb_active = def_vks ? def_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] } : false
+            gp_down = !def_kb_active && Input.rhw_orig_press?(sym)
+          end
+
+          if custom_down || gp_down
+            @hold[sym] += 1
+          else
+            @hold[sym] = 0
+          end
+        end
+
+        # Track most-recently-pressed direction for crisp dir4 movement
+        DIRS.each do |d|
+          if @hold[d] > 0
+            @dir_order << d unless @dir_order.include?(d)
+          else
+            @dir_order.delete(d)
+          end
+        end
+
+        # Handle Toggle mode for Message Skip
+        if RHWOptions[:skip_mode] == 1 && @hold[:SKIP] == 1
+          RHWOptions.skip_toggled = !RHWOptions.skip_toggled
+        elsif RHWOptions[:skip_mode] == 0
+          RHWOptions.skip_toggled = false
+        end
+      end
+
+      def managed?(sym)
+        @hold && @hold.key?(sym)
+      end
+
+      def press?(sym)
+        (@hold[sym] || 0) > 0
+      end
+
+      def trigger?(sym)
+        (@hold[sym] || 0) == 1
+      end
+
+      def repeat?(sym)
+        h = @hold[sym] || 0
+        h == 1 || (h >= 24 && (h - 24) % 6 == 0)
+      end
+
+      def dir4
+        return 0 if @dir_order.empty?
+        case @dir_order.last
+        when :DOWN  then 2
+        when :LEFT  then 4
+        when :RIGHT then 6
+        when :UP    then 8
+        else 0
+        end
+      end
+
+      def dir8
+        x = (press?(:RIGHT) ? 1 : 0) - (press?(:LEFT) ? 1 : 0)
+        y = (press?(:DOWN)  ? 1 : 0) - (press?(:UP)   ? 1 : 0)
+        return 0 if x == 0 && y == 0
+        5 - y * 3 + x
+      end
+
+      def any_vk_down?
+        BINDABLE_VKS.any? { |vk| @vk_down[vk] }
+      end
+
+      def newly_pressed_vk
+        BINDABLE_VKS.each do |vk|
+          return vk if (@vk_down[vk] && !@vk_prev[vk]) || @vk_tapped[vk]
+        end
+        nil
+      end
+    end
+  end
+end
+
+#==============================================================================
+# ■ Audio hooks — Global volume scaling for BGM / BGS / ME / SE
+#==============================================================================
+class << Audio
+  alias rhw_orig_bgm_play bgm_play
+  alias rhw_orig_bgm_stop bgm_stop
+  alias rhw_orig_bgm_fade bgm_fade
+  alias rhw_orig_bgs_play bgs_play
+  alias rhw_orig_bgs_stop bgs_stop
+  alias rhw_orig_bgs_fade bgs_fade
+  alias rhw_orig_me_play  me_play
+  alias rhw_orig_se_play  se_play
+
+  def bgm_play(filename, volume = 100, pitch = 100, pos = 0)
+    RHWOptions::AudioHook.last_bgm = [filename, volume, pitch]
+    scaled = RHWOptions.effective_volume(:bgm, volume)
+    if pos && pos > 0
+      rhw_orig_bgm_play(filename, scaled, pitch, pos)
+    else
+      rhw_orig_bgm_play(filename, scaled, pitch)
+    end
+  end
+
+  def bgm_stop
+    RHWOptions::AudioHook.last_bgm = nil
+    rhw_orig_bgm_stop
+  end
+
+  def bgm_fade(time)
+    RHWOptions::AudioHook.last_bgm = nil
+    rhw_orig_bgm_fade(time)
+  end
+
+  def bgs_play(filename, volume = 100, pitch = 100, pos = 0)
+    RHWOptions::AudioHook.last_bgs = [filename, volume, pitch]
+    scaled = RHWOptions.effective_volume(:bgs, volume)
+    if pos && pos > 0
+      rhw_orig_bgs_play(filename, scaled, pitch, pos)
+    else
+      rhw_orig_bgs_play(filename, scaled, pitch)
+    end
+  end
+
+  def bgs_stop
+    RHWOptions::AudioHook.last_bgs = nil
+    rhw_orig_bgs_stop
+  end
+
+  def bgs_fade(time)
+    RHWOptions::AudioHook.last_bgs = nil
+    rhw_orig_bgs_fade(time)
+  end
+
+  def me_play(filename, volume = 100, pitch = 100)
+    scaled = RHWOptions.effective_volume(:me, volume)
+    return if scaled <= 0
+    rhw_orig_me_play(filename, scaled, pitch)
+  end
+
+  def se_play(filename, volume = 100, pitch = 100)
+    scaled = RHWOptions.effective_volume(:se, volume)
+    return if scaled <= 0
+    rhw_orig_se_play(filename, scaled, pitch)
+  end
+end
+
+#==============================================================================
+# ■ Input hooks — Rebindable keyboard controls with native gamepad passthrough
+#==============================================================================
+class << Input
+  alias rhw_orig_update   update
+  alias rhw_orig_press?   press?
+  alias rhw_orig_trigger? trigger?
+  alias rhw_orig_repeat?  repeat?
+  alias rhw_orig_dir4     dir4
+  alias rhw_orig_dir8     dir8
+
+  def update
+    rhw_orig_update
+    RHWOptions::InputHook.update
+  end
+
+  def press?(sym)
+    return RHWOptions::InputHook.press?(sym) if RHWOptions::InputHook.managed?(sym)
+    rhw_orig_press?(sym)
+  end
+
+  def trigger?(sym)
+    return RHWOptions::InputHook.trigger?(sym) if RHWOptions::InputHook.managed?(sym)
+    rhw_orig_trigger?(sym)
+  end
+
+  def repeat?(sym)
+    return RHWOptions::InputHook.repeat?(sym) if RHWOptions::InputHook.managed?(sym)
+    rhw_orig_repeat?(sym)
+  end
+
+  def dir4
+    RHWOptions::InputHook.dir4
+  end
+
+  def dir8
+    RHWOptions::InputHook.dir8
+  end
+end
+
+#==============================================================================
+# ■ Graphics hook — Overlay / FPS / Unfocused mute updates
+#==============================================================================
+class << Graphics
+  alias rhw_orig_update update
+  def update
+    RHWOptions::Overlay.update
+    rhw_orig_update
+  end
+end
+
+#==============================================================================
+# ■ Window_Base hooks — Live Window Opacity, Window Theme, Font Style
+#==============================================================================
+class Window_Base < Window
+  alias rhw_orig_initialize initialize
+  def initialize(x, y, width, height)
+    rhw_orig_initialize(x, y, width, height)
+    @rhw_opacity_ver = RHWOptions.window_opacity_version
+    self.back_opacity = RHWOptions.window_back_opacity
+  end
+
+  alias rhw_orig_update_tone update_tone
+  def update_tone
+    if (override = RHWOptions.window_tone_override)
+      self.tone.set(override)
+    else
+      rhw_orig_update_tone
+    end
+  end
+
+  alias rhw_orig_update update
+  def update
+    if !@rhw_fixed_opacity && @rhw_opacity_ver != RHWOptions.window_opacity_version
+      @rhw_opacity_ver = RHWOptions.window_opacity_version
+      self.back_opacity = RHWOptions.window_back_opacity
+    end
+    rhw_orig_update
+  end
+end
+
+#==============================================================================
+# ■ Gameplay & Accessibility hooks
+#==============================================================================
+class Game_Player < Game_Character
+  alias rhw_orig_dash? dash?
+  def dash?
+    return false if @move_route_forcing
+    return false if $game_map.disable_dash?
+    return false if vehicle
+    pressed = Input.press?(:A)
+    RHWOptions[:always_dash] ? !pressed : pressed
+  end
+end
+
+class Game_Screen
+  alias rhw_orig_start_shake start_shake
+  def start_shake(power, speed, duration)
+    return unless RHWOptions[:screen_shake]
+    rhw_orig_start_shake(power, speed, duration)
+  end
+
+  alias rhw_orig_start_flash start_flash
+  def start_flash(color, duration)
+    return unless RHWOptions[:screen_flash]
+    rhw_orig_start_flash(color, duration)
+  end
+end
+
+class Sprite_Base < Sprite
+  alias rhw_orig_animation_process_timing animation_process_timing
+  def animation_process_timing(timing)
+    if !RHWOptions[:screen_flash] && timing.flash_scope == 2
+      timing.se.play unless @ani_duplicated
+      return
+    end
+    rhw_orig_animation_process_timing(timing)
+  end
+end
+
+class Window_Message < Window_Base
+  alias rhw_orig_clear_flags clear_flags
+  def clear_flags
+    rhw_orig_clear_flags
+    @rhw_char_counter = 0
+  end
+
+  alias rhw_orig_new_page new_page
+  def new_page(text, pos)
+    rhw_orig_new_page(text, pos)
+    @rhw_char_counter = 0
+    @show_fast = true if RHWOptions[:text_speed] == 2
+  end
+
+  alias rhw_orig_wait_for_one_character wait_for_one_character
+  def wait_for_one_character
+    speed = RHWOptions[:text_speed]
+    if speed == 2
+      @show_fast = true
+      return
+    elsif speed == 1
+      update_show_fast
+      @rhw_char_counter = (@rhw_char_counter || 0) + 1
+      Fiber.yield if !(@show_fast || @line_show_fast) && (@rhw_char_counter % 3 == 0)
+      return
+    end
+    rhw_orig_wait_for_one_character
+  end
+
+  alias rhw_orig_close_and_wait close_and_wait
+  def close_and_wait
+    RHWOptions.skip_toggled = false
+    rhw_orig_close_and_wait
+  end
+end
+
+if defined?(M_SKIP)
+  module M_SKIP
+    class << self
+      alias rhw_orig_seal seal
+      def seal
+        allowed = (T_LIMT ? ($TEST or $BTEST) : true) &&
+                  (SWITID == 0 ? true : $game_switches[SWITID])
+        return false unless allowed
+        if RHWOptions[:skip_mode] == 1
+          RHWOptions.skip_toggled
+        else
+          Input.press?(:SKIP)
+        end
+      end
+    end
+  end
+end
+
+class Scene_Battle < Scene_Base
+  if method_defined?(:base_wait)
+    alias rhw_orig_base_wait base_wait
+    def base_wait(duration)
+      val = rhw_orig_base_wait(duration)
+      return 0 if val <= 0
+      spd = RHWOptions.battle_speed_percent
+      return val if spd == 100
+      [(val * 100 / spd).to_i, 1].max
+    end
+  end
+end
+
+class Window_ActorCommand < Window_Command
+  alias rhw_orig_setup setup
+  def setup(actor)
+    rhw_orig_setup(actor)
+    if RHWOptions[:remember_command] && actor && @rhw_last_cmd
+      saved = @rhw_last_cmd[actor.id]
+      if saved
+        idx = @list.index { |item| item[:symbol] == saved[0] && item[:ext] == saved[1] }
+        select(idx) if idx
+      end
+    end
+  end
+
+  alias rhw_orig_process_ok process_ok
+  def process_ok
+    if @actor && current_symbol
+      @rhw_last_cmd ||= {}
+      @rhw_last_cmd[@actor.id] = [current_symbol, current_ext]
+    end
+    rhw_orig_process_ok
+  end
+end
+
+#==============================================================================
+# ■ Title Screen & In-Game Menu entry points
+#==============================================================================
+class Window_TitleCommand < Window_Command
+  alias rhw_orig_make_command_list make_command_list
+  def make_command_list
+    add_command(Vocab::new_game, :new_game)
+    add_command(Vocab::continue, :continue, continue_enabled)
+    add_command("Options",       :options)
+    add_command(Vocab::shutdown, :shutdown)
+  end
+end
+
+class Scene_Title < Scene_Base
+  alias rhw_orig_create_command_window create_command_window
+  def create_command_window
+    rhw_orig_create_command_window
+    @command_window.set_handler(:options, method(:command_options))
+  end
+
+  def command_options
+    close_command_window
+    SceneManager.call(Scene_Options)
+  end
+end
+
+class Window_MenuCommand < Window_Command
+  alias rhw_orig_add_original_commands add_original_commands
+  def add_original_commands
+    rhw_orig_add_original_commands
+    add_command("Options", :options)
+  end
+end
+
+class Scene_Menu < Scene_MenuBase
+  alias rhw_orig_create_command_window create_command_window
+  def create_command_window
+    rhw_orig_create_command_window
+    @command_window.set_handler(:options, method(:command_options))
+  end
+
+  def command_options
+    SceneManager.call(Scene_Options)
+  end
+end
+
+#==============================================================================
+# ■ Options UI Windows & Scene
+#==============================================================================
+class Window_OptionsCategory < Window_HorzCommand
+  def initialize
+    super(0, 72)
+  end
+
+  def window_width
+    Graphics.width
+  end
+
+  def col_max
+    4
+  end
+
+  def make_command_list
+    add_command("Graphics", :graphics)
+    add_command("Audio",    :audio)
+    add_command("Controls", :controls)
+    add_command("Gameplay", :gameplay)
+  end
+
+  def cursor_down(wrap = false)
+    process_ok if ok_enabled?
+  end
+end
+
+class Window_OptionsList < Window_Selectable
+  def initialize(x, y, width, height)
+    @category = :graphics
+    @items = []
+    super(x, y, width, height)
+    rebuild_items
+    refresh
+    select(0)
+  end
+
+  def category=(cat)
+    return if @category == cat
+    @category = cat
+    rebuild_items
+    select(0)
+    self.top_row = 0
+    refresh
+    update_help
+  end
+
+  def item_max
+    @items ? @items.size : 0
+  end
+
+  def current_item
+    @items[index]
+  end
+
+  def rebuild_items
+    @items = case @category
+             when :graphics then graphics_items
+             when :audio    then audio_items
+             when :controls then controls_items
+             when :gameplay then gameplay_items
+             else []
+             end
+  end
+
+  def graphics_items
+    [
+      {:type => :cycle,  :key => :display_mode,     :label => "Display Mode",
+       :help => "Windowed, Borderless, Windowed Fullscreen, Fullscreen."},
+      {:type => :cycle,  :key => :resolution,       :label => "Resolution",
+       :help => "Set window resolution for Windowed & Borderless modes."},
+      {:type => :toggle, :key => :resizable_window, :label => "Resizable Window",
+       :help => "Allow dragging window edges and maximizing the window."},
+      {:type => :toggle, :key => :always_on_top,    :label => "Always on Top",
+       :help => "Keep the game window above other windows."},
+      {:type => :slider, :key => :brightness,       :label => "Screen Brightness",
+       :min => -40, :max => 40, :step => 10,
+       :help => "Adjust screen brightness (-40% to +40%)."},
+      {:type => :slider, :key => :window_opacity,   :label => "Window Opacity",
+       :min => 50, :max => 100, :step => 5,
+       :help => "Adjust dialogue and menu window opacity."},
+      {:type => :cycle,  :key => :window_theme,     :label => "Window Theme",
+       :help => "Choose a color tint for dialogue and menus."},
+      {:type => :cycle,  :key => :font_style,       :label => "Font Style",
+       :help => "Adjust text weight, shadow, and outline style."},
+      {:type => :toggle, :key => :screen_shake,     :label => "Screen Shake",
+       :help => "Enable or disable camera shake effects."},
+      {:type => :toggle, :key => :screen_flash,     :label => "Screen Flash",
+       :help => "Enable or disable bright screen flash effects."},
+      {:type => :toggle, :key => :show_fps,         :label => "FPS Counter",
+       :help => "Show a live FPS badge in the bottom-right corner."}
+    ]
+  end
+
+  def audio_items
+    [
+      {:type => :slider, :key => :master_volume,  :label => "Master Volume",
+       :min => 0, :max => 100, :step => 5,
+       :help => "Overall volume for all music and sound effects."},
+      {:type => :slider, :key => :bgm_volume,     :label => "Music (BGM)",
+       :min => 0, :max => 100, :step => 5,
+       :help => "Volume for background music tracks."},
+      {:type => :slider, :key => :bgs_volume,     :label => "Ambience (BGS)",
+       :min => 0, :max => 100, :step => 5,
+       :help => "Volume for ambient and environmental sound loops."},
+      {:type => :slider, :key => :me_volume,      :label => "Fanfares (ME)",
+       :min => 0, :max => 100, :step => 5,
+       :help => "Volume for victory jingles and musical effects."},
+      {:type => :slider, :key => :se_volume,      :label => "Sound Effects (SE)",
+       :min => 0, :max => 100, :step => 5,
+       :help => "Volume for menus, footsteps, and battle effects."},
+      {:type => :toggle, :key => :mute_all,       :label => "Mute All Audio",
+       :help => "Mute or unmute all audio without losing sliders."},
+      {:type => :toggle, :key => :mute_unfocused, :label => "Mute When Unfocused",
+       :help => "Mute audio while the game window is unfocused."}
+    ]
+  end
+
+  def controls_items
+    rows = [
+      {:type => :preset, :key => :control_preset, :label => "Control Preset",
+       :help => "Switch Classic or WASD preset. Gamepads stay active."}
+    ]
+    RHWOptions::ACTIONS.each do |sym, label|
+      rows << {
+        :type   => :bind,
+        :key    => sym,
+        :label  => label,
+        :help   => "Press Confirm to rebind #{label}."
+      }
+    end
+    rows << {
+      :type  => :action,
+      :key   => :reset_controls,
+      :label => "Reset Controls to Classic",
+      :help  => "Restore all keyboard bindings to Classic defaults."
+    }
+    rows
+  end
+
+  def gameplay_items
+    [
+      {:type => :toggle, :key => :always_dash,      :label => "Always Dash",
+       :help => "Run by default; hold Dash to walk slowly."},
+      {:type => :cycle,  :key => :text_speed,       :label => "Text Speed",
+       :help => "Set dialogue speed (Normal, Fast, or Instant)."},
+      {:type => :cycle,  :key => :skip_mode,        :label => "Message Skip Mode",
+       :help => "Hold Message Skip, or tap to toggle skipping."},
+      {:type => :cycle,  :key => :battle_speed,     :label => "Battle Speed",
+       :help => "Adjust battle pacing speed (0.75x to 2.0x)."},
+      {:type => :toggle, :key => :remember_command, :label => "Remember Battle Command",
+       :help => "Keep the battle cursor on your last action."},
+      {:type => :action, :key => :reset_all,        :label => "Reset All Options to Default",
+       :help => "Restore all Graphics, Audio, Controls, and Gameplay."}
+    ]
+  end
+
+  def value_text(item)
+    case item[:type]
+    when :toggle
+      RHWOptions[item[:key]] ? "On" : "Off"
+    when :slider
+      v = RHWOptions[item[:key]].to_i
+      item[:key] == :brightness && v > 0 ? "+#{v}%" : "#{v}%"
+    when :cycle
+      idx = RHWOptions[item[:key]].to_i
+      case item[:key]
+      when :display_mode then RHWOptions::DISPLAY_MODES[idx] || "Windowed"
+      when :resolution   then (RHWOptions::RESOLUTIONS[idx] || RHWOptions::RESOLUTIONS[0])[0]
+      when :window_theme then (RHWOptions::WINDOW_THEMES[idx] || RHWOptions::WINDOW_THEMES[0])[0]
+      when :font_style   then (RHWOptions::FONT_STYLES[idx] || RHWOptions::FONT_STYLES[0])[0]
+      when :text_speed   then RHWOptions::TEXT_SPEEDS[idx] || "Normal"
+      when :skip_mode    then RHWOptions::SKIP_MODES[idx] || "Hold"
+      when :battle_speed then (RHWOptions::BATTLE_SPEEDS[idx] || RHWOptions::BATTLE_SPEEDS[1])[0]
+      else idx.to_s
+      end
+    when :preset
+      RHWOptions.current_preset_name
+    when :bind
+      RHWOptions.binding_label(item[:key])
+    else
+      ""
+    end
+  end
+
+  def draw_item(idx)
+    item = @items[idx]
+    return unless item
+    rect = item_rect_for_text(idx)
+    reset_font_settings
+
+    if item[:type] == :action
+      change_color(crisis_color)
+      draw_text(rect, item[:label], 1)
+      return
+    end
+
+    change_color(normal_color)
+    label_w = 276
+    draw_text(rect.x, rect.y, label_w, rect.height, item[:label], 0)
+
+    val_x = rect.x + label_w + 4
+    val_w = rect.width - (label_w + 4)
+
+    if item[:type] == :slider
+      v = RHWOptions[item[:key]].to_i
+      rate = (v - item[:min]).to_f / (item[:max] - item[:min]).to_f
+      gauge_w = val_w - 64
+      draw_gauge(val_x, rect.y - 2, gauge_w, rate, tp_gauge_color1, tp_gauge_color2) if gauge_w > 32
+      change_color(system_color)
+      draw_text(val_x + gauge_w + 4, rect.y, 60, rect.height, value_text(item), 2)
+    elsif item[:type] == :bind
+      change_color(text_color(14))
+      draw_text(val_x, rect.y, val_w, rect.height, value_text(item), 2)
+    else
+      change_color(system_color)
+      draw_text(val_x, rect.y, val_w, rect.height, "< #{value_text(item)} >", 2)
+    end
+  end
+
+  def update_help
+    return unless @help_window
+    item = current_item
+    if item
+      hint = case item[:type]
+             when :bind   then "Confirm: Rebind  |  Q/W (L/R): Switch Tab  |  Cancel: Back"
+             when :action then "Confirm: Execute  |  Q/W (L/R): Switch Tab  |  Cancel: Back"
+             else              "Left/Right: Change  |  Q/W (L/R): Switch Tab  |  Cancel: Back"
+             end
+      @help_window.set_text("#{item[:help]}\n\\C[8]#{hint}\\C[0]")
+    else
+      @help_window.clear
+    end
+  end
+
+  def ok_enabled?
+    true
+  end
+
+  def cursor_right(wrap = false)
+    adjust_current(1)
+  end
+
+  def cursor_left(wrap = false)
+    adjust_current(-1)
+  end
+
+  def process_ok
+    item = current_item
+    return unless item
+    case item[:type]
+    when :bind
+      Sound.play_ok
+      call_handler(:rebind)
+    when :action
+      Sound.play_ok
+      call_handler(:action)
+    when :toggle, :cycle, :preset
+      adjust_current(1)
+    when :slider
+      Sound.play_ok if item[:key] == :se_volume || item[:key] == :master_volume
+    end
+  end
+
+  def adjust_current(delta)
+    item = current_item
+    return unless item
+    changed = false
+    case item[:type]
+    when :toggle
+      RHWOptions[item[:key]] = !RHWOptions[item[:key]]
+      changed = true
+    when :slider
+      old_v = RHWOptions[item[:key]].to_i
+      new_v = RHWOptions.clamp(old_v + delta * item[:step], item[:min], item[:max])
+      if new_v != old_v
+        RHWOptions[item[:key]] = new_v
+        changed = true
+      end
+    when :cycle
+      count = cycle_count(item[:key])
+      old_v = RHWOptions[item[:key]].to_i
+      new_v = (old_v + delta) % count
+      if new_v != old_v
+        RHWOptions[item[:key]] = new_v
+        changed = true
+      end
+    when :preset
+      cur = RHWOptions.current_preset_index
+      nxt = (cur == 0 ? 1 : 0)
+      RHWOptions.set_preset(nxt)
+      Sound.play_cursor
+      refresh
+      return
+    end
+
+    return unless changed
+    apply_change(item[:key])
+    Sound.play_cursor
+    redraw_item(index)
+  end
+
+  def cycle_count(key)
+    case key
+    when :display_mode then RHWOptions::DISPLAY_MODES.size
+    when :resolution   then RHWOptions::RESOLUTIONS.size
+    when :window_theme then RHWOptions::WINDOW_THEMES.size
+    when :font_style   then RHWOptions::FONT_STYLES.size
+    when :text_speed   then RHWOptions::TEXT_SPEEDS.size
+    when :skip_mode    then RHWOptions::SKIP_MODES.size
+    when :battle_speed then RHWOptions::BATTLE_SPEEDS.size
+    else 2
+    end
+  end
+
+  def apply_change(key)
+    case key
+    when :display_mode, :resolution, :resizable_window, :always_on_top
+      RHWOptions.apply_display(true)
+    when :brightness, :show_fps
+      RHWOptions::Overlay.refresh
+    when :window_opacity
+      RHWOptions.bump_window_opacity
+    when :font_style
+      RHWOptions.apply_font_style
+      call_handler(:font_changed)
+    when :master_volume, :bgm_volume, :bgs_volume, :mute_all, :mute_unfocused
+      RHWOptions.apply_audio_live
+    end
+    RHWOptions.save
+  end
+end
+
+class Window_KeyCapture < Window_Base
+  def initialize
+    w = 440
+    h = 120
+    super((Graphics.width - w) / 2, (Graphics.height - h) / 2, w, h)
+    @rhw_fixed_opacity = true
+    self.back_opacity = 245
+    self.z = 300
+    hide
+  end
+
+  def show_prompt(label, sym, seconds_left)
+    contents.clear
+    reset_font_settings
+    change_color(system_color)
+    draw_text(0, 0, contents_width, line_height, "Rebind: #{label}", 1)
+    change_color(normal_color)
+    draw_text(0, 32, contents_width, line_height, "Press any new key...", 1)
+    change_color(text_color(8))
+    cancel_hint = sym == :B ? "Wait #{seconds_left}s to cancel" : "Press Esc or wait #{seconds_left}s to cancel"
+    draw_text(0, 64, contents_width, line_height, cancel_hint, 1)
+    show
+  end
+end
+
+class Scene_Options < Scene_MenuBase
+  def start
+    super
+    create_help_window
+    create_category_window
+    create_options_window
+    create_capture_window
+    @capture_action = nil
+    @capture_wait_release = false
+    @capture_frames = 0
+  end
+
+  def create_help_window
+    @help_window = Window_Help.new(2)
+    @help_window.set_text("Select a category with Left/Right and press Confirm.\n\\C[8]Q/W (L/R) switches tabs anytime. Cancel saves and returns.\\C[0]")
+  end
+
+  def create_category_window
+    @category_window = Window_OptionsCategory.new
+    @category_window.set_handler(:ok,     method(:on_category_ok))
+    @category_window.set_handler(:cancel, method(:on_options_exit))
+  end
+
+  def create_options_window
+    wy = @category_window.y + @category_window.height
+    wh = Graphics.height - wy
+    @options_window = Window_OptionsList.new(0, wy, Graphics.width, wh)
+    @options_window.help_window = @help_window
+    @options_window.set_handler(:cancel,       method(:on_list_cancel))
+    @options_window.set_handler(:pagedown,     method(:next_category))
+    @options_window.set_handler(:pageup,       method(:prev_category))
+    @options_window.set_handler(:rebind,       method(:start_key_capture))
+    @options_window.set_handler(:action,       method(:run_list_action))
+    @options_window.set_handler(:font_changed, method(:refresh_all_windows))
+    @options_window.deactivate
+  end
+
+  def create_capture_window
+    @capture_window = Window_KeyCapture.new
+  end
+
+  def update
+    if @capture_action
+      update_basic
+      update_key_capture
+      return
+    end
+    super
+    if @category_window.active && @options_window
+      @options_window.category = @category_window.current_symbol
+    end
+  end
+
+  def on_category_ok
+    @options_window.category = @category_window.current_symbol
+    @category_window.deactivate
+    @options_window.activate
+    @options_window.update_help
+  end
+
+  def on_list_cancel
+    @options_window.deactivate
+    @category_window.activate
+    @help_window.set_text("Select a category with Left/Right and press Confirm.\n\\C[8]Q/W (L/R) switches tabs anytime. Cancel saves and returns.\\C[0]")
+  end
+
+  def next_category
+    idx = (@category_window.index + 1) % @category_window.item_max
+    @category_window.select(idx)
+    @options_window.category = @category_window.current_symbol
+    @options_window.activate
+    Sound.play_cursor
+  end
+
+  def prev_category
+    idx = (@category_window.index - 1) % @category_window.item_max
+    @category_window.select(idx)
+    @options_window.category = @category_window.current_symbol
+    @options_window.activate
+    Sound.play_cursor
+  end
+
+  def start_key_capture
+    item = @options_window.current_item
+    return unless item && item[:type] == :bind
+    @capture_action = item
+    @capture_wait_release = true
+    @capture_frames = 240 # 4 seconds at 60 FPS
+    @options_window.deactivate
+    RHWOptions::InputHook.capturing = true
+    RHWOptions::InputHook.flush_latches
+    @capture_window.show_prompt(item[:label], item[:key], 4)
+  end
+
+  def update_key_capture
+    if @capture_wait_release
+      unless RHWOptions::InputHook.any_vk_down?
+        @capture_wait_release = false
+        RHWOptions::InputHook.flush_latches
+      end
+      return
+    end
+
+    @capture_frames -= 1
+    secs = (@capture_frames + 59) / 60
+    @capture_window.show_prompt(@capture_action[:label], @capture_action[:key], [secs, 1].max) if @capture_frames % 30 == 0
+
+    if @capture_frames <= 0
+      finish_key_capture(nil)
+      return
+    end
+
+    vk = RHWOptions::InputHook.newly_pressed_vk
+    return unless vk
+
+    if vk == 0x1B && @capture_action[:key] != :B
+      Sound.play_cancel
+      finish_key_capture(nil)
+      return
+    end
+
+    RHWOptions.rebind_primary(@capture_action[:key], vk)
+    Sound.play_ok
+    finish_key_capture(vk)
+  end
+
+  def finish_key_capture(_vk)
+    @capture_action = nil
+    @capture_window.hide
+    # Wait briefly until captured key is released so it doesn't re-trigger menu
+    20.times do
+      update_basic
+      break unless RHWOptions::InputHook.any_vk_down?
+    end
+    RHWOptions::InputHook.capturing = false
+    RHWOptions::InputHook.flush_latches
+    @options_window.refresh
+    @options_window.activate
+    @options_window.update_help
+  end
+
+  def run_list_action
+    item = @options_window.current_item
+    return unless item
+    if item[:key] == :reset_controls
+      RHWOptions.set_preset(0)
+      @options_window.refresh
+      @options_window.activate
+    elsif item[:key] == :reset_all
+      RHWOptions.reset_all
+      refresh_all_windows
+      @options_window.activate
+    end
+  end
+
+  def refresh_all_windows
+    @help_window.refresh
+    @category_window.refresh
+    @options_window.refresh
+    @options_window.update_help
+  end
+
+  def on_options_exit
+    RHWOptions.save
+    return_scene
+  end
+end
+
+#==============================================================================
+# ■ Initialize options at boot (before Main runs SceneManager.run)
+#==============================================================================
+module SceneManager
+  class << self
+    alias rhw_orig_run run
+    def run
+      RHWOptions.init
+      RHWOptions.apply_display(false)
+      rhw_orig_run
+    end
+  end
+end
+
+RHWOptions.init

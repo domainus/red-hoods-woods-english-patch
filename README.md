@@ -48,9 +48,28 @@ adds 550 entries affecting 845 occurrences across dialogue, signs, gear,
 skills, enemies, battle messages and menus. The explicit-scene pass adds
 266 entries covering the memory and defeat passages in Map002 and their
 Map030 counterparts. Text embedded in artwork remains outside this review.
-The deposit uses gold to match the G balance. The builder also edits
-Grandmother’s note, battle and error messages, the readme and the optional
-hint.
+The deposit uses gold to match the G balance. The builder also edits Grandmother’s note, battle and error messages, the
+readme and the optional hint, and injects an Options menu (`options.rb`) into
+`Data/Scripts.rvdata2`.
+
+## Options menu
+
+Open **Options** from the title screen or the in-game menu to configure:
+
+- **Graphics**: Display Mode (Windowed / Borderless / Windowed Fullscreen /
+  Fullscreen), Resolution (640x480 through 2560x1440 and Fit Screen), Resizable
+  Window, Always on Top, Screen Brightness, Window Opacity, Window Theme, Font
+  Style, Screen Shake, Screen Flash, and FPS Counter.
+- **Audio**: Master, Music (BGM), Ambience (BGS), Fanfares (ME), Sound Effects
+  (SE), Mute All, and Mute When Unfocused.
+- **Controls**: Classic and WASD presets, individual keyboard rebinding for all
+  game actions (with native gamepad input preserved), and Reset Controls.
+- **Gameplay**: Always Dash, Text Speed (Normal / Fast / Instant), Message Skip
+  Mode (Hold / Toggle), Battle Speed (0.75x–2.0x), Remember Battle Command, and
+  Reset All Options.
+
+Settings persist in `Options.ini` beside `English.exe`, leaving save files
+untouched and compatible with both launchers.
 
 Existing v0.1.0 installations can run RJ259845-English-Update.py beside
 English.exe with Python 3.11+ to apply the v0.2.0 text changes and keep
