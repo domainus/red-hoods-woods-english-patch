@@ -342,6 +342,9 @@ module RHWOptions
     end
 
     def apply_display(force = true)
+      if @data[:display_mode] == 0 || @data[:display_mode] == 1
+        @pre_fs_mode = @data[:display_mode]
+      end
       if !force && @data[:display_mode] == 0 && @data[:resolution] == 0 &&
          !@data[:resizable_window] && !@data[:always_on_top]
         return
@@ -352,6 +355,22 @@ module RHWOptions
         @data[:resizable_window],
         @data[:always_on_top]
       )
+    end
+
+    def toggle_windowed_fullscreen
+      if @data[:display_mode] == 2 || @data[:display_mode] == 3
+        @data[:display_mode] = (@pre_fs_mode == 1 ? 1 : 0)
+      else
+        @pre_fs_mode = (@data[:display_mode] == 1 ? 1 : 0)
+        @data[:display_mode] = 2
+      end
+      apply_display(true)
+      save
+      if defined?(Scene_Options) && SceneManager.scene.is_a?(Scene_Options)
+        SceneManager.scene.refresh_options_list
+      end
+    rescue Exception
+      nil
     end
 
     def apply_all(force_display = true)
@@ -460,8 +479,19 @@ module RHWOptions
         names = (@bindings[sym] || []).map { |vk| key_name(vk) }
         lines << "#{sym}=#{names.join(",")}"
       end
-      File.open(CONFIG_FILE, "w:utf-8") { |f| f.write(lines.join("\n") + "\n") }
+      tmp = "#{CONFIG_FILE}.tmp"
+      File.open(tmp, "w:utf-8") { |f| f.write(lines.join("\n") + "\n") }
+      mfe = Win32.api("kernel32", "MoveFileExA", ["p", "p", "L"], "L")
+      if mfe && mfe.call(tmp, CONFIG_FILE, 1) != 0
+        return
+      end
+      File.rename(tmp, CONFIG_FILE)
     rescue Exception
+      begin
+        File.delete("#{CONFIG_FILE}.tmp") if File.exist?("#{CONFIG_FILE}.tmp")
+      rescue Exception
+        nil
+      end
       nil
     end
   end
@@ -613,13 +643,27 @@ module RHWOptions
       [0, 0, 1280, 720]
     end
 
+    def self.running_under_wine?
+      return @is_wine unless @is_wine.nil?
+      gmh = api("kernel32", "GetModuleHandleA", ["p"], "L")
+      gpa = api("kernel32", "GetProcAddress", ["L", "p"], "L")
+      if gmh && gpa
+        ntdll = gmh.call("ntdll.dll")
+        @is_wine = (ntdll != 0 && gpa.call(ntdll, "wine_get_version") != 0)
+      else
+        @is_wine = false
+      end
+    rescue Exception
+      @is_wine = false
+    end
+
     def self.send_alt_enter
       ke = api("user32", "keybd_event", ["i", "i", "L", "L"], "v")
       return unless ke
-      ke.call(0x12, 0, 0, 0)
-      ke.call(0x0D, 0, 0, 0)
-      ke.call(0x0D, 0, KEYEVENTF_KEYUP, 0)
-      ke.call(0x12, 0, KEYEVENTF_KEYUP, 0)
+      ke.call(0x12, 0x38, 0, 0)
+      ke.call(0x0D, 0x1C, 0, 0)
+      ke.call(0x0D, 0x1C, KEYEVENTF_KEYUP, 0)
+      ke.call(0x12, 0x38, KEYEVENTF_KEYUP, 0)
       # Clear GetAsyncKeyState latch bits so synthetic VK_RETURN never triggers :C
       RHWOptions::InputHook.flush_latches
     rescue Exception
@@ -664,13 +708,16 @@ module RHWOptions
     def self.native_fullscreen?(h = nil)
       h ||= Win32.hwnd
       return false if !h || h == 0
+      return true if (@entering_native_frames || 0) > 0
+      applied = @applied_mode.nil? ? 0 : @applied_mode
       gwl = Win32.api("user32", "GetWindowLongA", ["L", "i"], "L")
       return !!@native_fullscreen unless gwl
       st = gwl.call(h, Win32::GWL_STYLE)
-      if RHWOptions[:display_mode] == 0
+      if applied == 0
         # Windowed mode always has WS_CAPTION; losing it means manual Alt+Enter fullscreen
         return (st & Win32::WS_CAPTION) == 0
-      elsif RHWOptions[:display_mode] == 3
+      elsif applied == 3
+        return false if Win32.running_under_wine?
         # Native fullscreen loses WS_CAPTION; regaining it means manual Alt+Enter exit
         if (st & Win32::WS_CAPTION) != 0
           @native_fullscreen = false
@@ -678,15 +725,31 @@ module RHWOptions
         end
         return true
       end
-      !!@native_fullscreen
+      # Modes 1 & 2 intentionally strip WS_CAPTION (WS_POPUP) and are not native fullscreen
+      false
     rescue Exception
       !!@native_fullscreen
     end
 
+    def self.pending?
+      !@pending_apply.nil?
+    end
+
     def self.update
+      if (@entering_native_frames || 0) > 0
+        @entering_native_frames -= 1
+      end
       return unless @pending_apply
-      @pending_frames = (@pending_frames || 0) - 1
-      return if @pending_frames > 0
+      @pending_timeout = (@pending_timeout || 20) - 1
+      h = Win32.hwnd
+      gwl = (h && h != 0) ? Win32.api("user32", "GetWindowLongA", ["L", "i"], "L") : nil
+      caption_back = (!gwl || (gwl.call(h, Win32::GWL_STYLE) & Win32::WS_CAPTION) != 0)
+      if caption_back || @pending_timeout <= 0
+        @pending_settle = (@pending_settle || 2) - 1
+        return if @pending_settle > 0 && @pending_timeout > 0
+      else
+        return
+      end
       args = @pending_apply
       @pending_apply = nil
       apply_geometry(*args)
@@ -701,13 +764,15 @@ module RHWOptions
       return unless @orig_style
 
       @pending_apply = nil
-      # Leave RGSS3 native fullscreen if switching away from mode 3, then defer
-      # geometry by 2 frames so RGSS3 processes Alt+Enter before SetWindowPos runs.
-      if (@native_fullscreen || native_fullscreen?(h)) && mode != 3
+      # Leave RGSS3 native fullscreen if actually in native fullscreen (mode 3 or manual Alt+Enter),
+      # then defer geometry until RGSS3 restores WS_CAPTION (+2 settle frames) so it never overwrites SetWindowPos.
+      if native_fullscreen?(h) && mode != 3
         Win32.send_alt_enter
         @native_fullscreen = false
+        @entering_native_frames = 0
         @pending_apply = [mode, res_idx, resizable, topmost]
-        @pending_frames = 2
+        @pending_settle = 2
+        @pending_timeout = 20
         return
       end
 
@@ -726,6 +791,13 @@ module RHWOptions
       swp = Win32.api("user32", "SetWindowPos", ["L", "L", "i", "i", "i", "i", "L"], "L")
       adj = Win32.api("user32", "AdjustWindowRectEx", ["p", "L", "L", "L"], "L")
       return unless swl && swp
+
+      # Clear maximized state before applying explicit Windowed / Borderless / WFS geometry
+      if mode != 3
+        is_zoom = Win32.api("user32", "IsZoomed", ["L"], "L")
+        show_w  = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
+        show_w.call(h, 9) if is_zoom && show_w && is_zoom.call(h) != 0
+      end
 
       z_order = topmost ? Win32::HWND_TOPMOST : Win32::HWND_NOTOPMOST
 
@@ -754,6 +826,7 @@ module RHWOptions
         py = wy + [(wh - outer_h) / 2, 0].max
         swp.call(h, z_order, px, py, outer_w, outer_h,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        @applied_mode = 0
         RHWOptions::Scaler.mark_dirty
       when 1 # Borderless Window (frameless at chosen resolution, centered)
         swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE | Win32::WS_CLIPCHILDREN)
@@ -764,6 +837,7 @@ module RHWOptions
         py = wy + [(wh - ch) / 2, 0].max
         swp.call(h, z_order, px, py, cw, ch,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        @applied_mode = 1
         RHWOptions::Scaler.mark_dirty
       when 2 # Windowed Fullscreen (borderless full monitor)
         mx, my, mw, mh = Win32.monitor_rect(h)
@@ -771,16 +845,32 @@ module RHWOptions
         swl.call(h, Win32::GWL_EXSTYLE, 0)
         swp.call(h, z_order, mx, my, mw, mh,
                  Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+        @applied_mode = 2
         RHWOptions::Scaler.mark_dirty
-      when 3 # Native RGSS3 Exclusive Fullscreen
-        RHWOptions::Scaler.hide
-        unless @native_fullscreen
-          swp.call(h, Win32::HWND_NOTOPMOST, 0, 0, 0, 0,
-                   Win32::SWP_NOMOVE | Win32::SWP_NOSIZE | Win32::SWP_NOACTIVATE)
-          swl.call(h, Win32::GWL_STYLE, @orig_style)
-          swl.call(h, Win32::GWL_EXSTYLE, @orig_exstyle)
-          Win32.send_alt_enter
-          @native_fullscreen = true
+      when 3 # Native RGSS3 Exclusive Fullscreen (safe topmost monitor-fill under Wine/Proton)
+        if Win32.running_under_wine?
+          # RGSS301.dll's Alt+Enter native fullscreen deadlocks on exit under Wine/Proton;
+          # use topmost borderless monitor-fill with the GDI scaler for clean entry/exit.
+          mx, my, mw, mh = Win32.monitor_rect(h)
+          swl.call(h, Win32::GWL_STYLE, Win32::WS_POPUP | Win32::WS_VISIBLE | Win32::WS_CLIPCHILDREN)
+          swl.call(h, Win32::GWL_EXSTYLE, 0)
+          swp.call(h, Win32::HWND_TOPMOST, mx, my, mw, mh,
+                   Win32::SWP_FRAMECHANGED | Win32::SWP_SHOWWINDOW)
+          @native_fullscreen = false
+          @applied_mode = 3
+          RHWOptions::Scaler.mark_dirty
+        else
+          RHWOptions::Scaler.hide
+          unless native_fullscreen?(h)
+            swl.call(h, Win32::GWL_STYLE, @orig_style)
+            swl.call(h, Win32::GWL_EXSTYLE, @orig_exstyle)
+            swp.call(h, Win32::HWND_NOTOPMOST, 0, 0, 0, 0,
+                     Win32::SWP_NOMOVE | Win32::SWP_NOSIZE | Win32::SWP_NOACTIVATE | Win32::SWP_FRAMECHANGED)
+            Win32.send_alt_enter
+            @native_fullscreen = true
+            @entering_native_frames = 6
+          end
+          @applied_mode = 3
         end
       end
     rescue Exception
@@ -809,6 +899,7 @@ module RHWOptions
     end
 
     def self.hide
+      fade_overlay(0)
       if @child && @child != 0 && @child_visible
         sw = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
         sw.call(@child, SW_HIDE) if sw
@@ -816,6 +907,10 @@ module RHWOptions
       end
     rescue Exception
       nil
+    end
+
+    def self.fade_sprite
+      @fade_spr
     end
 
     def self.bitmap_pixels_addr(bmp)
@@ -842,7 +937,12 @@ module RHWOptions
     end
 
     def self.ensure_child(h)
-      return @child if @child && @child != 0
+      if @child && @child != 0
+        is_win = Win32.api("user32", "IsWindow", ["L"], "L")
+        return @child if !is_win || is_win.call(@child) != 0
+        @child = nil
+        @child_visible = false
+      end
       gwl = Win32.api("user32", "GetWindowLongA", ["L", "i"], "L")
       swl = Win32.api("user32", "SetWindowLongA", ["L", "i", "L"], "L")
       cwe = Win32.api("user32", "CreateWindowExA", ["L", "p", "p", "L", "i", "i", "i", "i", "L", "L", "L", "L"], "L")
@@ -864,7 +964,7 @@ module RHWOptions
       return if !h || h == 0
       ensure_bg_black(h)
 
-      if RHWOptions[:display_mode] == 3 || RHWOptions::Display.native_fullscreen?(h)
+      if RHWOptions::Display.pending? || RHWOptions::Display.native_fullscreen?(h)
         hide
         return
       end
@@ -912,6 +1012,7 @@ module RHWOptions
       return if hdc == 0
       begin
         if Graphics.brightness <= 0
+          fade_overlay(0) unless @in_explicit_fade
           patblt.call(hdc, 0, 0, cw, ch, BLACKNESS) if patblt
           return
         end
@@ -987,10 +1088,14 @@ module RHWOptions
         return
       end
       if !@fade_spr || @fade_spr.disposed?
+        if @fade_bmp && !@fade_bmp.disposed?
+          @fade_bmp.dispose
+        end
+        @fade_bmp = Bitmap.new(Graphics.width, Graphics.height)
+        @fade_bmp.fill_rect(@fade_bmp.rect, Color.new(0, 0, 0, 255))
         @fade_spr = Sprite.new
         @fade_spr.z = 99998
-        @fade_spr.bitmap = Bitmap.new(Graphics.width, Graphics.height)
-        @fade_spr.bitmap.fill_rect(@fade_spr.bitmap.rect, Color.new(0, 0, 0, 255))
+        @fade_spr.bitmap = @fade_bmp
       end
       @fade_spr.opacity = RHWOptions.clamp(alpha.round, 0, 255)
       @fade_spr.visible = true
@@ -1017,9 +1122,13 @@ module RHWOptions
         return
       end
       if !@bright_sprite || @bright_sprite.disposed?
+        if @bright_bmp && !@bright_bmp.disposed?
+          @bright_bmp.dispose
+        end
+        @bright_bmp = Bitmap.new(Graphics.width, Graphics.height)
         @bright_sprite = Sprite.new
         @bright_sprite.z = 99990
-        @bright_sprite.bitmap = Bitmap.new(Graphics.width, Graphics.height)
+        @bright_sprite.bitmap = @bright_bmp
         @bright_last_level = nil
       end
       if @bright_last_level != level
@@ -1050,13 +1159,17 @@ module RHWOptions
         return
       end
       if !@fps_sprite || @fps_sprite.disposed?
+        if @fps_bmp && !@fps_bmp.disposed?
+          @fps_bmp.dispose
+        end
+        @fps_bmp = Bitmap.new(78, 22)
+        @fps_bmp.font.size = 15
+        @fps_bmp.font.bold = true
         @fps_sprite = Sprite.new
         @fps_sprite.z = 99995
         @fps_sprite.x = Graphics.width - 82
         @fps_sprite.y = Graphics.height - 24
-        @fps_sprite.bitmap = Bitmap.new(78, 22)
-        @fps_sprite.bitmap.font.size = 15
-        @fps_sprite.bitmap.font.bold = true
+        @fps_sprite.bitmap = @fps_bmp
         @fps_frames = 0
         @fps_last_time = Time.now
         draw_fps(Graphics.frame_rate)
@@ -1076,14 +1189,18 @@ module RHWOptions
     end
 
     def self.with_hidden
+      fade_spr = RHWOptions::Scaler.fade_sprite
       b_vis = (@bright_sprite && !@bright_sprite.disposed?) ? @bright_sprite.visible : false
       f_vis = (@fps_sprite && !@fps_sprite.disposed?) ? @fps_sprite.visible : false
+      d_vis = (fade_spr && !fade_spr.disposed?) ? fade_spr.visible : false
       @bright_sprite.visible = false if b_vis
       @fps_sprite.visible = false if f_vis
+      fade_spr.visible = false if d_vis
       yield
     ensure
       @bright_sprite.visible = true if b_vis && @bright_sprite && !@bright_sprite.disposed?
       @fps_sprite.visible = true if f_vis && @fps_sprite && !@fps_sprite.disposed?
+      fade_spr.visible = true if d_vis && fade_spr && !fade_spr.disposed?
     end
 
     def self.update
@@ -1236,6 +1353,29 @@ module RHWOptions
           return
         end
 
+        # On focus regain, suppress trigger? for keys/buttons already held (e.g. Alt+Tab)
+        if just_refocused
+          MANAGED_SYMS.each do |sym|
+            kb_vks = RHWOptions.bindings[sym]
+            if kb_vks && kb_vks.any? { |vk| @vk_down[vk] }
+              @hold[sym] = 2 if (@hold[sym] || 0) < 2
+            else
+              @hold[sym] = 0
+            end
+            if sym != :SKIP
+              @orig_prev[sym] = Input.rhw_orig_press?(sym)
+              @gp_active[sym] = false
+            end
+          end
+          return
+        end
+
+        # F11 toggles Windowed Fullscreen (when F11 is not rebound to a game action)
+        if focused && (@vk_down[0x7A] && !@vk_prev[0x7A] || @vk_tapped[0x7A])
+          f11_bound = RHWOptions.bindings.values.any? { |list| list && list.include?(0x7A) }
+          RHWOptions.toggle_windowed_fullscreen unless f11_bound
+        end
+
         MANAGED_SYMS.each do |sym|
           kb_vks = RHWOptions.bindings[sym]
           custom_down = kb_vks ? kb_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] } : false
@@ -1274,9 +1414,11 @@ module RHWOptions
           end
         end
 
-        # Handle Toggle mode for Message Skip (only arm while a message box is active)
-        msg_busy = ($game_message && $game_message.busy?) ? true : false
-        if RHWOptions[:skip_mode] == 1 && msg_busy
+        # Handle Toggle mode for Message Skip (stay armed across multi-box dialogue,
+        # but disarm outside dialogue and whenever a choice/input prompt appears)
+        msg_active = ($game_message && ($game_message.busy? || $game_message.visible)) ? true : false
+        msg_prompt = ($game_message && ($game_message.choice? || $game_message.num_input? || $game_message.item_choice?)) ? true : false
+        if RHWOptions[:skip_mode] == 1 && msg_active && !msg_prompt
           RHWOptions.skip_toggled = !RHWOptions.skip_toggled if @hold[:SKIP] == 1
         else
           RHWOptions.skip_toggled = false
@@ -1509,8 +1651,18 @@ class << Graphics
 
   def transition(duration = 10, filename = "", vague = 40)
     if RHWOptions::Scaler.active?
+      was_black = (self.brightness <= 0)
+      dur = duration.to_i
       rhw_orig_transition(0)
-      RHWOptions::Scaler.present
+      if dur <= 0
+        self.brightness = 0 if was_black
+        RHWOptions::Scaler.present
+      elsif was_black
+        fadein(dur)
+      else
+        self.brightness = 255
+        RHWOptions::Scaler.present
+      end
     else
       rhw_orig_transition(duration, filename, vague)
     end
@@ -1540,6 +1692,7 @@ class Window_Base < Window
   alias rhw_orig_reset_font_settings reset_font_settings
   def reset_font_settings
     rhw_orig_reset_font_settings
+    return unless contents && !contents.disposed?
     contents.font.bold    = Font.default_bold
     contents.font.shadow  = Font.default_shadow
     contents.font.outline = Font.default_outline
@@ -1659,6 +1812,49 @@ class Scene_Battle < Scene_Base
       [(val * 100 / spd).to_i, 1].max
     end
   end
+
+  # Scale Red Hood's Woods' custom ATB gauge wait loop with Battle Speed while
+  # keeping AP updates and state turn-frame ticks in exact 1:1 lockstep.
+  if defined?(ATB) && method_defined?(:start_party_command_selection)
+    def start_party_command_selection
+      unless scene_changing?
+        refresh_status
+        @status_window.unselect
+        @status_window.open
+        wait(@atb_wait_flag ? ATB::GAUGE_START_WAIT : ATB::BATTLE_START_WAIT)
+        @atb_wait_flag = true
+
+        battlers_ap_cancel_reduce
+        @rhw_atb_accum ||= 0.0
+        while BattleManager.make_action_orders == []
+          refresh_ap
+          spd = RHWOptions.battle_speed_percent
+          if spd == 100
+            ATB::REFRESH_FRAME.times { update_for_wait }
+          else
+            @rhw_atb_accum += (ATB::REFRESH_FRAME * 100.0) / spd
+            frames = @rhw_atb_accum.to_i
+            @rhw_atb_accum -= frames
+            frames = 1 if frames < 1
+            frames.times { update_for_wait }
+          end
+          battlers_frame_update
+        end
+        battlers_ap_reduce
+        refresh_ap
+
+        process_before_action
+
+        return if process_forced_action
+        if BattleManager.input_start
+          BattleManager.next_command
+          start_actor_command_selection
+        else
+          turn_start
+        end
+      end
+    end
+  end
 end
 
 class Window_ActorCommand < Window_Command
@@ -1670,7 +1866,7 @@ class Window_ActorCommand < Window_Command
     if RHWOptions[:remember_command] && actor
       saved = @@rhw_last_cmd[actor.id]
       if saved
-        idx = @list.index { |item| item[:symbol] == saved[0] && item[:ext] == saved[1] }
+        idx = @list.index { |item| item[:enabled] && item[:symbol] == saved[0] && item[:ext] == saved[1] }
         select(idx) if idx
       end
     end
@@ -1769,6 +1965,11 @@ class Window_OptionsList < Window_Selectable
     select(0)
   end
 
+  def refresh
+    create_contents
+    super
+  end
+
   def category=(cat)
     return if @category == cat
     @category = cat
@@ -1776,7 +1977,19 @@ class Window_OptionsList < Window_Selectable
     select(0)
     self.top_row = 0
     refresh
-    update_help
+    call_update_help
+  end
+
+  def item_applicable?(item)
+    return true unless item
+    mode = RHWOptions[:display_mode].to_i
+    case item[:key]
+    when :resolution       then mode == 0 || mode == 1
+    when :resizable_window then mode == 0
+    when :aspect_mode, :scale_filter then mode != 3 || RHWOptions::Win32.running_under_wine?
+    when :always_on_top    then mode != 3
+    else true
+    end
   end
 
   def item_max
@@ -1935,7 +2148,8 @@ class Window_OptionsList < Window_Selectable
       return
     end
 
-    change_color(normal_color)
+    applicable = item_applicable?(item)
+    change_color(normal_color, applicable)
     label_w = 276
     draw_text(rect.x, rect.y, label_w, rect.height, item[:label], 0)
 
@@ -1947,13 +2161,13 @@ class Window_OptionsList < Window_Selectable
       rate = (v - item[:min]).to_f / (item[:max] - item[:min]).to_f
       gauge_w = val_w - 64
       draw_gauge(val_x, rect.y - 2, gauge_w, rate, tp_gauge_color1, tp_gauge_color2) if gauge_w > 32
-      change_color(system_color)
+      change_color(system_color, applicable)
       draw_text(val_x + gauge_w + 4, rect.y, 60, rect.height, value_text(item), 2)
     elsif item[:type] == :bind
-      change_color(text_color(14))
+      change_color(text_color(14), applicable)
       draw_text(val_x, rect.y, val_w, rect.height, value_text(item), 2)
     else
-      change_color(system_color)
+      change_color(system_color, applicable)
       draw_text(val_x, rect.y, val_w, rect.height, "< #{value_text(item)} >", 2)
     end
   end
@@ -2039,7 +2253,11 @@ class Window_OptionsList < Window_Selectable
     return unless changed
     apply_change(item[:key])
     Sound.play_cursor
-    redraw_item(index)
+    if item[:key] == :display_mode
+      refresh
+    else
+      redraw_item(index)
+    end
   end
 
   def cycle_count(key)
@@ -2278,6 +2496,10 @@ class Scene_Options < Scene_MenuBase
     end
   end
 
+  def refresh_options_list
+    @options_window.refresh if @options_window && !@options_window.disposed?
+  end
+
   def refresh_all_windows
     @help_window.refresh
     @category_window.refresh
@@ -2304,6 +2526,8 @@ module SceneManager
       RHWOptions::InputHook.capturing = false
       RHWOptions::InputHook.flush_latches
       RHWOptions.skip_toggled = false
+      RHWOptions::AudioHook.last_bgm = nil
+      RHWOptions::AudioHook.last_bgs = nil
       RHWOptions::Overlay.refresh
       rhw_orig_run
     end

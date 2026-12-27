@@ -138,6 +138,7 @@ Keyboard controls
 Use the arrow keys to move or select a command.
 Press Enter to examine an object, confirm a choice, or advance text.
 Press Esc to open the menu or go back one step.
+Press F11 anytime to toggle Windowed Fullscreen.
 Open Options from the title screen or pause menu to adjust graphics,
 audio volumes, rebindable keys, and gameplay settings (saved in Options.ini).
 

@@ -70,7 +70,8 @@ Open **Options** from the title screen or the in-game menu to configure:
   Reset All Options.
 
 Settings persist in `Options.ini` beside `English.exe`, leaving save files
-untouched and compatible with both launchers.
+untouched and compatible with both launchers. Press `F11` anytime to toggle
+Windowed Fullscreen.
 
 Existing v0.1.0 installations can run RJ259845-English-Update.py beside
 English.exe with Python 3.11+ to apply the v0.2.0 text changes and keep
@@ -95,6 +96,12 @@ These checks do not cover every menu column or dynamic substitution.
 For the explicit-scene pass, a temporary Map002 launch displayed the revised
 Poisonous Spider memory text under GE-Proton10-34. The same font measurement
 passed for the updated catalog.
+
+For v0.3.x, live Proton runs under `Proton-CachyOS Latest` (`renderer=no3d`)
+verified the zero-flicker `StretchDIBits` scaler, `Display Mode` switching
+(including Exclusive Fullscreen and `F11` Windowed Fullscreen toggle), WASD
+and Arrow menu navigation with zero phantom release inputs or duplicate cursor
+SEs, `F12` soft-reset recovery during key capture, and PipeWire audio output.
 
 For v0.1.0, both launchers reached the inventory under GE-Proton10-34 at 640 × 480
 on the same clean extraction. Earlier tests of the same loose data covered
