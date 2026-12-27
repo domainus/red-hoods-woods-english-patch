@@ -1056,14 +1056,24 @@ module RHWOptions
         @ready = true
         @capturing = false
         @hold = {}
-        MANAGED_SYMS.each { |s| @hold[s] = 0 }
+        @orig_prev = {}
+        @gp_active = {}
+        MANAGED_SYMS.each do |s|
+          @hold[s] = 0
+          @orig_prev[s] = false
+          @gp_active[s] = false
+        end
         @dir_order = []
         @vk_down = {}
         @vk_prev = {}
         @vk_tapped = {}
+        @vk_guard = {}
         @skip_latch_once = true
         # Flush any stale GetAsyncKeyState latch bits at startup
-        BINDABLE_VKS.each { |vk| Win32.key_state(vk) }
+        BINDABLE_VKS.each do |vk|
+          Win32.key_state(vk)
+          @vk_guard[vk] = 0
+        end
       end
 
       def flush_latches
@@ -1071,6 +1081,9 @@ module RHWOptions
         BINDABLE_VKS.each do |vk|
           Win32.key_state(vk)
           @vk_tapped[vk] = false
+        end
+        MANAGED_SYMS.each do |s|
+          @gp_active[s] = false if @gp_active
         end
       end
 
@@ -1087,11 +1100,21 @@ module RHWOptions
           st = focused ? Win32.key_state(vk) : 0
           down = (st & 0x8000) != 0
           @vk_down[vk] = down
-          @vk_tapped[vk] = use_latch && !down && !prev && ((st & 0x0001) != 0)
+          tapped = use_latch && !down && !prev && ((st & 0x0001) != 0)
+          @vk_tapped[vk] = tapped
+          if down || tapped
+            @vk_guard[vk] = 6
+          elsif (@vk_guard[vk] || 0) > 0
+            @vk_guard[vk] -= 1
+          end
         end
 
         if @capturing
-          MANAGED_SYMS.each { |s| @hold[s] = 0 }
+          MANAGED_SYMS.each do |s|
+            @hold[s] = 0
+            @gp_active[s] = false
+            @orig_prev[s] = (s != :SKIP) ? Input.rhw_orig_press?(s) : false
+          end
           @dir_order.clear
           return
         end
@@ -1100,14 +1123,22 @@ module RHWOptions
           kb_vks = RHWOptions.bindings[sym]
           custom_down = kb_vks ? kb_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] } : false
 
-          # Keep native gamepad working: if RGSS3 reports the symbol pressed and
-          # none of RGSS3's default keyboard keys for that symbol are physically
-          # pressed, the signal is coming from a gamepad.
+          # Keep native gamepad working without letting a released RGSS3 default
+          # keyboard key (e.g. W->:R, S->:Y, A->:X, D->:Z) masquerade as a gamepad
+          # press while RGSS3's cached key state catches up to GetAsyncKeyState.
           gp_down = false
           if sym != :SKIP
-            def_vks = RGSS_DEFAULT_KB[sym]
-            def_kb_active = def_vks ? def_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] } : false
-            gp_down = !def_kb_active && Input.rhw_orig_press?(sym)
+            orig_now = Input.rhw_orig_press?(sym)
+            orig_was = @orig_prev[sym] ? true : false
+            @orig_prev[sym] = orig_now
+            if !orig_now
+              @gp_active[sym] = false
+            elsif !orig_was
+              def_vks = RGSS_DEFAULT_KB[sym]
+              def_kb_guarded = def_vks ? def_vks.any? { |vk| @vk_down[vk] || @vk_tapped[vk] || (@vk_guard[vk] || 0) > 0 } : false
+              @gp_active[sym] = !def_kb_guarded
+            end
+            gp_down = @gp_active[sym]
           end
 
           if custom_down || gp_down
@@ -1997,7 +2028,6 @@ class Scene_Options < Scene_MenuBase
     @category_window.select(idx)
     @options_window.category = @category_window.current_symbol
     @options_window.activate
-    Sound.play_cursor
   end
 
   def prev_category
@@ -2005,7 +2035,6 @@ class Scene_Options < Scene_MenuBase
     @category_window.select(idx)
     @options_window.category = @category_window.current_symbol
     @options_window.activate
-    Sound.play_cursor
   end
 
   def start_key_capture
