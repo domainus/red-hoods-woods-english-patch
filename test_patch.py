@@ -28,6 +28,7 @@ with TemporaryDirectory() as tmp, ZipFile(source, metadata_encoding="cp932") as 
                 for p in (out / folder).rglob("*") if p.is_file()}
     for ext in ("exe", "ini"):
         expected[Path("English." + ext)] = game / ("Game." + ext)
+    expected[Path("rhw_scaler.dll")] = out / "rhw_scaler.dll"
     for doc in (HINT, README):
         expected[Path("English " + Path(doc).name)] = out / Path(doc).name
     assert additions == set(expected)

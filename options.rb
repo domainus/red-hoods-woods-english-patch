@@ -791,6 +791,7 @@ module RHWOptions
       swp = Win32.api("user32", "SetWindowPos", ["L", "L", "i", "i", "i", "i", "L"], "L")
       adj = Win32.api("user32", "AdjustWindowRectEx", ["p", "L", "L", "L"], "L")
       return unless swl && swp
+      RHWOptions::Scaler.ensure_bg_black(h)
 
       # Clear maximized state before applying explicit Windowed / Borderless / WFS geometry
       if mode != 3
@@ -894,12 +895,28 @@ module RHWOptions
       @bars_dirty = true
     end
 
+    def self.gpu_present_fn
+      return @gpu_present_fn if defined?(@gpu_present_fn)
+      @gpu_present_fn = Win32.api("rhw_scaler.dll", "rhw_scaler_present",
+                                  ["L", "L", "i", "i", "i", "i", "i", "i"], "i")
+    end
+
+    def self.gpu_hide_fn
+      return @gpu_hide_fn if defined?(@gpu_hide_fn)
+      @gpu_hide_fn = Win32.api("rhw_scaler.dll", "rhw_scaler_hide", [], "v")
+    end
+
     def self.active?
-      !!@child_visible
+      !!(@child_visible || @gpu_active)
     end
 
     def self.hide
       fade_overlay(0)
+      if @gpu_active
+        fn = gpu_hide_fn
+        fn.call if fn
+        @gpu_active = false
+      end
       if @child && @child != 0 && @child_visible
         sw = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
         sw.call(@child, SW_HIDE) if sw
@@ -981,6 +998,43 @@ module RHWOptions
       if cw == sw && ch == sh
         hide
         return
+      end
+
+      # Fast GPU-accelerated path via rhw_scaler.dll (D3D9/DXVK -> OpenGL -> GDI fallback)
+      gpu_fn = gpu_present_fn
+      if gpu_fn
+        keep_i = (RHWOptions[:aspect_mode] == 0) ? 1 : 0
+        smooth_i = (RHWOptions[:scale_filter] == 0) ? 1 : 0
+        if Graphics.brightness <= 0
+          fade_overlay(0) unless @in_explicit_fade
+          if gpu_fn.call(h, 0, sw, sh, cw, ch, keep_i, smooth_i) > 0
+            @gpu_active = true
+            return
+          end
+        else
+          unless @in_explicit_fade
+            if Graphics.brightness < 255
+              fade_overlay(255 - Graphics.brightness)
+            elsif @fade_spr && !@fade_spr.disposed? && @fade_spr.visible
+              fade_overlay(0)
+            end
+          end
+          bmp = Graphics.snap_to_bitmap
+          if bmp
+            gpu_ok = false
+            begin
+              addr = bitmap_pixels_addr(bmp)
+              if addr != 0 && gpu_fn.call(h, addr, sw, sh, cw, ch, keep_i, smooth_i) > 0
+                @gpu_active = true
+                gpu_ok = true
+              end
+            ensure
+              bmp.dispose
+            end
+            return if gpu_ok
+          end
+        end
+        @gpu_active = false
       end
 
       child = ensure_child(h)

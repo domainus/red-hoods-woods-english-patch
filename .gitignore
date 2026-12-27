@@ -12,3 +12,6 @@
 !build_game.py
 !portable.py
 !make_update.py
+!Makefile
+!rhw_scaler.c
+!rhw_scaler.dll

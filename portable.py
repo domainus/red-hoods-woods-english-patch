@@ -25,6 +25,10 @@ def package(game, output):
                 copy2(path, target)
         for suffix in ("exe", "ini"):
             copy2(game / f"Game.{suffix}", stage / f"English.{suffix}")
+        scaler_dll = game / "rhw_scaler.dll"
+        if not scaler_dll.exists():
+            raise FileNotFoundError(scaler_dll)
+        copy2(scaler_dll, stage / "rhw_scaler.dll")
         for name in ("read_me.txt", "For those who want to advance quickly.txt"):
             text = (game / name).read_text("utf-8-sig").replace("Open Game.exe", "Open English.exe")
             (stage / ("English " + name)).write_text(text, "utf-8-sig", newline="\r\n")

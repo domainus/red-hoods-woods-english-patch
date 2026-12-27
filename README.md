@@ -18,14 +18,15 @@ Some saves retain old event text for the current map. Start a new game to
 check the patch. Do not import trial saves.
 
 To return to the original, launch Game.exe. On a clean install, the only
-additions are Data, Graphics, English.exe, English.ini and the two English
-text files. Keep your saves. Do not remove shared mod folders.
+additions are Data, Graphics, English.exe, English.ini, rhw_scaler.dll and the
+two English text files. Keep your saves. Do not remove shared mod folders.
 
 ## Package
 
 The single solid 7z archive compresses duplicate graphics together. It
-contains 242 files, including a byte-identical copy of Game.exe under
-the name English.exe. The stock launcher uses the original game archive.
+contains 243 files, including a byte-identical copy of Game.exe under
+the name English.exe and the zero-CRT GPU scaler DLL (`rhw_scaler.dll`). The
+stock launcher uses the original game archive.
 The second launcher reads the edited loose data and graphics. The package
 includes game resources. Keep it private with your copy of the game.
 
@@ -37,6 +38,7 @@ The game ZIP alone suffices for installing the prebuilt patch. The source
 repository excludes game content, builds and saves. Use fresh output paths.
 
 ```sh
+make # optional: rebuild rhw_scaler.dll with i686-w64-mingw32-gcc
 python3 build_game.py /path/to/RJ259845 /path/to/project build
 python3 portable.py build dist/RJ259845-English.7z
 python3 test_localize.py /path/to/project/Data
@@ -97,11 +99,12 @@ For the explicit-scene pass, a temporary Map002 launch displayed the revised
 Poisonous Spider memory text under GE-Proton10-34. The same font measurement
 passed for the updated catalog.
 
-For v0.3.x, live Proton runs under `Proton-CachyOS Latest` (`renderer=no3d`)
-verified the zero-flicker `StretchDIBits` scaler, `Display Mode` switching
-(including Exclusive Fullscreen and `F11` Windowed Fullscreen toggle), WASD
-and Arrow menu navigation with zero phantom release inputs or duplicate cursor
-SEs, `F12` soft-reset recovery during key capture, and PipeWire audio output.
+For v0.3.x, live Proton runs under `Proton-CachyOS Latest` verified the
+GPU-accelerated `rhw_scaler.dll` (Direct3D 9 / DXVK Vulkan primary, OpenGL
+fallback, and automatic GDI `StretchDIBits` fallback), `Display Mode` switching
+(including `F11` Windowed Fullscreen toggle), WASD and Arrow menu navigation
+with zero phantom release inputs or duplicate cursor SEs, `F12` soft-reset
+recovery during key capture, and live DirectSound audio volume scaling.
 
 For v0.1.0, both launchers reached the inventory under GE-Proton10-34 at 640 × 480
 on the same clean extraction. Earlier tests of the same loose data covered

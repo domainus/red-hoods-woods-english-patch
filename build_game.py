@@ -27,6 +27,9 @@ def build(game, project, output):
             copy2(path, target)
     for name in ("Game.exe", "Game.ini"):
         copy2(game / name, output / name)
+    scaler_dll = Path(__file__).with_name("rhw_scaler.dll")
+    if scaler_dll.exists():
+        copy2(scaler_dll, output / "rhw_scaler.dll")
     for doc in (README, HINT):
         name = Path(doc).name
         (output / name).write_bytes(revise(doc, (game / name).read_bytes()))
