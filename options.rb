@@ -340,6 +340,7 @@ module RHWOptions
       elsif index == 1
         apply_preset_in_memory(PRESET_WASD)
       end
+      RHWOptions::InputHook.suppress_held_triggers if defined?(RHWOptions::InputHook)
       save
     end
 
@@ -398,6 +399,7 @@ module RHWOptions
       elsif index == 1
         apply_pad_preset_in_memory(PAD_PRESET_NINTENDO)
       end
+      RHWOptions::InputHook.suppress_held_triggers if defined?(RHWOptions::InputHook)
       save
     end
 
@@ -419,11 +421,17 @@ module RHWOptions
     def toggle_options_scene
       sc = SceneManager.scene
       return unless sc
+      return if sc.respond_to?(:scene_changing?) && sc.scene_changing?
       if sc.is_a?(Scene_Options)
         Sound.play_cancel
         save
         SceneManager.return
-      elsif sc.is_a?(Scene_Title) || sc.is_a?(Scene_Map) || sc.is_a?(Scene_Menu)
+      elsif sc.is_a?(Scene_Title) || sc.is_a?(Scene_Menu)
+        Sound.play_ok
+        SceneManager.call(Scene_Options)
+      elsif sc.is_a?(Scene_Map)
+        return if Graphics.brightness <= 0
+        return if $game_message && $game_message.busy?
         Sound.play_ok
         SceneManager.call(Scene_Options)
       end
@@ -528,6 +536,7 @@ module RHWOptions
 
     def reset_all
       reset_defaults_in_memory
+      RHWOptions::InputHook.suppress_held_triggers if defined?(RHWOptions::InputHook)
       apply_all(true)
       save
     end
@@ -1088,6 +1097,19 @@ module RHWOptions
       @gpu_hide_fn = Win32.api("rhw_scaler.dll", "rhw_scaler_hide", [], "v")
     end
 
+    def self.gpu_shutdown_fn
+      return @gpu_shutdown_fn if defined?(@gpu_shutdown_fn)
+      @gpu_shutdown_fn = Win32.api("rhw_scaler.dll", "rhw_scaler_shutdown", [], "v")
+    end
+
+    def self.shutdown
+      fn = gpu_shutdown_fn
+      fn.call if fn
+      @gpu_active = false
+    rescue Exception
+      nil
+    end
+
     def self.active?
       !!(@child_visible || @gpu_active)
     end
@@ -1182,79 +1204,11 @@ module RHWOptions
         return
       end
 
-      # Fast GPU-accelerated path via rhw_scaler.dll (D3D9/DXVK -> OpenGL -> GDI fallback)
-      gpu_fn = gpu_present_fn
-      if gpu_fn
-        keep_i = (RHWOptions[:aspect_mode] == 0) ? 1 : 0
-        smooth_i = (RHWOptions[:scale_filter] == 0) ? 1 : 0
-        if Graphics.brightness <= 0
-          fade_overlay(0) unless @in_explicit_fade
-          if gpu_fn.call(h, 0, sw, sh, cw, ch, keep_i, smooth_i) > 0
-            @gpu_active = true
-            return
-          end
-        else
-          unless @in_explicit_fade
-            if Graphics.brightness < 255
-              fade_overlay(255 - Graphics.brightness)
-            elsif @fade_spr && !@fade_spr.disposed? && @fade_spr.visible
-              fade_overlay(0)
-            end
-          end
-          bmp = Graphics.snap_to_bitmap
-          if bmp
-            gpu_ok = false
-            begin
-              addr = bitmap_pixels_addr(bmp)
-              if addr != 0 && gpu_fn.call(h, addr, sw, sh, cw, ch, keep_i, smooth_i) > 0
-                @gpu_active = true
-                gpu_ok = true
-              end
-            ensure
-              bmp.dispose
-            end
-            return if gpu_ok
-          end
-        end
-        @gpu_active = false
-      end
-
-      child = ensure_child(h)
-      return if !child || child == 0
-
-      move_w = Win32.api("user32", "MoveWindow", ["L", "i", "i", "i", "i", "L"], "L")
-      show_w = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
-      if @child_w != cw || @child_h != ch
-        move_w.call(child, 0, 0, cw, ch, 0) if move_w
-        @child_w = cw
-        @child_h = ch
-        @bars_dirty = true
-      end
-      if !@child_visible && show_w
-        show_w.call(child, SW_SHOWNOACTIVATE)
-        @child_visible = true
-        @bars_dirty = true
-      end
-
-      get_dc = Win32.api("user32", "GetDC", ["L"], "L")
-      rel_dc = Win32.api("user32", "ReleaseDC", ["L", "L"], "i")
-      patblt = Win32.api("gdi32",  "PatBlt", ["L", "i", "i", "i", "i", "L"], "L")
-      ssbm   = Win32.api("gdi32",  "SetStretchBltMode", ["L", "i"], "i")
-      sbo    = Win32.api("gdi32",  "SetBrushOrgEx", ["L", "i", "i", "L"], "L")
-      sdib   = Win32.api("gdi32",  "StretchDIBits", ["L", "i", "i", "i", "i", "i", "i", "i", "i", "L", "p", "L", "L"], "i")
-      return unless get_dc && rel_dc && sdib
-
-      hdc = get_dc.call(child)
-      return if hdc == 0
-      begin
-        if Graphics.brightness <= 0
-          fade_overlay(0) unless @in_explicit_fade
-          patblt.call(hdc, 0, 0, cw, ch, BLACKNESS) if patblt
-          return
-        end
-
-        # Mirror manual Graphics.brightness fades (e.g. Scene_Map#fadeout/fadein)
-        # since Graphics.snap_to_bitmap does not bake Graphics.brightness.
+      # Mirror manual Graphics.brightness fades (e.g. Scene_Map#fadeout/fadein)
+      # since Graphics.snap_to_bitmap does not bake Graphics.brightness.
+      if Graphics.brightness <= 0
+        fade_overlay(0) unless @in_explicit_fade
+      else
         unless @in_explicit_fade
           if Graphics.brightness < 255
             fade_overlay(255 - Graphics.brightness)
@@ -1262,13 +1216,95 @@ module RHWOptions
             fade_overlay(0)
           end
         end
+      end
 
-        bmp = Graphics.snap_to_bitmap
-        return unless bmp
+      # Fast GPU-accelerated path via rhw_scaler.dll (D3D9/DXVK -> OpenGL -> GDI fallback)
+      gpu_fn = @gpu_failed ? nil : gpu_present_fn
+      keep_i = (RHWOptions[:aspect_mode] == 0) ? 1 : 0
+      smooth_i = (RHWOptions[:scale_filter] == 0) ? 1 : 0
+
+      if Graphics.brightness <= 0
+        if gpu_fn
+          if gpu_fn.call(h, 0, sw, sh, cw, ch, keep_i, smooth_i) > 0
+            @gpu_active = true
+            return
+          end
+          @gpu_failed = true
+          @gpu_active = false
+        end
+        child = ensure_child(h)
+        return if !child || child == 0
+        move_w = Win32.api("user32", "MoveWindow", ["L", "i", "i", "i", "i", "L"], "L")
+        show_w = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
+        if @child_w != cw || @child_h != ch
+          move_w.call(child, 0, 0, cw, ch, 0) if move_w
+          @child_w = cw
+          @child_h = ch
+          @bars_dirty = true
+        end
+        if !@child_visible && show_w
+          show_w.call(child, SW_SHOWNOACTIVATE)
+          @child_visible = true
+          @bars_dirty = true
+        end
+        get_dc = Win32.api("user32", "GetDC", ["L"], "L")
+        rel_dc = Win32.api("user32", "ReleaseDC", ["L", "L"], "i")
+        patblt = Win32.api("gdi32",  "PatBlt", ["L", "i", "i", "i", "i", "L"], "L")
+        return unless get_dc && rel_dc
+        hdc = get_dc.call(child)
+        return if hdc == 0
         begin
-          addr = bitmap_pixels_addr(bmp)
-          return if addr == 0
+          patblt.call(hdc, 0, 0, cw, ch, BLACKNESS) if patblt
+        ensure
+          rel_dc.call(child, hdc)
+        end
+        return
+      end
 
+      # Capture frame once and share across GPU path and GDI fallback
+      bmp = Graphics.snap_to_bitmap
+      return unless bmp
+      begin
+        addr = bitmap_pixels_addr(bmp)
+        return if addr == 0
+
+        if gpu_fn
+          if gpu_fn.call(h, addr, sw, sh, cw, ch, keep_i, smooth_i) > 0
+            @gpu_active = true
+            return
+          end
+          @gpu_failed = true
+          @gpu_active = false
+        end
+
+        child = ensure_child(h)
+        return if !child || child == 0
+
+        move_w = Win32.api("user32", "MoveWindow", ["L", "i", "i", "i", "i", "L"], "L")
+        show_w = Win32.api("user32", "ShowWindow", ["L", "i"], "L")
+        if @child_w != cw || @child_h != ch
+          move_w.call(child, 0, 0, cw, ch, 0) if move_w
+          @child_w = cw
+          @child_h = ch
+          @bars_dirty = true
+        end
+        if !@child_visible && show_w
+          show_w.call(child, SW_SHOWNOACTIVATE)
+          @child_visible = true
+          @bars_dirty = true
+        end
+
+        get_dc = Win32.api("user32", "GetDC", ["L"], "L")
+        rel_dc = Win32.api("user32", "ReleaseDC", ["L", "L"], "i")
+        patblt = Win32.api("gdi32",  "PatBlt", ["L", "i", "i", "i", "i", "L"], "L")
+        ssbm   = Win32.api("gdi32",  "SetStretchBltMode", ["L", "i"], "i")
+        sbo    = Win32.api("gdi32",  "SetBrushOrgEx", ["L", "i", "i", "L"], "L")
+        sdib   = Win32.api("gdi32",  "StretchDIBits", ["L", "i", "i", "i", "i", "i", "i", "i", "i", "L", "p", "L", "L"], "i")
+        return unless get_dc && rel_dc && sdib
+
+        hdc = get_dc.call(child)
+        return if hdc == 0
+        begin
           keep_aspect = (RHWOptions[:aspect_mode] == 0)
           if keep_aspect
             if cw * sh <= ch * sw
@@ -1522,17 +1558,25 @@ module RHWOptions
         @vk_prev = {}
         @vk_tapped = {}
         @vk_guard = {}
-        @pad_raw = 0
-        @pad_mask = 0
-        @pad_prev = 0
-        @pad_connected = false
+        @pad_raw = Win32.gamepad_poll
+        @pad_connected = (@pad_raw & PAD_CONNECTED) != 0
+        @pad_mask = @pad_connected ? (@pad_raw & 0x003FFFFF) : 0
+        @pad_prev = @pad_mask
         @skip_latch_once = true
         @was_focused = true
-        # Flush any stale GetAsyncKeyState latch bits at startup
+        # Flush any stale GetAsyncKeyState latch bits and seed currently held keys at startup
         BINDABLE_VKS.each do |vk|
-          Win32.key_state(vk)
+          st = Win32.key_state(vk)
+          down = (st & 0x8000) != 0
+          @vk_down[vk] = down
+          @vk_prev[vk] = down
           @vk_guard[vk] = 0
         end
+      end
+
+      def pad_connected?
+        init
+        !!@pad_connected
       end
 
       def flush_latches
@@ -1547,21 +1591,55 @@ module RHWOptions
         end
       end
 
+      def reset_for_scene_run
+        init
+        @capturing = false
+        @skip_latch_once = true
+        @dir_order.clear
+        @pad_raw = Win32.gamepad_poll
+        @pad_connected = (@pad_raw & PAD_CONNECTED) != 0
+        @pad_mask = @pad_connected ? (@pad_raw & 0x003FFFFF) : 0
+        @pad_prev = @pad_mask
+        BINDABLE_VKS.each do |vk|
+          st = Win32.key_state(vk)
+          down = (st & 0x8000) != 0
+          @vk_down[vk] = down
+          @vk_prev[vk] = down
+          @vk_tapped[vk] = false
+          @vk_guard[vk] = 0
+        end
+        MANAGED_SYMS.each do |s|
+          @hold[s] = 0
+          @gp_active[s] = false
+          @orig_prev[s] = false
+        end
+        suppress_held_triggers
+      end
+
       def suppress_held_triggers
         init
+        @pad_prev = @pad_mask
+        BINDABLE_VKS.each { |vk| @vk_prev[vk] = @vk_down[vk] ? true : false }
         MANAGED_SYMS.each do |sym|
           kb_vks = RHWOptions.bindings[sym]
           kb_held = kb_vks && kb_vks.any? { |vk| @vk_down[vk] }
           pad_held = false
           if @pad_connected
             if PAD_DIR_BITS[sym]
-              pad_held = (@pad_raw & PAD_DIR_BITS[sym]) != 0
+              pad_held = (@pad_mask & PAD_DIR_BITS[sym]) != 0
             elsif (pb = RHWOptions.pad_bindings[sym]) && pb != 0
-              pad_held = (@pad_raw & pb) != 0
+              pad_held = (@pad_mask & pb) != 0
             end
           end
           if kb_held || pad_held
             @hold[sym] = 2 if (@hold[sym] || 0) < 2
+          end
+        end
+        DIRS.each do |d|
+          if (@hold[d] || 0) > 0
+            @dir_order << d unless @dir_order.include?(d)
+          else
+            @dir_order.delete(d)
           end
         end
       end
@@ -1596,7 +1674,7 @@ module RHWOptions
         @pad_prev = @pad_mask
         @pad_raw = focused ? Win32.gamepad_poll : 0
         @pad_connected = (@pad_raw & PAD_CONNECTED) != 0
-        @pad_mask = @pad_connected ? (@pad_raw & 0x0003FFFF) : 0
+        @pad_mask = @pad_connected ? (@pad_raw & 0x003FFFFF) : 0
 
         if @capturing
           MANAGED_SYMS.each do |s|
@@ -1617,9 +1695,9 @@ module RHWOptions
             pad_held = false
             if @pad_connected
               if PAD_DIR_BITS[sym]
-                pad_held = (@pad_raw & PAD_DIR_BITS[sym]) != 0
+                pad_held = (@pad_mask & PAD_DIR_BITS[sym]) != 0
               elsif (pb = RHWOptions.pad_bindings[sym]) && pb != 0
-                pad_held = (@pad_raw & pb) != 0
+                pad_held = (@pad_mask & pb) != 0
               end
             end
             if kb_held || pad_held
@@ -1630,6 +1708,13 @@ module RHWOptions
             if sym != :SKIP
               @orig_prev[sym] = Input.rhw_orig_press?(sym)
               @gp_active[sym] = false
+            end
+          end
+          DIRS.each do |d|
+            if @hold[d] > 0
+              @dir_order << d unless @dir_order.include?(d)
+            else
+              @dir_order.delete(d)
             end
           end
           return
@@ -1660,9 +1745,9 @@ module RHWOptions
             @orig_prev[sym] = Input.rhw_orig_press?(sym) if sym != :SKIP
             @gp_active[sym] = false
             if PAD_DIR_BITS[sym]
-              gp_down = (@pad_raw & PAD_DIR_BITS[sym]) != 0
+              gp_down = (@pad_mask & PAD_DIR_BITS[sym]) != 0
             elsif (pb = RHWOptions.pad_bindings[sym]) && pb != 0
-              gp_down = (@pad_raw & pb) != 0
+              gp_down = (@pad_mask & pb) != 0
             end
           elsif sym != :SKIP
             orig_now = Input.rhw_orig_press?(sym)
@@ -2091,11 +2176,15 @@ module RHWOptions
       e1 = strip_all(lines[1].sub(ESC_CONV_LEAD, ""))
       return nil if e1.empty?
 
+      body = lines[1..-1].join("\n")
+      body_clean = strip_all(body.sub(ESC_CONV_LEAD, "").sub(ESC_CONV_TAIL, ""))
       first = e1[0, 1]
       kind = if OPEN_QUOTES.include?(first)
                :speech
              elsif first == "(" || first == "\uff08"
                :thought
+             elsif e0.split.size <= 2 && !body_clean.empty? && CLOSE_QUOTES.include?(body_clean[-1, 1])
+               :speech
              else
                nil
              end
@@ -2106,7 +2195,6 @@ module RHWOptions
       return nil if e0 =~ /\A["'\u201c(\u300c\u300e*]/ || e0.start_with?("...")
 
       leading_escapes = lines[0].scan(ESC_CONV_ALL).join
-      body = lines[1..-1].join("\n")
       body << "\n" if norm.end_with?("\n")
 
       {
@@ -2141,22 +2229,31 @@ module RHWOptions
       inner = core
       first_c = inner[0, 1]
       last_c  = inner[-1, 1]
-      if OPEN_QUOTES.include?(first_c)
-        if inner.length >= 2 && CLOSE_QUOTES.include?(last_c)
-          inner = inner[1...-1]
-        else
-          inner = inner[1..-1]
-        end
+      has_open  = OPEN_QUOTES.include?(first_c)
+      has_close = CLOSE_QUOTES.include?(last_c) && !(last_c == "\u300f" && inner.include?("\u300e") && first_c != "\u300e")
+
+      if has_open && has_close && inner.length >= 2
+        mid = inner[1...-1]
+        cq = PAIR_CLOSE[first_c]
+        return body if cq && mid.include?(cq)
+        inner = mid
+      elsif has_open
+        inner = inner[1..-1]
+      elsif has_close
+        inner = inner[0...-1]
       end
 
-      case quote_mode
-      when 1 # Japanese (「...」)
-        "#{lead}\u300c#{inner}\u300d#{tail}"
-      when 2 # Off
-        "#{lead}#{inner}#{tail}"
-      else   # English ("...")
-        "#{lead}\"#{inner}\"#{tail}"
+      oq, cq = case quote_mode
+               when 1 then ["\u300c", "\u300d"]
+               when 2 then ["", ""]
+               else        ["\"", "\""]
+               end
+      if has_open && !has_close
+        cq = ""
+      elsif has_close && !has_open
+        oq = ""
       end
+      "#{lead}#{oq}#{inner}#{cq}#{tail}"
     rescue Exception
       body
     end
@@ -2175,8 +2272,10 @@ class Window_SpeakerName < Window_Base
     @speaker_name = ""
     @speaker_kind = :speech
     @active_speaker = false
+    @font_ver = RHWOptions.font_version
     super(0, 0, 136, 42)
     @rhw_fixed_opacity = true
+    self.viewport = message_window.viewport if message_window.respond_to?(:viewport)
     self.z = message_window.z + 2
     self.openness = 0
     self.visible = false
@@ -2197,6 +2296,7 @@ class Window_SpeakerName < Window_Base
     @speaker_name = name.to_s
     @speaker_kind = kind
     @active_speaker = !@speaker_name.empty?
+    @font_ver = RHWOptions.font_version
     return clear_speaker unless @active_speaker
 
     bg = $game_message ? $game_message.background : 0
@@ -2231,7 +2331,6 @@ class Window_SpeakerName < Window_Base
       contents.fill_rect(4, contents_height - 2, contents_width - 8, 2, rule_col)
     end
     contents.font.bold = true
-    contents.font.outline = true
     contents.font.color = (@speaker_kind == :thought) ? THOUGHT_COLOR : SPEECH_COLOR
     draw_text(0, 0, contents_width, line_height, @speaker_name, 1)
   end
@@ -2240,6 +2339,10 @@ class Window_SpeakerName < Window_Base
     return unless @message_window && !@message_window.disposed?
     unless @active_speaker && RHWOptions[:speaker_style] == 0
       self.visible = false
+      return
+    end
+    if @font_ver != RHWOptions.font_version
+      set_speaker(@speaker_name, @speaker_kind)
       return
     end
     self.x = @message_window.x + 8
@@ -2373,7 +2476,7 @@ class Window_Message < Window_Base
 
   def input_pause
     self.pause = true
-    skip_on = lambda { (defined?(M_SKIP) && M_SKIP.seal) || (RHWOptions[:skip_mode] == 1 ? RHWOptions.skip_toggled : Input.press?(:SKIP)) }
+    skip_on = lambda { defined?(M_SKIP) ? M_SKIP.seal : (RHWOptions[:skip_mode] == 1 ? RHWOptions.skip_toggled : Input.press?(:SKIP)) }
     wait_frames = (Input.trigger?(:C) || Input.trigger?(:B)) ? 3 : 1
     wait_frames.times do
       break if skip_on.call
@@ -2955,7 +3058,11 @@ class Window_KeyCapture < Window_Base
     change_color(system_color)
     draw_text(0, 0, contents_width, line_height, "Rebind: #{label}", 1)
     change_color(normal_color)
-    prompt = is_pad ? "Press any controller button..." : "Press any new key..."
+    prompt = if is_pad
+               RHWOptions::InputHook.pad_connected? ? "Press any controller button..." : "No XInput controller detected..."
+             else
+               "Press any new key..."
+             end
     draw_text(0, 32, contents_width, line_height, prompt, 1)
     change_color(text_color(8))
     cancel_hint = (!is_pad && sym == :B) ? "Wait #{seconds_left}s to cancel" : "Press Esc or wait #{seconds_left}s to cancel"
@@ -3071,6 +3178,7 @@ class Scene_Options < Scene_MenuBase
     @capture_action = item
     @capture_is_pad = (item[:type] == :pad_bind)
     @capture_wait_release = true
+    @capture_wait_frames = 45 # Cap wait-release at 0.75s so drifting triggers never soft-lock
     @capture_frames = 240 # 4 seconds at 60 FPS
     @options_window.deactivate
     RHWOptions::InputHook.capturing = true
@@ -3080,7 +3188,14 @@ class Scene_Options < Scene_MenuBase
 
   def update_key_capture
     if @capture_wait_release
-      unless RHWOptions::InputHook.any_vk_down? || RHWOptions::InputHook.any_pad_down?
+      vk = RHWOptions::InputHook.newly_pressed_vk
+      if vk == 0x1B && (@capture_is_pad || @capture_action[:key] != :B)
+        Sound.play_cancel
+        finish_key_capture(nil)
+        return
+      end
+      @capture_wait_frames -= 1
+      if !(RHWOptions::InputHook.any_vk_down? || RHWOptions::InputHook.any_pad_down?) || @capture_wait_frames <= 0
         @capture_wait_release = false
         RHWOptions::InputHook.flush_latches
       end
@@ -3366,8 +3481,7 @@ module SceneManager
 
     def run
       RHWOptions.init
-      RHWOptions::InputHook.capturing = false
-      RHWOptions::InputHook.flush_latches
+      RHWOptions::InputHook.reset_for_scene_run
       RHWOptions.skip_toggled = false
       RHWOptions::AudioHook.last_bgm = nil
       RHWOptions::AudioHook.last_bgs = nil
@@ -3382,3 +3496,4 @@ module SceneManager
 end
 
 RHWOptions.init
+at_exit { RHWOptions::Scaler.shutdown rescue nil }
