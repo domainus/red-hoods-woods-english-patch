@@ -5,7 +5,7 @@ For the English DLsite release RJ259845 (RPG Maker VX Ace; requires the VX Ace R
 ## Install (Drag & Drop)
 
 1. Extract the original `RJ259845.zip` (use CP932 / Japanese filename encoding if audio filenames appear garbled).
-2. Download `RedHoodsWoods-English-Patch-v0.4.1-DragAndDrop.zip` from the [latest release](https://github.com/domainus/red-hoods-woods-english-patch/releases/latest).
+2. Download `RedHoodsWoods-English-Patch-v0.4.2-DragAndDrop.zip` from the [latest release](https://github.com/domainus/red-hoods-woods-english-patch/releases/latest).
 3. Extract all files directly into your `RJ259845` folder (beside `Game.exe` and `Game.rgss3a`), overwriting `Game.ini` when prompted.
 4. Launch `Game.exe` normally — no Python, no Proton launch options, and no archive unpacking required (`rhw_scaler.dll` proxies `System\RGSS301.dll` and loads `rhw_options.rb` + `rhw_english.tsv` at startup, applying all 1,466 English edits and the full Options menu live in memory).
 
@@ -45,7 +45,9 @@ Open **Options** from the title screen or the in-game menu to configure:
   Fullscreen), Resolution (640x480 through 2560x1440 and Fit Screen), Aspect
   Ratio (Keep 4:3 / Stretch), Scaling Filter (Smooth / Sharp), Resizable
   Window, Always on Top, Screen Brightness, Window Opacity, Window Theme, Font
-  Style, Screen Shake, Screen Flash, and FPS Counter.
+  Style, Speaker Style (Name Box / Header + Rule / Default), Dialogue Quotes
+  (English `"..."` / Japanese `「...」` / Off), Screen Shake, Screen Flash, and
+  FPS Counter.
 - **Audio**: Master, Music (BGM), Ambience (BGS), Fanfares (ME), Sound Effects
   (SE), Mute All, and Mute When Unfocused.
 - **Controls**: Classic and WASD keyboard presets, individual key rebinding,

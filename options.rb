@@ -63,6 +63,18 @@ module RHWOptions
     [:SKIP,  "Message Skip"]
   ]
 
+  SPEAKER_STYLES = [
+    "Name Box",
+    "Header + Rule",
+    "Default"
+  ]
+
+  DIALOGUE_QUOTES = [
+    "English (\"...\")",
+    "Japanese (\u300c...\u300d)",
+    "Off"
+  ]
+
   PRESET_CLASSIC = {
     :UP    => [0x26, 0x68],
     :DOWN  => [0x28, 0x62],
@@ -214,6 +226,8 @@ module RHWOptions
     :window_opacity    => 75,    # 50..100 step 5 (75% = 192)
     :window_theme      => 0,     # index in WINDOW_THEMES
     :font_style        => 0,     # index in FONT_STYLES
+    :speaker_style     => 0,     # 0=Name Box, 1=Header + Rule, 2=Default
+    :dialogue_quotes   => 0,     # 0=English ("..."), 1=Japanese (「...」), 2=Off
     :screen_shake      => true,
     :screen_flash      => true,
     :show_fps          => false,
@@ -585,6 +599,8 @@ module RHWOptions
       when :window_opacity then clamp((val / 5) * 5, 50, 100)
       when :window_theme   then clamp(val, 0, WINDOW_THEMES.size - 1)
       when :font_style     then clamp(val, 0, FONT_STYLES.size - 1)
+      when :speaker_style  then clamp(val, 0, SPEAKER_STYLES.size - 1)
+      when :dialogue_quotes then clamp(val, 0, DIALOGUE_QUOTES.size - 1)
       when :master_volume, :bgm_volume, :bgs_volume, :me_volume, :se_volume
         clamp((val / 5) * 5, 0, 100)
       when :text_speed     then clamp(val, 0, TEXT_SPEEDS.size - 1)
@@ -601,7 +617,8 @@ module RHWOptions
       lines << "[Graphics]"
       [:display_mode, :resolution, :aspect_mode, :scale_filter,
        :resizable_window, :always_on_top, :brightness, :window_opacity,
-       :window_theme, :font_style, :screen_shake, :screen_flash, :show_fps].each do |k|
+       :window_theme, :font_style, :speaker_style, :dialogue_quotes,
+       :screen_shake, :screen_flash, :show_fps].each do |k|
         lines << "#{k}=#{@data[k]}"
       end
       lines << ""
@@ -722,8 +739,15 @@ module RHWOptions
       fg = api("user32", "GetForegroundWindow", [], "L")
       return true unless fg
       cur = fg.call
-      return true if cur == 0
-      cur == h
+      return true if cur == 0 || cur == h
+      get_tid = api("user32", "GetWindowThreadProcessId", ["L", "p"], "L")
+      my_pid = get_current_pid
+      if get_tid && my_pid != 0
+        pid_buf = [0].pack("L")
+        get_tid.call(cur, pid_buf)
+        return true if pid_buf.unpack("L")[0] == my_pid
+      end
+      false
     rescue Exception
       true
     end
@@ -2016,7 +2040,299 @@ class Sprite_Base < Sprite
   end
 end
 
+#==============================================================================
+# ■ Speaker Delineation — Floating Name Box, Header+Rule & Quote Style
+#==============================================================================
+module RHWOptions
+  module SpeakerDelineation
+    ESC_CONV_ALL  = /\e[A-Za-z]+\[[^\]]*\]|\e[.$|!><^\{\}\\]/
+    ESC_CONV_LEAD = /\A(?:[\s\u3000]|\e[A-Za-z]+\[[^\]]*\]|\e[.$|!><^\{\}\\])+/
+    ESC_CONV_TAIL = /(?:[\s\u3000]|\e[.$|!><^\{\}\\]|\e[Cc]\[\d+\])+\z/
+    OPEN_QUOTES   = ["\"", "\u201c", "\u300c", "\u300e"]
+    CLOSE_QUOTES  = ["\"", "\u201d", "\u300d", "\u300f"]
+    PAIR_CLOSE    = { "\"" => "\"", "\u201c" => "\u201d", "\u300c" => "\u300d", "\u300e" => "\u300f" }
+
+    def self.strip_all(s)
+      s.gsub(/\A[\s\u3000]+|[\s\u3000]+\z/, "")
+    end
+
+    def self.parse(conv_text)
+      return nil unless conv_text.is_a?(String)
+      utf = conv_text.dup
+      utf.force_encoding("UTF-8") if utf.respond_to?(:force_encoding)
+      norm = utf.gsub("\r\n", "\n")
+      lines = norm.split("\n", -1)
+      lines.shift while !lines.empty? && strip_all(lines.first).empty?
+      lines.pop   while !lines.empty? && lines.last.empty?
+      return nil if lines.empty?
+
+      e0 = strip_all(lines[0].gsub(ESC_CONV_ALL, ""))
+      return nil if e0.empty?
+
+      # Speakerless quoted dialogue (e.g. 「...」 or “...”)
+      if OPEN_QUOTES.include?(e0[0, 1])
+        body_clean = strip_all(lines.join("\n").sub(ESC_CONV_LEAD, "").sub(ESC_CONV_TAIL, ""))
+        cq = PAIR_CLOSE[e0[0, 1]]
+        if !body_clean.empty? && body_clean.end_with?(cq)
+          body = lines.join("\n")
+          body << "\n" if norm.end_with?("\n")
+          return {
+            :name => "",
+            :kind => :speech,
+            :leading_escapes => "",
+            :line0 => nil,
+            :body => body
+          }
+        end
+        return nil
+      end
+
+      return nil if lines.size < 2
+      e1 = strip_all(lines[1].sub(ESC_CONV_LEAD, ""))
+      return nil if e1.empty?
+
+      first = e1[0, 1]
+      kind = if OPEN_QUOTES.include?(first)
+               :speech
+             elsif first == "(" || first == "\uff08"
+               :thought
+             else
+               nil
+             end
+      return nil unless kind
+
+      return nil if e0.length > 36 || e0.split.size > 5
+      return nil if e0 != "???" && e0 =~ /[.,;!:]\z/
+      return nil if e0 =~ /\A["'\u201c(\u300c\u300e*]/ || e0.start_with?("...")
+
+      leading_escapes = lines[0].scan(ESC_CONV_ALL).join
+      body = lines[1..-1].join("\n")
+      body << "\n" if norm.end_with?("\n")
+
+      {
+        :name => e0,
+        :kind => kind,
+        :leading_escapes => leading_escapes,
+        :line0 => lines[0],
+        :body => body
+      }
+    rescue Exception
+      nil
+    end
+
+    def self.apply_quote_mode(body, kind, quote_mode)
+      return body unless kind == :speech
+      lead = ""
+      rest = body
+      if body =~ ESC_CONV_LEAD
+        lead = $&
+        rest = $'
+      end
+      return body if rest.empty?
+
+      tail = ""
+      core = rest
+      if rest =~ ESC_CONV_TAIL
+        tail = $&
+        core = $`
+      end
+      return body if core.empty?
+
+      inner = core
+      first_c = inner[0, 1]
+      last_c  = inner[-1, 1]
+      if OPEN_QUOTES.include?(first_c)
+        if inner.length >= 2 && CLOSE_QUOTES.include?(last_c)
+          inner = inner[1...-1]
+        else
+          inner = inner[1..-1]
+        end
+      end
+
+      case quote_mode
+      when 1 # Japanese (「...」)
+        "#{lead}\u300c#{inner}\u300d#{tail}"
+      when 2 # Off
+        "#{lead}#{inner}#{tail}"
+      else   # English ("...")
+        "#{lead}\"#{inner}\"#{tail}"
+      end
+    rescue Exception
+      body
+    end
+  end
+end
+
+class Window_SpeakerName < Window_Base
+  SPEECH_COLOR  = Color.new(255, 224, 132, 255)
+  THOUGHT_COLOR = Color.new(160, 220, 255, 255)
+  DIM_BG_COLOR  = Color.new(0, 0, 0, 180)
+  SPEECH_RULE   = Color.new(255, 224, 132, 160)
+  THOUGHT_RULE  = Color.new(160, 220, 255, 160)
+
+  def initialize(message_window)
+    @message_window = message_window
+    @speaker_name = ""
+    @speaker_kind = :speech
+    @active_speaker = false
+    super(0, 0, 136, 42)
+    @rhw_fixed_opacity = true
+    self.z = message_window.z + 2
+    self.openness = 0
+    self.visible = false
+  end
+
+  def standard_padding
+    8
+  end
+
+  def clear_speaker
+    @active_speaker = false
+    @speaker_name = ""
+    self.visible = false
+    self.openness = 0
+  end
+
+  def set_speaker(name, kind)
+    @speaker_name = name.to_s
+    @speaker_kind = kind
+    @active_speaker = !@speaker_name.empty?
+    return clear_speaker unless @active_speaker
+
+    bg = $game_message ? $game_message.background : 0
+    contents.font.name = Font.default_name
+    contents.font.size = Font.default_size
+    contents.font.bold = true
+    tw = text_size(@speaker_name).width
+    new_w = [[tw + 36, 112].max, Graphics.width - 16].min
+    if self.width != new_w
+      self.width = new_w
+      create_contents
+    end
+
+    if bg == 0
+      self.opacity = 255
+      self.back_opacity = RHWOptions.window_back_opacity
+    else
+      self.opacity = 0
+      self.back_opacity = 0
+    end
+
+    refresh_speaker(bg)
+    sync_with_message
+  end
+
+  def refresh_speaker(bg = 0)
+    contents.clear
+    reset_font_settings
+    if bg != 0
+      contents.fill_rect(0, 0, contents_width, contents_height, DIM_BG_COLOR)
+      rule_col = (@speaker_kind == :thought) ? THOUGHT_RULE : SPEECH_RULE
+      contents.fill_rect(4, contents_height - 2, contents_width - 8, 2, rule_col)
+    end
+    contents.font.bold = true
+    contents.font.outline = true
+    contents.font.color = (@speaker_kind == :thought) ? THOUGHT_COLOR : SPEECH_COLOR
+    draw_text(0, 0, contents_width, line_height, @speaker_name, 1)
+  end
+
+  def sync_with_message
+    return unless @message_window && !@message_window.disposed?
+    unless @active_speaker && RHWOptions[:speaker_style] == 0
+      self.visible = false
+      return
+    end
+    self.x = @message_window.x + 8
+    if @message_window.y >= self.height - 4
+      self.y = @message_window.y - self.height + 4
+    else
+      self.y = @message_window.y + @message_window.height - 4
+    end
+    self.z = @message_window.z + 2
+    bg = $game_message ? $game_message.background : 0
+    self.back_opacity = (bg == 0) ? RHWOptions.window_back_opacity : 0
+    self.openness = @message_window.openness
+    self.visible = @message_window.visible && @message_window.openness > 0
+  end
+
+  def update
+    super
+    sync_with_message
+  end
+end
+
 class Window_Message < Window_Base
+  alias rhw_spk_orig_create_all_windows create_all_windows
+  def create_all_windows
+    rhw_spk_orig_create_all_windows
+    @rhw_name_window = Window_SpeakerName.new(self)
+  end
+
+  alias rhw_spk_orig_dispose_all_windows dispose_all_windows
+  def dispose_all_windows
+    rhw_spk_orig_dispose_all_windows
+    if @rhw_name_window && !@rhw_name_window.disposed?
+      @rhw_name_window.dispose
+    end
+  end
+
+  alias rhw_spk_orig_update_all_windows update_all_windows
+  def update_all_windows
+    rhw_spk_orig_update_all_windows
+    @rhw_name_window.update if @rhw_name_window && !@rhw_name_window.disposed?
+  end
+
+  alias rhw_spk_orig_update update
+  def update
+    rhw_spk_orig_update
+    @rhw_name_window.sync_with_message if @rhw_name_window && !@rhw_name_window.disposed?
+  end
+
+  alias rhw_spk_orig_process_all_text process_all_text
+  def process_all_text
+    @rhw_in_message_text = true
+    begin
+      rhw_spk_orig_process_all_text
+    ensure
+      @rhw_in_message_text = false
+    end
+  end
+
+  alias rhw_spk_orig_convert_escape_characters convert_escape_characters
+  def convert_escape_characters(text)
+    converted = rhw_spk_orig_convert_escape_characters(text)
+    return converted unless @rhw_in_message_text
+
+    @rhw_header_rule = nil
+    style = RHWOptions[:speaker_style].to_i
+    qmode = RHWOptions[:dialogue_quotes].to_i
+
+    info = RHWOptions::SpeakerDelineation.parse(converted)
+    unless info
+      @rhw_name_window.clear_speaker if @rhw_name_window && !@rhw_name_window.disposed?
+      return converted
+    end
+
+    quoted_body = RHWOptions::SpeakerDelineation.apply_quote_mode(info[:body], info[:kind], qmode)
+    if info[:name].empty?
+      @rhw_name_window.clear_speaker if @rhw_name_window && !@rhw_name_window.disposed?
+      return quoted_body
+    end
+
+    if style == 0
+      @rhw_name_window.set_speaker(info[:name], info[:kind]) if @rhw_name_window && !@rhw_name_window.disposed?
+      "#{info[:leading_escapes]}#{quoted_body}"
+    elsif style == 1
+      @rhw_name_window.clear_speaker if @rhw_name_window && !@rhw_name_window.disposed?
+      @rhw_header_rule = info[:kind]
+      col = (info[:kind] == :thought) ? "\eC[4]" : "\eC[14]"
+      "#{info[:leading_escapes]}#{col}#{info[:name]}\eC[0]\n#{quoted_body}"
+    else
+      @rhw_name_window.clear_speaker if @rhw_name_window && !@rhw_name_window.disposed?
+      "#{info[:line0]}\n#{quoted_body}"
+    end
+  end
+
   alias rhw_orig_clear_flags clear_flags
   def clear_flags
     rhw_orig_clear_flags
@@ -2028,6 +2344,16 @@ class Window_Message < Window_Base
     rhw_orig_new_page(text, pos)
     @rhw_char_counter = 0
     @show_fast = true if RHWOptions[:text_speed] == 2
+    if @rhw_header_rule && contents && !contents.disposed?
+      rx = new_line_x
+      rw = contents_width - rx
+      if rw > 16
+        c1 = (@rhw_header_rule == :thought) ? Color.new(160, 220, 255, 165) : Color.new(255, 224, 132, 165)
+        c2 = (@rhw_header_rule == :thought) ? Color.new(160, 220, 255, 20)  : Color.new(255, 224, 132, 20)
+        contents.gradient_fill_rect(rx, line_height - 1, rw, 1, c1, c2)
+      end
+      @rhw_header_rule = nil
+    end
   end
 
   alias rhw_orig_wait_for_one_character wait_for_one_character
@@ -2045,10 +2371,24 @@ class Window_Message < Window_Base
     rhw_orig_wait_for_one_character
   end
 
+  def input_pause
+    self.pause = true
+    skip_on = lambda { (defined?(M_SKIP) && M_SKIP.seal) || (RHWOptions[:skip_mode] == 1 ? RHWOptions.skip_toggled : Input.press?(:SKIP)) }
+    wait_frames = (Input.trigger?(:C) || Input.trigger?(:B)) ? 3 : 1
+    wait_frames.times do
+      break if skip_on.call
+      Fiber.yield
+    end
+    Fiber.yield until Input.trigger?(:B) || Input.trigger?(:C) || skip_on.call
+    Input.update
+    self.pause = false
+  end
+
   alias rhw_orig_close_and_wait close_and_wait
   def close_and_wait
     RHWOptions.skip_toggled = false
     rhw_orig_close_and_wait
+    @rhw_name_window.clear_speaker if @rhw_name_window && !@rhw_name_window.disposed?
   end
 end
 
@@ -2303,6 +2643,10 @@ class Window_OptionsList < Window_Selectable
        :help => "Choose a color tint for dialogue and menus."},
       {:type => :cycle,  :key => :font_style,       :label => "Font Style",
        :help => "Adjust text weight, shadow, and outline style."},
+      {:type => :cycle,  :key => :speaker_style,    :label => "Speaker Style",
+       :help => "Show speaker names in a Name Box, Header + Rule, or Default."},
+      {:type => :cycle,  :key => :dialogue_quotes,  :label => "Dialogue Quotes",
+       :help => "Format spoken lines with English (\"...\"), Japanese (\u300c...\u300d), or Off."},
       {:type => :toggle, :key => :screen_shake,     :label => "Screen Shake",
        :help => "Enable or disable camera shake effects."},
       {:type => :toggle, :key => :screen_flash,     :label => "Screen Flash",
@@ -2405,6 +2749,8 @@ class Window_OptionsList < Window_Selectable
       when :scale_filter then RHWOptions::SCALE_FILTERS[idx] || "Smooth"
       when :window_theme then (RHWOptions::WINDOW_THEMES[idx] || RHWOptions::WINDOW_THEMES[0])[0]
       when :font_style   then (RHWOptions::FONT_STYLES[idx] || RHWOptions::FONT_STYLES[0])[0]
+      when :speaker_style then RHWOptions::SPEAKER_STYLES[idx] || "Name Box"
+      when :dialogue_quotes then RHWOptions::DIALOGUE_QUOTES[idx] || "English (\"...\")"
       when :text_speed   then RHWOptions::TEXT_SPEEDS[idx] || "Normal"
       when :skip_mode    then RHWOptions::SKIP_MODES[idx] || "Hold"
       when :battle_speed then (RHWOptions::BATTLE_SPEEDS[idx] || RHWOptions::BATTLE_SPEEDS[1])[0]
@@ -2563,6 +2909,8 @@ class Window_OptionsList < Window_Selectable
     when :scale_filter then RHWOptions::SCALE_FILTERS.size
     when :window_theme then RHWOptions::WINDOW_THEMES.size
     when :font_style   then RHWOptions::FONT_STYLES.size
+    when :speaker_style then RHWOptions::SPEAKER_STYLES.size
+    when :dialogue_quotes then RHWOptions::DIALOGUE_QUOTES.size
     when :text_speed   then RHWOptions::TEXT_SPEEDS.size
     when :skip_mode    then RHWOptions::SKIP_MODES.size
     when :battle_speed then RHWOptions::BATTLE_SPEEDS.size
