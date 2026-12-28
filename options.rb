@@ -2568,6 +2568,187 @@ class Scene_Options < Scene_MenuBase
 end
 
 #==============================================================================
+# ■ Runtime English Localization (Drag-and-Drop Support)
+#   Applies Vocab fixes, Map003 Grandmother's note rewrite, and rhw_english.tsv
+#   on the fly as Data/*.rvdata2 tables are loaded — no Game.rgss3a unpacking.
+#==============================================================================
+module RHWOptions
+  module RuntimeLocalization
+    VOCAB_REPLACEMENTS = {
+      "Possession"                          => "Owned",
+      "%s took initiative!"                 => "%s took the initiative!",
+      "%s starts running away!"             => "%s tried to escape!",
+      "But the escape path was blocked!"    => "But the way was blocked!",
+      "%s Gold found!"                      => "Found %s gold!",
+      "%s was dealt %s damage!"             => "%s took %s damage!",
+      "%s negated the magic!"               => "%s reflected the spell!",
+      "Drained %s %s from %s!"              => "%1$s was drained of %3$s %2$s!",
+      "%s was drained of %s %s!"            => "%1$s was drained of %3$s %2$s!",
+      "%s recovered %s %s!"                 => "%1$s recovered %3$s %2$s!",
+      "%s gained %s %s!"                    => "%1$s gained %3$s %2$s!",
+      "%s lost %s %s!"                      => "%1$s lost %3$s %2$s!",
+      "To next %s"                          => "To Next %s",
+      "%s's %s wend down!"                  => "%s's %s went down!",
+      "プレイヤーの初期位置が設定されていません。" => "Player starting position is not set.",
+      "コモンイベントの呼び出しが上限を超えました。" => "Common event calls exceeded the limit."
+    }
+
+    MAP003_NOTES = {
+      "To Red Hood"                                     => "Dear Red Hood,",
+      "It'll be raining all night long tonight, "       => "It\u2019s going to rain all night, so stay inside!",
+      "The Big Bad Wolf is prowling outside."           => "The Big Bad Wolf is prowling around outside.",
+      "Be a good girl and watch the house"              => "Be a good girl and look after the house",
+      "until grandma returns."                          => "until I get back.",
+      "And don't go into the basement no matter what."  => "Whatever you do, stay out of the basement.",
+      ("\u3000" * 18) + "   -Grandmother"               => "\u2014Grandmother"
+    }
+
+    @catalog = nil
+
+    def self.unescape(s)
+      out = ""
+      i = 0
+      n = s.length
+      while i < n
+        c = s[i, 1]
+        if c == "\\" && i + 1 < n
+          nx = s[i + 1, 1]
+          case nx
+          when "n"  then out << "\n"
+          when "r"  then out << "\r"
+          when "t"  then out << "\t"
+          when "\\" then out << "\\"
+          else           out << "\\" << nx
+          end
+          i += 2
+        else
+          out << c
+          i += 1
+        end
+      end
+      out.force_encoding("UTF-8") if out.respond_to?(:force_encoding)
+      out
+    end
+
+    def self.load_catalog
+      return @catalog if @catalog
+      @catalog = {}
+      path = "rhw_english.tsv"
+      return @catalog unless File.exist?(path)
+      raw = File.open(path, "rb") { |f| f.read }
+      raw.force_encoding("UTF-8") if raw.respond_to?(:force_encoding)
+      raw.split("\n").each do |line|
+        next if line.empty?
+        parts = line.split("\t", 3)
+        next unless parts.size == 3
+        tbl = parts[0]
+        src = unescape(parts[1])
+        dst = unescape(parts[2])
+        (@catalog[tbl] ||= {})[src] = dst
+      end
+      @catalog
+    rescue Exception
+      @catalog ||= {}
+    end
+
+    def self.apply_vocab
+      return unless defined?(Vocab)
+      Vocab.constants.each do |c|
+        val = Vocab.const_get(c)
+        next unless val.is_a?(String) && !val.frozen?
+        utf = val.dup
+        utf.force_encoding("UTF-8") if utf.respond_to?(:force_encoding)
+        rep = VOCAB_REPLACEMENTS[utf]
+        val.replace(rep) if rep
+      end
+      if Vocab.respond_to?(:formation)
+        class << Vocab
+          def formation
+            "Formation"
+          end
+        end
+      end
+    rescue Exception
+      nil
+    end
+
+    def self.patch_strings(obj, map, seen)
+      return unless obj
+      oid = obj.object_id
+      return if seen[oid]
+      seen[oid] = true
+      if obj.is_a?(String)
+        return if obj.frozen?
+        utf = obj.dup
+        utf.force_encoding("UTF-8") if utf.respond_to?(:force_encoding)
+        rep = map[utf]
+        obj.replace(rep) if rep
+      elsif obj.is_a?(Array)
+        i = 0
+        n = obj.size
+        while i < n
+          patch_strings(obj[i], map, seen)
+          i += 1
+        end
+      elsif obj.is_a?(Hash)
+        obj.each_value { |v| patch_strings(v, map, seen) }
+      elsif obj.is_a?(Integer) || obj.is_a?(Float) || obj.is_a?(Symbol) ||
+            obj.is_a?(TrueClass) || obj.is_a?(FalseClass) || obj.is_a?(NilClass) ||
+            obj.is_a?(Table)
+        nil
+      else
+        obj.instance_variables.each do |iv|
+          patch_strings(obj.instance_variable_get(iv), map, seen)
+        end
+      end
+    end
+
+    def self.patch_map003(map_obj)
+      return unless map_obj && map_obj.respond_to?(:events) && map_obj.events
+      patch_strings(map_obj, MAP003_NOTES, {})
+      map_obj.events.each_value do |ev|
+        next unless ev && ev.respond_to?(:pages) && ev.pages
+        ev.pages.each do |pg|
+          next unless pg && pg.respond_to?(:list) && pg.list
+          pg.list.reject! do |cmd|
+            cmd && cmd.code == 401 && cmd.parameters && cmd.parameters[0] == "so no going out! "
+          end
+        end
+      end
+    rescue Exception
+      nil
+    end
+
+    def self.patch_loaded(filename, obj)
+      return obj unless filename.is_a?(String)
+      tbl = File.basename(filename, ".rvdata2")
+      patch_map003(obj) if tbl == "Map003"
+      cat = load_catalog
+      map = cat[tbl]
+      patch_strings(obj, map, {}) if map && !map.empty?
+      obj
+    rescue Exception
+      obj
+    end
+  end
+end
+
+module Kernel
+  unless defined?($__rhw_load_data_hooked)
+    $__rhw_load_data_hooked = true
+    alias rhw_orig_load_data load_data
+    module_function :rhw_orig_load_data
+    def load_data(filename)
+      obj = rhw_orig_load_data(filename)
+      RHWOptions::RuntimeLocalization.patch_loaded(filename, obj)
+    end
+    module_function :load_data
+  end
+end
+
+RHWOptions::RuntimeLocalization.apply_vocab
+
+#==============================================================================
 # ■ Initialize options at boot (before Main runs SceneManager.run)
 #==============================================================================
 module SceneManager

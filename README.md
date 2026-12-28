@@ -1,36 +1,19 @@
-# Red Hood’s Woods English patch
+# Red Hood’s Woods English & Enhancement Patch
 
-For the English DLsite release RJ259845. The portable edition uses the
-original RPG Maker VX Ace runtime and audio. It needs the VX Ace RTP.
+For the English DLsite release RJ259845 (RPG Maker VX Ace; requires the VX Ace RTP).
 
-## Install
+## Install (Drag & Drop)
 
-1. Extract the original RJ259845.zip. Use Japanese (CP932) filename encoding
-   if the audio filenames appear garbled.
-2. Extract the contents of RJ259845-English.7z directly into the folder
-   containing Game.exe. On a clean installation no file needs replacing.
-   If prompted to overwrite a file, check for an existing mod or patch.
-3. Run English.exe. On Proton, use the same RTP-enabled prefix as the game.
-   The inventory tab reads “Armor” in the patch and “Armors” in Game.exe.
+1. Extract the original `RJ259845.zip` (use CP932 / Japanese filename encoding if audio filenames appear garbled).
+2. Download `RedHoodsWoods-English-Patch-v0.4.0-DragAndDrop.zip` from the [latest release](https://github.com/domainus/red-hoods-woods-english-patch/releases/latest).
+3. Extract all files directly into your `RJ259845` folder (beside `Game.exe` and `Game.rgss3a`), overwriting `Game.ini` when prompted.
+4. Launch `Game.exe` normally — no Python, no Proton launch options, and no archive unpacking required (`rhw_scaler.dll` proxies `System\RGSS301.dll` and loads `rhw_options.rb` + `rhw_english.tsv` at startup, applying all 1,466 English edits and the full Options menu live in memory).
 
-Both launchers share the save folder. Back up existing saves before playing.
-Some saves retain old event text for the current map. Start a new game to
-check the patch. Do not import trial saves.
+To uninstall, edit `Game.ini` and change `library =rhw_scaler.dll` back to `library =System\RGSS301.dll` (and optionally delete `rhw_scaler.dll`, `rhw_options.rb`, `rhw_english.tsv`, and `Options.ini`). Your saves and `Game.rgss3a` are never modified.
 
-To return to the original, launch Game.exe. On a clean install, the only
-additions are Data, Graphics, English.exe, English.ini, rhw_scaler.dll and the
-two English text files. Keep your saves. Do not remove shared mod folders.
+## Legacy Loose-Data Build (Optional)
 
-## Package
-
-The single solid 7z archive compresses duplicate graphics together. It
-contains 243 files, including a byte-identical copy of Game.exe under
-the name English.exe and the zero-CRT GPU scaler DLL (`rhw_scaler.dll`). The
-stock launcher uses the original game archive.
-The second launcher reads the edited loose data and graphics. The package
-includes game resources. Keep it private with your copy of the game.
-
-## Build and test
+The source repository also retains the legacy loose-data builder (`build_game.py` / `portable.py`) for building an extracted copy locally:
 
 Building requires Python 3.11+, 7-Zip, a clean game folder and an editable
 source project containing the original Data and Graphics directories.
