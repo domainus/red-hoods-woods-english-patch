@@ -225,6 +225,7 @@ module RHWOptions
     :brightness        => 0,     # -40..+40 step 10
     :window_opacity    => 75,    # 50..100 step 5 (75% = 192)
     :window_theme      => 0,     # index in WINDOW_THEMES
+    :oled_mode         => false, # True #000000 pure-black window backgrounds for OLED displays
     :font_style        => 0,     # index in FONT_STYLES
     :speaker_style     => 0,     # 0=Name Box, 1=Header + Rule, 2=Default
     :dialogue_quotes   => 0,     # 0=English ("..."), 1=Japanese (「...」), 2=Off
@@ -454,10 +455,16 @@ module RHWOptions
     end
 
     def window_back_opacity
+      return 255 if @data[:oled_mode]
       clamp((@data[:window_opacity].to_i * 255 / 100.0).round, 0, 255)
     end
 
     def window_tone_override
+      if @data[:oled_mode]
+        @cached_tone ||= Tone.new
+        @cached_tone.set(-255, -255, -255, 0)
+        return @cached_tone
+      end
       entry = WINDOW_THEMES[@data[:window_theme].to_i]
       return nil unless entry && entry[1]
       r, g, b, gr = entry[1]
@@ -626,7 +633,7 @@ module RHWOptions
       lines << "[Graphics]"
       [:display_mode, :resolution, :aspect_mode, :scale_filter,
        :resizable_window, :always_on_top, :brightness, :window_opacity,
-       :window_theme, :font_style, :speaker_style, :dialogue_quotes,
+       :window_theme, :oled_mode, :font_style, :speaker_style, :dialogue_quotes,
        :screen_shake, :screen_flash, :show_fps].each do |k|
         lines << "#{k}=#{@data[k]}"
       end
@@ -1537,9 +1544,29 @@ module RHWOptions
   module InputHook
     MANAGED_SYMS = [:UP, :DOWN, :LEFT, :RIGHT, :C, :B, :A, :L, :R, :X, :Y, :Z, :CTRL, :SKIP]
     DIRS = [:DOWN, :LEFT, :RIGHT, :UP]
+    INT_TO_SYM = {
+      2  => :DOWN,
+      4  => :LEFT,
+      6  => :RIGHT,
+      8  => :UP,
+      11 => :A,
+      12 => :B,
+      13 => :C,
+      14 => :X,
+      15 => :Y,
+      16 => :Z,
+      17 => :L,
+      18 => :R,
+      21 => :A,
+      22 => :CTRL
+    }
 
     class << self
       attr_accessor :capturing
+
+      def normalize_sym(sym)
+        sym.is_a?(Integer) ? INT_TO_SYM[sym] : sym
+      end
 
       def init
         return if @ready
@@ -1791,19 +1818,23 @@ module RHWOptions
       end
 
       def managed?(sym)
-        @hold && @hold.key?(sym)
+        s = normalize_sym(sym)
+        @hold && s && @hold.key?(s)
       end
 
       def press?(sym)
-        (@hold[sym] || 0) > 0
+        s = normalize_sym(sym)
+        (@hold[s] || 0) > 0
       end
 
       def trigger?(sym)
-        (@hold[sym] || 0) == 1
+        s = normalize_sym(sym)
+        (@hold[s] || 0) == 1
       end
 
       def repeat?(sym)
-        h = @hold[sym] || 0
+        s = normalize_sym(sym)
+        h = @hold[s] || 0
         h == 1 || (h >= 24 && (h - 24) % 6 == 0)
       end
 
@@ -2034,7 +2065,6 @@ class << Graphics
       rhw_orig_transition(0)
       if dur <= 0
         self.brightness = 0 if was_black
-        RHWOptions::Scaler.present
       elsif was_black
         fadein(dur)
       else
@@ -2326,7 +2356,8 @@ class Window_SpeakerName < Window_Base
     contents.clear
     reset_font_settings
     if bg != 0
-      contents.fill_rect(0, 0, contents_width, contents_height, DIM_BG_COLOR)
+      dim_col = RHWOptions[:oled_mode] ? Color.new(0, 0, 0, 255) : DIM_BG_COLOR
+      contents.fill_rect(0, 0, contents_width, contents_height, dim_col)
       rule_col = (@speaker_kind == :thought) ? THOUGHT_RULE : SPEECH_RULE
       contents.fill_rect(4, contents_height - 2, contents_width - 8, 2, rule_col)
     end
@@ -2744,6 +2775,8 @@ class Window_OptionsList < Window_Selectable
        :help => "Adjust dialogue and menu window opacity."},
       {:type => :cycle,  :key => :window_theme,     :label => "Window Theme",
        :help => "Choose a color tint for dialogue and menus."},
+      {:type => :toggle, :key => :oled_mode,        :label => "OLED Mode",
+       :help => "Use true #000000 pure-black window backgrounds for OLED displays."},
       {:type => :cycle,  :key => :font_style,       :label => "Font Style",
        :help => "Adjust text weight, shadow, and outline style."},
       {:type => :cycle,  :key => :speaker_style,    :label => "Speaker Style",
@@ -3029,7 +3062,7 @@ class Window_OptionsList < Window_Selectable
       RHWOptions::Scaler.mark_dirty
     when :brightness, :show_fps
       RHWOptions::Overlay.refresh
-    when :window_opacity
+    when :window_opacity, :oled_mode
       RHWOptions.bump_window_opacity
     when :font_style
       RHWOptions.apply_font_style
