@@ -3420,6 +3420,12 @@ module RHWOptions
     end
 
     def self.apply_vocab
+      if defined?(A_Resurrection::TEXT)
+        suffix = A_Resurrection::TEXT
+        if suffix.is_a?(String) && !suffix.frozen? && suffix.dup.force_encoding("UTF-8") == "は砕け散った！"
+          suffix.replace(" shattered!")
+        end
+      end
       return unless defined?(Vocab)
       Vocab.constants.each do |c|
         val = Vocab.const_get(c)

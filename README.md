@@ -7,9 +7,9 @@ For the English DLsite release RJ259845 (RPG Maker VX Ace; requires the VX Ace R
 ## Install (Drag & Drop)
 
 1. Extract the original `RJ259845.zip` (use CP932 / Japanese filename encoding if audio filenames appear garbled).
-2. Download `RedHoodsWoods-English-Patch-v0.4.5-DragAndDrop.zip` from the [latest release](https://github.com/domainus/red-hoods-woods-english-patch/releases/latest).
+2. Download `RedHoodsWoods-English-Patch-v0.4.6-DragAndDrop.zip` from the [latest release](https://github.com/domainus/red-hoods-woods-english-patch/releases/latest).
 3. Extract all files directly into your `RJ259845` folder (beside `Game.exe` and `Game.rgss3a`), overwriting `Game.ini` when prompted.
-4. Launch `Game.exe` normally — no Python, no Proton launch options, and no archive unpacking required (`rhw_scaler.dll` proxies `System\RGSS301.dll` and loads `rhw_options.rb` + `rhw_english.tsv` at startup, applying all 1,466 English edits and the full Options menu live in memory).
+4. Launch `Game.exe` normally — no Python, no Proton launch options, and no archive unpacking required (`rhw_scaler.dll` proxies `System\RGSS301.dll` and loads `rhw_options.rb` + `rhw_english.tsv` at startup, applying all 1,815 English edits and the full Options menu live in memory).
 
 To uninstall, edit `Game.ini` and change `library =rhw_scaler.dll` back to `library =System\RGSS301.dll` (and optionally delete `rhw_scaler.dll`, `rhw_options.rb`, `rhw_english.tsv`, and `Options.ini`). Your saves and `Game.rgss3a` are never modified.
 
@@ -30,7 +30,8 @@ python3 test_localize.py /path/to/project/Data
 python3 test_patch.py /path/to/RJ259845.zip /path/to/project dist/RJ259845-English.7z
 ```
 
-The catalog covers 1,466 text occurrences in 41 tables. The grammar pass
+The catalog covers 1,815 text occurrences in 47 tables. The latest pass covers repeated dialogue, quotation marks,
+staff credits and the message shown when equipment shatters. The grammar pass
 adds 550 entries affecting 845 occurrences across dialogue, signs, gear,
 skills, enemies, battle messages and menus. The explicit-scene pass adds
 266 entries covering the memory and defeat passages in Map002 and their
